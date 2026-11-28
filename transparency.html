@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transparency Portal | Rylee for Mayor | Moreno Valley, CA</title>
+  <meta name="description" content="Open campaign finance ledger and FPPC transparency portal for Rylee for Mayor of Moreno Valley." />
+
+  <!-- Favicon (For/MV Logo) -->
+  <link rel="icon" type="image/svg+xml" href="https://brand.voterylee.com/Logos/W:%20Background/SVG/For%20MV%20Logo.svg" />
+  <link rel="icon" type="image/png" href="https://brand.voterylee.com/Logos/W:%20Background/PNG/For%20MV%20Logo.png" />
+  <link rel="apple-touch-icon" href="https://brand.voterylee.com/Logos/W:%20Background/PNG/For%20MV%20Logo.png" />
+
+  <link rel="stylesheet" href="https://use.typekit.net/cri4jyk.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#1B285F', deep: '#111A42', light: '#293A82', muted: '#3A4A8C' },
+            campaignYellow: { DEFAULT: '#F2C94C', hover: '#E4B833', soft: '#F9E6A2' },
+            ivory: { DEFAULT: '#F9F9F4', warm: '#F1F0E4' }
+          },
+          fontFamily: {
+            display: ['"kensington"', 'Anton', 'Impact', 'sans-serif'],
+            heading: ['"halyard-display"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"halyard-text"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            'editorial-navy': '6px 6px 0px #1B285F',
+            'editorial-yellow': '6px 6px 0px #F2C94C',
+            'editorial-sm': '4px 4px 0px #1B285F'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Universal Campaign Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Print Styles for Clean FPPC Form Worksheets -->
+  <style>
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #000000 !important;
+      }
+      header,
+      footer,
+      .no-print,
+      #campaign-toast,
+      #confirm-modal {
+        display: none !important;
+      }
+      #fppc-print-sheet {
+        display: block !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+      }
+      .fppc-page-break {
+        page-break-before: always;
+      }
+      table {
+        font-size: 11px !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-campaignYellow selection:text-navy">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b-2 border-navy no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3 group focus:outline-none" aria-label="Rylee for Mayor Home">
+          <img
+            src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/Sideways%20Logo.svg"
+            onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/Sideways%20Logo.png';}"
+            alt="Rylee for Mayor"
+            class="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+          />
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Home</a>
+          <a href="meet-rylee.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Meet Rylee</a>
+          <a href="our-vision.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Our Vision</a>
+          <a href="news.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">News &amp; Updates</a>
+          <a href="get-involved.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Get Involved</a>
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="get-involved.html" class="px-4 py-2.5 rounded-lg border-2 border-navy font-heading font-extrabold text-xs uppercase tracking-wider text-navy hover:bg-navy hover:text-ivory transition-colors">Volunteer</a>
+          <a href="donate.html" class="btn-editorial px-5 py-2.5 rounded-lg bg-campaignYellow border-2 border-navy shadow-editorial-sm font-heading font-extrabold text-xs uppercase tracking-wider text-navy hover:bg-campaignYellow-hover">Donate</a>
+        </div>
+
+        <div class="flex lg:hidden items-center gap-2">
+          <a href="donate.html" class="px-3.5 py-2 rounded-lg bg-campaignYellow border-2 border-navy font-heading font-extrabold text-xs uppercase tracking-wider text-navy">Donate</a>
+          <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="p-2.5 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-ivory transition-colors">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy text-ivory border-t-2 border-campaignYellow">
+      <div class="px-5 py-6 space-y-2">
+        <a href="index.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Home</a>
+        <a href="meet-rylee.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Meet Rylee</a>
+        <a href="our-vision.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Our Vision</a>
+        <a href="news.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">News &amp; Updates</a>
+        <a href="get-involved.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Get Involved</a>
+        <a href="transparency.html" class="block px-4 py-3 rounded-lg bg-campaignYellow text-navy font-heading font-extrabold text-base uppercase tracking-wider">Transparency Portal</a>
+        <div class="pt-4 grid grid-cols-2 gap-3 border-t border-ivory/20">
+          <a href="get-involved.html" class="text-center px-4 py-3 rounded-lg border-2 border-ivory font-heading font-extrabold text-sm uppercase tracking-wider text-ivory">Volunteer</a>
+          <a href="donate.html" class="text-center px-4 py-3 rounded-lg bg-campaignYellow font-heading font-extrabold text-sm uppercase tracking-wider text-navy">Donate</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="bg-navy text-ivory border-b-4 border-campaignYellow py-14 lg:py-16 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-3xl space-y-4">
+            <p class="inline-block bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-widest px-3 py-1 rounded">
+              Open Campaign Finance
+            </p>
+            <h1 class="font-display-campaign text-6xl sm:text-7xl text-ivory">
+              Campaign <span class="text-campaignYellow">Transparency Portal</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-ivory/90 leading-relaxed">
+              Accountability starts before Election Day. Every dollar we raise and spend is tracked openly here so Moreno Valley residents can see exactly who funds our campaign and how resources are used.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="exportPublicCSV()" class="btn-editorial px-4 py-3 rounded-xl border-2 border-ivory text-ivory hover:bg-ivory hover:text-navy font-heading font-bold text-xs uppercase tracking-wider">
+              Download Public CSV
+            </button>
+            <button type="button" onclick="switchPortalTab('fppc')" class="btn-editorial px-5 py-3 rounded-xl bg-campaignYellow text-navy border-2 border-campaignYellow font-heading font-bold text-xs uppercase tracking-wider">
+              FPPC Form Builder &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Financial Summary Strip -->
+    <section class="bg-ivory-warm border-b-2 border-navy py-8 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6">
+            <p class="font-heading text-xs uppercase tracking-widest text-navy/65">Total Raised</p>
+            <p id="stat-raised" class="font-display-campaign text-4xl sm:text-5xl text-navy mt-1">$0.00</p>
+            <p id="stat-raised-sub" class="text-xs text-navy/70 mt-1.5">0 monetary &amp; in-kind entries</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6">
+            <p class="font-heading text-xs uppercase tracking-widest text-navy/65">Total Spent</p>
+            <p id="stat-spent" class="font-display-campaign text-4xl sm:text-5xl text-navy mt-1">$0.00</p>
+            <p id="stat-spent-sub" class="text-xs text-navy/70 mt-1.5">0 expenditures recorded</p>
+          </div>
+
+          <div class="bg-navy text-ivory rounded-2xl border-2 border-navy shadow-editorial-yellow p-6">
+            <p class="font-heading text-xs uppercase tracking-widest text-campaignYellow">Cash on Hand</p>
+            <p id="stat-cash" class="font-display-campaign text-4xl sm:text-5xl text-campaignYellow mt-1">$0.00</p>
+            <p id="stat-cash-sub" class="text-xs text-ivory/75 mt-1.5">Includes starting cash balance</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6">
+            <p class="font-heading text-xs uppercase tracking-widest text-navy/65">Avg. Contribution</p>
+            <p id="stat-avg" class="font-display-campaign text-4xl sm:text-5xl text-navy mt-1">$0.00</p>
+            <p id="stat-unpaid-sub" class="text-xs text-navy/70 mt-1.5">Accrued unpaid bills: $0.00</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portal Navigation Tabs -->
+    <section class="bg-ivory py-10 lg:py-14 border-b-2 border-navy">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Tab Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b-2 border-navy/15 mb-8 no-print">
+          <div class="flex flex-wrap gap-2.5" role="tablist" aria-label="Transparency Portal Views">
+            <button type="button" id="tab-btn-ledger" onclick="switchPortalTab('ledger')" class="portal-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-navy text-campaignYellow font-heading text-xs sm:text-sm uppercase tracking-wider transition-colors">
+              Public Ledger
+            </button>
+            <button type="button" id="tab-btn-manage" onclick="switchPortalTab('manage')" class="portal-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-white text-navy hover:bg-campaignYellow font-heading text-xs sm:text-sm uppercase tracking-wider transition-colors">
+              Add / Manage Transactions
+            </button>
+            <button type="button" id="tab-btn-fppc" onclick="switchPortalTab('fppc')" class="portal-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-white text-navy hover:bg-campaignYellow font-heading text-xs sm:text-sm uppercase tracking-wider transition-colors">
+              FPPC Form Generator
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="loadSampleTransactions()" class="px-3.5 py-2 rounded-lg border border-navy/30 bg-white hover:border-navy text-navy font-heading text-[11px] uppercase tracking-wider transition-colors">
+              Load Demo Data
+            </button>
+            <button type="button" onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-lg border border-navy/30 bg-white hover:border-navy text-navy font-heading text-[11px] uppercase tracking-wider transition-colors">
+              Export JSON
+            </button>
+            <label class="px-3.5 py-2 rounded-lg border border-navy/30 bg-white hover:border-navy text-navy font-heading text-[11px] uppercase tracking-wider transition-colors cursor-pointer">
+              Import JSON
+              <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             TAB 1: PUBLIC LEDGER & SPENDING BREAKDOWN
+             =============================================================== -->
+        <div id="tab-panel-ledger" class="portal-tab-panel space-y-8 no-print">
+
+          <!-- Visual Breakdown Bars -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl border-2 border-navy p-6 shadow-editorial-sm">
+              <h2 class="font-display-campaign text-2xl sm:text-3xl text-navy mb-1">Spending by FPPC Category</h2>
+              <p class="text-xs text-navy/65 mb-4">Grouped automatically using official California FPPC expenditure codes.</p>
+              <div id="spending-breakdown" class="space-y-3"></div>
+            </div>
+
+            <div class="bg-white rounded-2xl border-2 border-navy p-6 shadow-editorial-sm">
+              <h2 class="font-display-campaign text-2xl sm:text-3xl text-navy mb-1">Contributions Breakdown</h2>
+              <p class="text-xs text-navy/65 mb-4">Itemized ($100+ cumulative) vs. grassroots unitemized (&lt;$100) and non-monetary.</p>
+              <div id="contribution-breakdown" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="bg-white rounded-2xl border-2 border-navy p-5 shadow-editorial-sm">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+              <div class="md:col-span-5">
+                <label for="ledger-search" class="sr-only">Search transactions</label>
+                <input
+                  id="ledger-search"
+                  type="text"
+                  oninput="renderAll()"
+                  placeholder="Search by name, vendor, city, or description..."
+                  class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/50 text-navy text-sm"
+                />
+              </div>
+
+              <div class="md:col-span-4">
+                <label for="ledger-type-filter" class="sr-only">Filter by schedule</label>
+                <select id="ledger-type-filter" onchange="renderAll()" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/50 text-navy text-sm">
+                  <option value="ALL">All Schedules &amp; Types</option>
+                  <option value="A">Schedule A: Monetary Contributions</option>
+                  <option value="B">Schedule B: Loans Received</option>
+                  <option value="C">Schedule C: Non-Monetary (In-Kind)</option>
+                  <option value="E">Schedule E: Expenditures / Payments</option>
+                  <option value="F">Schedule F: Accrued Expenses (Unpaid)</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-3">
+                <label for="ledger-sort" class="sr-only">Sort transactions</label>
+                <select id="ledger-sort" onchange="renderAll()" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/50 text-navy text-sm">
+                  <option value="date-desc">Newest First</option>
+                  <option value="date-asc">Oldest First</option>
+                  <option value="amount-desc">Largest Amount First</option>
+                  <option value="amount-asc">Smallest Amount First</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Public Transactions Table -->
+          <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy overflow-hidden">
+            <div class="px-6 py-4 bg-navy text-ivory flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-display-campaign text-2xl sm:text-3xl text-campaignYellow">Public Financial Ledger</h2>
+              <span id="ledger-count-badge" class="px-3 py-1 rounded bg-campaignYellow text-navy font-heading text-xs uppercase tracking-wider">0 Entries</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-ivory-warm border-b-2 border-navy text-xs font-heading uppercase tracking-wider text-navy">
+                    <th class="py-3.5 px-4">Date</th>
+                    <th class="py-3.5 px-4">Schedule</th>
+                    <th class="py-3.5 px-4">Name / Payee</th>
+                    <th class="py-3.5 px-4">City / Details</th>
+                    <th class="py-3.5 px-4">Code / Purpose</th>
+                    <th class="py-3.5 px-4 text-right">Amount</th>
+                    <th class="py-3.5 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="public-ledger-body" class="divide-y divide-navy/15 text-sm"></tbody>
+              </table>
+            </div>
+
+            <div id="ledger-empty-state" class="p-10 text-center space-y-4 hidden">
+              <p class="font-display-campaign text-3xl text-navy">No Transactions Recorded Yet</p>
+              <p class="text-sm text-navy/75 max-w-md mx-auto">
+                Add your first contribution or campaign expenditure in the Treasurer Workspace, or click "Load Demo Data" above to preview how the ledger and FPPC forms work.
+              </p>
+              <button type="button" onclick="switchPortalTab('manage')" class="btn-editorial px-6 py-3 rounded-xl bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading text-xs uppercase tracking-wider">
+                Add First Transaction &rarr;
+              </button>
+            </div>
+          </div>
+
+          <p class="text-xs text-navy/70 leading-relaxed">
+            Privacy Note: Street addresses for individual contributors are stored privately for required California FPPC filings and are not shown in the public web table. City, state, ZIP, and occupation/employer (for itemized contributions of $100 or more) are displayed in accordance with California transparency standards.
+          </p>
+        </div>
+
+        <!-- ===============================================================
+             TAB 2: ADD / MANAGE TRANSACTIONS & COMMITTEE SETTINGS
+             =============================================================== -->
+        <div id="tab-panel-manage" class="portal-tab-panel hidden no-print">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+            <!-- Left: Add / Edit Transaction Form -->
+            <div class="lg:col-span-7 bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-6 sm:p-8">
+              <div class="flex items-center justify-between gap-4 mb-5">
+                <div>
+                  <h2 id="tx-form-heading" class="font-display-campaign text-3xl sm:text-4xl text-navy">Record a Transaction</h2>
+                  <p class="text-xs text-navy/70 mt-1">All entries automatically flow into your public ledger and FPPC Form 460 / 497 schedules.</p>
+                </div>
+                <button type="button" id="tx-cancel-edit-btn" onclick="resetTxForm()" class="hidden px-3 py-1.5 rounded-lg border-2 border-navy text-navy font-heading text-xs uppercase tracking-wider">
+                  Cancel Edit
+                </button>
+              </div>
+
+              <form id="transaction-form" onsubmit="saveTransaction(event)" class="space-y-4">
+                <input type="hidden" id="tx-id" value="" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="tx-schedule" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">FPPC Schedule / Type *</label>
+                    <select id="tx-schedule" onchange="toggleScheduleFields()" required class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
+                      <option value="A">Schedule A - Monetary Contribution</option>
+                      <option value="E">Schedule E - Payment / Expenditure</option>
+                      <option value="C">Schedule C - Non-Monetary (In-Kind)</option>
+                      <option value="B">Schedule B - Loan Received</option>
+                      <option value="F">Schedule F - Accrued Expense (Unpaid)</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label for="tx-date" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Transaction Date *</label>
+                    <input id="tx-date" type="date" required class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="sm:col-span-2">
+                    <label for="tx-name" id="tx-name-label" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Contributor Full Name *</label>
+                    <input id="tx-name" type="text" required placeholder="e.g., Jordan Alvarez or Moreno Valley Print Co." class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                  </div>
+
+                  <div>
+                    <label for="tx-amount" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Amount ($) *</label>
+                    <input id="tx-amount" type="number" min="0.01" step="0.01" required placeholder="28.00" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                  </div>
+                </div>
+
+                <!-- Contributor-Specific Fields (Schedules A, B, C) -->
+                <div id="contributor-fields" class="space-y-4">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                      <label for="tx-entity-code" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">FPPC Entity Code</label>
+                      <select id="tx-entity-code" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
+                        <option value="IND">IND - Individual</option>
+                        <option value="COM">COM - Committee</option>
+                        <option value="OTH">OTH - Other (Business/Org)</option>
+                        <option value="PTY">PTY - Political Party</option>
+                        <option value="SCC">SCC - Small Contributor Comm.</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="tx-occupation" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Occupation (Req. $100+)</label>
+                      <input id="tx-occupation" type="text" placeholder="e.g., Teacher, Nurse, Retired" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                    </div>
+                    <div>
+                      <label for="tx-employer" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Employer (Req. $100+)</label>
+                      <input id="tx-employer" type="text" placeholder="e.g., MVUSD or Self-Employed" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Expenditure-Specific Fields (Schedules E, F) -->
+                <div id="expenditure-fields" class="hidden space-y-4">
+                  <div>
+                    <label for="tx-exp-code" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Official FPPC Expenditure Code *</label>
+                    <select id="tx-exp-code" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
+                      <option value="CMP">CMP - Campaign Paraphernalia / Misc. (Lawn Signs, Shirts)</option>
+                      <option value="CNS">CNS - Campaign Consultants</option>
+                      <option value="FIL">FIL - Candidate Filing / Ballot Fees</option>
+                      <option value="FND">FND - Fundraising Events</option>
+                      <option value="LIT">LIT - Campaign Literature and Mailings</option>
+                      <option value="MTG">MTG - Meetings and Appearances</option>
+                      <option value="OFC">OFC - Office Expenses (Supplies, Software, Fees)</option>
+                      <option value="PHO">PHO - Phone Banks</option>
+                      <option value="POL">POL - Polling and Survey Research</option>
+                      <option value="POS">POS - Postage, Delivery and Messenger Services</option>
+                      <option value="PRO">PRO - Professional Services (Legal, Accounting)</option>
+                      <option value="PRT">PRT - Print Ads</option>
+                      <option value="RAD">RAD - Radio Airtime and Production Costs</option>
+                      <option value="RFD">RFD - Returned Contributions</option>
+                      <option value="SAL">SAL - Campaign Workers' Salaries</option>
+                      <option value="TEL">TEL - T.V. or Cable Airtime and Production</option>
+                      <option value="TRC">TRC - Candidate Travel, Lodging, and Meals</option>
+                      <option value="TRS">TRS - Staff / Spouse Travel, Lodging, and Meals</option>
+                      <option value="VOT">VOT - Voter Registration</option>
+                      <option value="WEB">WEB - Information Technology Costs (Website, Email, Digital)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Loan-Specific Fields (Schedule B) -->
+                <div id="loan-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="tx-interest-rate" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Interest Rate (%)</label>
+                    <input id="tx-interest-rate" type="text" placeholder="0%" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                  </div>
+                  <div>
+                    <label for="tx-due-date" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Due Date (if any)</label>
+                    <input id="tx-due-date" type="date" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                  </div>
+                </div>
+
+                <!-- Address Fields (Required for FPPC Forms) -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                  <div class="sm:col-span-5">
+                    <label for="tx-street" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Street Address (FPPC Only)</label>
+                    <input id="tx-street" type="text" placeholder="14177 Frederick St" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                  </div>
+                  <div class="sm:col-span-4">
+                    <label for="tx-city" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">City</label>
+                    <input id="tx-city" type="text" placeholder="Moreno Valley" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                  </div>
+                  <div class="sm:col-span-1">
+                    <label for="tx-state" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">State</label>
+                    <input id="tx-state" type="text" maxlength="2" value="CA" class="w-full px-2 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm uppercase text-center" />
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label for="tx-zip" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">ZIP</label>
+                    <input id="tx-zip" type="text" maxlength="10" placeholder="92553" class="w-full px-3 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="tx-description" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Description / Purpose</label>
+                  <input id="tx-description" type="text" placeholder="e.g., 250 yard signs, ActBlue processing fee, or Online grassroots contribution" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                </div>
+
+                <div class="pt-2 flex flex-wrap gap-3">
+                  <button type="submit" id="tx-submit-btn" class="btn-editorial flex-1 py-3.5 px-6 rounded-xl bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading text-sm uppercase tracking-wider">
+                    Save Transaction
+                  </button>
+                  <button type="button" onclick="openClearConfirm()" class="px-4 py-3.5 rounded-xl border-2 border-navy/40 text-navy hover:border-navy font-heading text-xs uppercase tracking-wider transition-colors">
+                    Clear All
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Right: Committee & Filing Period Settings -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="bg-navy text-ivory rounded-2xl border-2 border-navy shadow-editorial-yellow p-6 sm:p-7 space-y-4">
+                <div>
+                  <h2 class="font-display-campaign text-3xl text-campaignYellow">Committee &amp; FPPC Profile</h2>
+                  <p class="text-xs text-ivory/80 mt-1">These details auto-fill the Cover Page and Summary Page on your generated FPPC forms.</p>
+                </div>
+
+                <form onsubmit="saveCommitteeProfile(event)" class="space-y-3.5">
+                  <div>
+                    <label for="cfg-committee-name" class="block font-heading text-[11px] uppercase tracking-wider text-campaignYellow mb-1">Official Committee Name</label>
+                    <input id="cfg-committee-name" type="text" class="w-full px-3.5 py-2 rounded-lg bg-ivory text-navy text-sm" />
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label for="cfg-fppc-id" class="block font-heading text-[11px] uppercase tracking-wider text-campaignYellow mb-1">FPPC ID Number</label>
+                      <input id="cfg-fppc-id" type="text" placeholder="Pending" class="w-full px-3.5 py-2 rounded-lg bg-ivory text-navy text-sm" />
+                    </div>
+                    <div>
+                      <label for="cfg-starting-cash" class="block font-heading text-[11px] uppercase tracking-wider text-campaignYellow mb-1">Beginning Cash ($)</label>
+                      <input id="cfg-starting-cash" type="number" step="0.01" min="0" class="w-full px-3.5 py-2 rounded-lg bg-ivory text-navy text-sm" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="cfg-treasurer" class="block font-heading text-[11px] uppercase tracking-wider text-campaignYellow mb-1">Treasurer Name</label>
+                    <input id="cfg-treasurer" type="text" placeholder="Treasurer full name" class="w-full px-3.5 py-2 rounded-lg bg-ivory text-navy text-sm" />
+                  </div>
+
+                  <div>
+                    <label for="cfg-address" class="block font-heading text-[11px] uppercase tracking-wider text-campaignYellow mb-1">Committee Mailing Address</label>
+                    <input id="cfg-address" type="text" placeholder="P.O. Box ..., Moreno Valley, CA 92553" class="w-full px-3.5 py-2 rounded-lg bg-ivory text-navy text-sm" />
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label for="cfg-period-start" class="block font-heading text-[11px] uppercase tracking-wider text-campaignYellow mb-1">Period Start Date</label>
+                      <input id="cfg-period-start" type="date" class="w-full px-3 py-2 rounded-lg bg-ivory text-navy text-sm" />
+                    </div>
+                    <div>
+                      <label for="cfg-period-end" class="block font-heading text-[11px] uppercase tracking-wider text-campaignYellow mb-1">Period End Date</label>
+                      <input id="cfg-period-end" type="date" class="w-full px-3 py-2 rounded-lg bg-ivory text-navy text-sm" />
+                    </div>
+                  </div>
+
+                  <button type="submit" class="btn-editorial w-full py-3 rounded-xl bg-campaignYellow text-navy font-heading text-xs uppercase tracking-wider">
+                    Save Committee Details
+                  </button>
+                </form>
+              </div>
+
+              <div class="bg-white rounded-2xl border-2 border-navy p-6 space-y-2">
+                <h3 class="font-display-campaign text-2xl text-navy">Local Workspace Mode</h3>
+                <p class="text-xs text-navy/80 leading-relaxed">
+                  Transactions you enter right now are saved safely in your browser so you can test every feature immediately. When you're ready to connect this portal to your live GitHub / Pages CMS site, we can link it to a shared JSON ledger with one click.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             TAB 3: CALIFORNIA FPPC FORM GENERATOR
+             =============================================================== -->
+        <div id="tab-panel-fppc" class="portal-tab-panel hidden space-y-6">
+
+          <!-- Generator Controls (Hidden when printing) -->
+          <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 no-print">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div class="space-y-2">
+                <h2 class="font-display-campaign text-3xl text-navy">Select California FPPC Form</h2>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" id="fppc-btn-460" onclick="selectFppcForm('460')" class="fppc-select-btn px-4 py-2 rounded-lg border-2 border-navy bg-navy text-campaignYellow font-heading text-xs uppercase tracking-wider">
+                    Form 460 (Full Statement)
+                  </button>
+                  <button type="button" id="fppc-btn-497" onclick="selectFppcForm('497')" class="fppc-select-btn px-4 py-2 rounded-lg border-2 border-navy bg-white text-navy hover:bg-campaignYellow font-heading text-xs uppercase tracking-wider">
+                    Form 497 (24-Hr $1,000+)
+                  </button>
+                  <button type="button" id="fppc-btn-470" onclick="selectFppcForm('470')" class="fppc-select-btn px-4 py-2 rounded-lg border-2 border-navy bg-white text-navy hover:bg-campaignYellow font-heading text-xs uppercase tracking-wider">
+                    Form 470 (Short Form &lt;$2k)
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <button type="button" onclick="exportFppcCSV()" class="btn-editorial px-4 py-3 rounded-xl border-2 border-navy bg-ivory text-navy hover:bg-navy hover:text-ivory font-heading text-xs uppercase tracking-wider">
+                  Export FPPC CSV
+                </button>
+                <button type="button" onclick="window.print()" class="btn-editorial px-5 py-3 rounded-xl bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading text-xs uppercase tracking-wider">
+                  Print / Save as PDF
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-4 pt-4 border-t border-navy/15 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-navy/75">
+              <p>
+                <strong>Filing Notice:</strong> This generator builds FPPC-structured worksheets and schedules from your ledger to simplify preparation. Always verify figures and submit official filings through the Moreno Valley City Clerk / NetFile e-filing system.
+              </p>
+            </div>
+          </div>
+
+          <!-- Printable FPPC Form Container -->
+          <div id="fppc-print-sheet" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-6 sm:p-10 text-navy">
+            <!-- Dynamically rendered by JavaScript -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Campaign Footer -->
+  <footer class="bg-navy-deep text-ivory border-t-4 border-campaignYellow no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-ivory/15">
+        <div class="lg:col-span-4 space-y-4">
+          <a href="index.html" class="inline-block">
+            <img
+              src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/Sideways%20Logo.svg"
+              onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/Sideways%20Logo.png';}"
+              alt="Rylee for Mayor"
+              class="h-12 w-auto brightness-0 invert"
+            />
+          </a>
+          <p class="font-display-campaign text-2xl text-campaignYellow">A City That Works.</p>
+          <p class="text-sm text-ivory/75 leading-relaxed max-w-sm">
+            A grassroots movement for Mayor of Moreno Valley, California in 2028. Listening to residents, investing responsibly, and delivering results.
+          </p>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Campaign</h3>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li><a href="index.html" class="hover:text-campaignYellow transition-colors">Home</a></li>
+            <li><a href="meet-rylee.html" class="hover:text-campaignYellow transition-colors">Meet Rylee</a></li>
+            <li><a href="our-vision.html" class="hover:text-campaignYellow transition-colors">Our Vision</a></li>
+            <li><a href="news.html" class="hover:text-campaignYellow transition-colors">News &amp; Updates</a></li>
+            <li><a href="get-involved.html" class="hover:text-campaignYellow transition-colors">Get Involved</a></li>
+            <li><a href="transparency.html" class="text-campaignYellow hover:underline transition-colors">Transparency Portal</a></li>
+            <li><a href="donate.html" class="hover:text-campaignYellow transition-colors">Donate</a></li>
+            <li><a href="https://brand.voterylee.com/#sign-maker" target="_blank" rel="noopener noreferrer" class="text-campaignYellow hover:underline transition-colors">Supporter Sign Studio &nearr;</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Contact</h3>
+          <ul class="space-y-2.5 text-sm text-ivory/80">
+            <li>General: <a href="mailto:info@voterylee.com" data-cms="general-email" class="text-ivory hover:text-campaignYellow underline underline-offset-2 transition-colors">info@voterylee.com</a></li>
+            <li>Press: <a href="mailto:press@voterylee.com" data-cms="press-email" class="text-ivory hover:text-campaignYellow underline underline-offset-2 transition-colors">press@voterylee.com</a></li>
+            <li>Moreno Valley, California</li>
+            <li class="pt-2">
+              <div class="flex items-center gap-2.5">
+                <a href="#" data-social="instagram" onclick="showToast('Add your official Instagram URL in Pages CMS under Site Settings.'); return false;" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="#" data-social="facebook" onclick="showToast('Add your official Facebook URL in Pages CMS under Site Settings.'); return false;" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                </a>
+                <a href="#" data-social="tiktok" onclick="showToast('Add your official TikTok URL in Pages CMS under Site Settings.'); return false;" aria-label="TikTok" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                </a>
+                <a href="#" data-social="x" onclick="showToast('Add your official X URL in Pages CMS under Site Settings.'); return false;" aria-label="X" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="#" data-social="youtube" onclick="showToast('Add your official YouTube URL in Pages CMS under Site Settings.'); return false;" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Take Action</h3>
+          <a href="donate.html" class="btn-editorial block text-center px-4 py-3 rounded-lg bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-wider">Donate Now</a>
+          <a href="get-involved.html" class="btn-editorial block text-center px-4 py-3 rounded-lg border-2 border-ivory text-ivory hover:bg-ivory hover:text-navy font-heading font-extrabold text-xs uppercase tracking-wider">Volunteer</a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col items-center text-center gap-4">
+        <div data-cms="disclaimer" class="inline-block border-2 border-ivory/60 px-6 py-3 rounded-lg text-xs sm:text-sm font-heading font-bold tracking-wide text-ivory">
+          Paid for by Rylee Peak for Mayor 2028 | FPPC information pending
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-ivory/55">
+          <span>&copy; 2028 Rylee for Mayor. Moreno Valley, California. All rights reserved.</span>
+          <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer" class="text-ivory/45 hover:text-campaignYellow underline underline-offset-2 transition-colors">Edit Site</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Confirmation Modal (No browser confirm()) -->
+  <div id="confirm-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden bg-navy-deep/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="bg-ivory text-navy rounded-2xl border-2 border-campaignYellow shadow-editorial-yellow max-w-md w-full p-6 space-y-4">
+      <h3 id="confirm-modal-title" class="font-display-campaign text-3xl text-navy">Confirm Action</h3>
+      <p id="confirm-modal-msg" class="text-sm text-navy/85 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-lg border-2 border-navy text-navy font-heading text-xs uppercase tracking-wider">Cancel</button>
+        <button type="button" id="confirm-modal-ok" class="btn-editorial px-5 py-2.5 rounded-lg bg-navy text-campaignYellow font-heading text-xs uppercase tracking-wider">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="campaign-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy text-ivory border-2 border-campaignYellow shadow-editorial-yellow rounded-xl p-4 no-print">
+    <div class="flex items-start gap-3">
+      <span class="w-2.5 h-2.5 mt-1.5 rounded-full bg-campaignYellow shrink-0"></span>
+      <p id="campaign-toast-text" class="text-sm font-medium leading-snug"></p>
+      <button type="button" onclick="hideToast()" aria-label="Close message" class="text-ivory/70 hover:text-campaignYellow ml-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Universal Campaign Script -->
+  <script src="campaign.js"></script>
+
+  <!-- Transparency Portal & California FPPC Form Engine -->
+  <script>
+    (function () {
+      const STORAGE_TX_KEY = 'rylee2028_transparency_transactions';
+      const STORAGE_PROFILE_KEY = 'rylee2028_committee_profile';
+
+      const SCHEDULE_LABELS = {
+        A: 'Schedule A (Contribution)',
+        B: 'Schedule B (Loan)',
+        C: 'Schedule C (In-Kind)',
+        E: 'Schedule E (Expenditure)',
+        F: 'Schedule F (Unpaid Bill)'
+      };
+
+      const EXP_CODE_LABELS = {
+        CMP: 'Campaign Paraphernalia / Signs',
+        CNS: 'Campaign Consultants',
+        FIL: 'Filing / Ballot Fees',
+        FND: 'Fundraising Events',
+        LIT: 'Literature & Mailings',
+        MTG: 'Meetings & Appearances',
+        OFC: 'Office & Software Expenses',
+        PHO: 'Phone Banks',
+        POL: 'Polling & Surveys',
+        POS: 'Postage & Delivery',
+        PRO: 'Professional Services',
+        PRT: 'Print Ads',
+        RAD: 'Radio Airtime',
+        RFD: 'Returned Contributions',
+        SAL: 'Campaign Staff Salaries',
+        TEL: 'TV / Cable Airtime',
+        TRC: 'Candidate Travel & Meals',
+        TRS: 'Staff Travel & Meals',
+        VOT: 'Voter Registration',
+        WEB: 'Website & Digital Tech'
+      };
+
+      let transactions = [];
+      let activeFppcForm = '460';
+      let pendingConfirmAction = null;
+
+      let committeeProfile = {
+        committeeName: 'Rylee Peak for Mayor 2028',
+        fppcId: 'Pending',
+        treasurer: 'Pending Official Designation',
+        address: 'Moreno Valley, CA 92553',
+        startingCash: 0,
+        periodStart: '2026-07-01',
+        periodEnd: '2026-12-31'
+      };
+
+      // Helpers
+      function esc(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function fmtMoney(num) {
+        const val = Number(num) || 0;
+        return val.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+      }
+
+      function loadState() {
+        try {
+          const savedTx = localStorage.getItem(STORAGE_TX_KEY);
+          if (savedTx) {
+            const parsed = JSON.parse(savedTx);
+            if (Array.isArray(parsed)) transactions = parsed;
+          }
+          const savedProfile = localStorage.getItem(STORAGE_PROFILE_KEY);
+          if (savedProfile) {
+            committeeProfile = Object.assign(committeeProfile, JSON.parse(savedProfile));
+          }
+        } catch (err) {
+          // Ignore storage read issues
+        }
+        populateProfileForm();
+      }
+
+      function persistState() {
+        try {
+          localStorage.setItem(STORAGE_TX_KEY, JSON.stringify(transactions));
+          localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(committeeProfile));
+        } catch (err) {
+          // Ignore storage write issues
+        }
+      }
+
+      function populateProfileForm() {
+        document.getElementById('cfg-committee-name').value = committeeProfile.committeeName || '';
+        document.getElementById('cfg-fppc-id').value = committeeProfile.fppcId || '';
+        document.getElementById('cfg-treasurer').value = committeeProfile.treasurer || '';
+        document.getElementById('cfg-address').value = committeeProfile.address || '';
+        document.getElementById('cfg-starting-cash').value = committeeProfile.startingCash || 0;
+        document.getElementById('cfg-period-start').value = committeeProfile.periodStart || '';
+        document.getElementById('cfg-period-end').value = committeeProfile.periodEnd || '';
+      }
+
+      // Tabs
+      window.switchPortalTab = function (tabName) {
+        ['ledger', 'manage', 'fppc'].forEach(name => {
+          const panel = document.getElementById('tab-panel-' + name);
+          const btn = document.getElementById('tab-btn-' + name);
+          const isActive = name === tabName;
+          if (panel) panel.classList.toggle('hidden', !isActive);
+          if (btn) {
+            btn.classList.toggle('bg-navy', isActive);
+            btn.classList.toggle('text-campaignYellow', isActive);
+            btn.classList.toggle('bg-white', !isActive);
+            btn.classList.toggle('text-navy', !isActive);
+          }
+        });
+        if (tabName === 'fppc') renderFppcForm();
+      };
+
+      // Dynamic Form Fields by Schedule
+      window.toggleScheduleFields = function () {
+        const sched = document.getElementById('tx-schedule').value;
+        const isContrib = sched === 'A' || sched === 'C' || sched === 'B';
+        const isExp = sched === 'E' || sched === 'F';
+        const isLoan = sched === 'B';
+
+        document.getElementById('contributor-fields').classList.toggle('hidden', !isContrib);
+        document.getElementById('expenditure-fields').classList.toggle('hidden', !isExp);
+        document.getElementById('loan-fields').classList.toggle('hidden', !isLoan);
+
+        const nameLabel = document.getElementById('tx-name-label');
+        if (sched === 'E' || sched === 'F') {
+          nameLabel.textContent = 'Payee / Vendor Full Name *';
+        } else if (sched === 'B') {
+          nameLabel.textContent = 'Lender Full Name *';
+        } else {
+          nameLabel.textContent = 'Contributor Full Name *';
+        }
+      };
+
+      // Save / Update Transaction
+      window.saveTransaction = function (event) {
+        event.preventDefault();
+        const idInput = document.getElementById('tx-id').value;
+        const amountVal = parseFloat(document.getElementById('tx-amount').value);
+        if (isNaN(amountVal) || amountVal <= 0) {
+          window.showToast('Please enter a valid dollar amount greater than $0.');
+          return;
+        }
+
+        const txObj = {
+          id: idInput || ('tx_' + Date.now() + '_' + Math.floor(Math.random() * 1000)),
+          schedule: document.getElementById('tx-schedule').value,
+          date: document.getElementById('tx-date').value,
+          name: document.getElementById('tx-name').value.trim(),
+          amount: Math.round(amountVal * 100) / 100,
+          entityCode: document.getElementById('tx-entity-code').value,
+          occupation: document.getElementById('tx-occupation').value.trim(),
+          employer: document.getElementById('tx-employer').value.trim(),
+          expCode: document.getElementById('tx-exp-code').value,
+          interestRate: document.getElementById('tx-interest-rate').value.trim(),
+          dueDate: document.getElementById('tx-due-date').value,
+          street: document.getElementById('tx-street').value.trim(),
+          city: document.getElementById('tx-city').value.trim(),
+          state: (document.getElementById('tx-state').value.trim() || 'CA').toUpperCase(),
+          zip: document.getElementById('tx-zip').value.trim(),
+          description: document.getElementById('tx-description').value.trim()
+        };
+
+        if (idInput) {
+          const idx = transactions.findIndex(t => t.id === idInput);
+          if (idx !== -1) transactions[idx] = txObj;
+          window.showToast('Transaction updated.');
+        } else {
+          transactions.push(txObj);
+          window.showToast('Transaction added to your transparency ledger.');
+        }
+
+        persistState();
+        resetTxForm();
+        renderAll();
+      };
+
+      window.editTransaction = function (id) {
+        const tx = transactions.find(t => t.id === id);
+        if (!tx) return;
+        document.getElementById('tx-id').value = tx.id;
+        document.getElementById('tx-schedule').value = tx.schedule;
+        toggleScheduleFields();
+        document.getElementById('tx-date').value = tx.date || '';
+        document.getElementById('tx-name').value = tx.name || '';
+        document.getElementById('tx-amount').value = tx.amount;
+        document.getElementById('tx-entity-code').value = tx.entityCode || 'IND';
+        document.getElementById('tx-occupation').value = tx.occupation || '';
+        document.getElementById('tx-employer').value = tx.employer || '';
+        document.getElementById('tx-exp-code').value = tx.expCode || 'OFC';
+        document.getElementById('tx-interest-rate').value = tx.interestRate || '';
+        document.getElementById('tx-due-date').value = tx.dueDate || '';
+        document.getElementById('tx-street').value = tx.street || '';
+        document.getElementById('tx-city').value = tx.city || '';
+        document.getElementById('tx-state').value = tx.state || 'CA';
+        document.getElementById('tx-zip').value = tx.zip || '';
+        document.getElementById('tx-description').value = tx.description || '';
+
+        document.getElementById('tx-form-heading').textContent = 'Edit Transaction';
+        document.getElementById('tx-submit-btn').textContent = 'Update Transaction';
+        document.getElementById('tx-cancel-edit-btn').classList.remove('hidden');
+        switchPortalTab('manage');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      window.resetTxForm = function () {
+        document.getElementById('transaction-form').reset();
+        document.getElementById('tx-id').value = '';
+        document.getElementById('tx-state').value = 'CA';
+        document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
+        document.getElementById('tx-form-heading').textContent = 'Record a Transaction';
+        document.getElementById('tx-submit-btn').textContent = 'Save Transaction';
+        document.getElementById('tx-cancel-edit-btn').classList.add('hidden');
+        toggleScheduleFields();
+      };
+
+      window.saveCommitteeProfile = function (event) {
+        event.preventDefault();
+        committeeProfile.committeeName = document.getElementById('cfg-committee-name').value.trim() || 'Rylee Peak for Mayor 2028';
+        committeeProfile.fppcId = document.getElementById('cfg-fppc-id').value.trim() || 'Pending';
+        committeeProfile.treasurer = document.getElementById('cfg-treasurer').value.trim() || 'Pending';
+        committeeProfile.address = document.getElementById('cfg-address').value.trim() || 'Moreno Valley, CA 92553';
+        committeeProfile.startingCash = parseFloat(document.getElementById('cfg-starting-cash').value) || 0;
+        committeeProfile.periodStart = document.getElementById('cfg-period-start').value;
+        committeeProfile.periodEnd = document.getElementById('cfg-period-end').value;
+        persistState();
+        renderAll();
+        window.showToast('Committee and FPPC filing profile saved.');
+      };
+
+      // Custom Confirmation Modal
+      function openConfirmModal(title, msg, onConfirm) {
+        document.getElementById('confirm-modal-title').textContent = title;
+        document.getElementById('confirm-modal-msg').textContent = msg;
+        pendingConfirmAction = onConfirm;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      }
+
+      window.closeConfirmModal = function () {
+        pendingConfirmAction = null;
+        document.getElementById('confirm-modal').classList.add('hidden');
+      };
+
+      document.getElementById('confirm-modal-ok').addEventListener('click', function () {
+        if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+        window.closeConfirmModal();
+      });
+
+      window.requestDeleteTx = function (id) {
+        const tx = transactions.find(t => t.id === id);
+        if (!tx) return;
+        openConfirmModal(
+          'Delete Transaction?',
+          'Remove ' + tx.name + ' (' + fmtMoney(tx.amount) + ') from your campaign ledger? This cannot be undone.',
+          function () {
+            transactions = transactions.filter(t => t.id !== id);
+            persistState();
+            renderAll();
+            window.showToast('Transaction removed.');
+          }
+        );
+      };
+
+      window.openClearConfirm = function () {
+        if (transactions.length === 0) {
+          window.showToast('Your ledger is already empty.');
+          return;
+        }
+        openConfirmModal(
+          'Clear All Transactions?',
+          'This will remove all ' + transactions.length + ' entries from your local workspace. Export a JSON backup first if you want to keep a copy.',
+          function () {
+            transactions = [];
+            persistState();
+            renderAll();
+            window.showToast('All transactions cleared.');
+          }
+        );
+      };
+
+      // Demo Data (Clearly labeled so user can test FPPC calculations immediately)
+      window.loadSampleTransactions = function () {
+        const samples = [
+          { id: 'demo_1', schedule: 'A', date: '2026-10-05', name: 'Elena Ramirez', amount: 28, entityCode: 'IND', occupation: 'Elementary Teacher', employer: 'Moreno Valley USD', street: '24100 Alessandro Blvd', city: 'Moreno Valley', state: 'CA', zip: '92553', description: 'Online grassroots contribution (Demo)' },
+          { id: 'demo_2', schedule: 'A', date: '2026-10-12', name: 'Marcus Washington', amount: 150, entityCode: 'IND', occupation: 'Registered Nurse', employer: 'Riverside University Health', street: '12850 Perris Blvd', city: 'Moreno Valley', state: 'CA', zip: '92553', description: 'Grassroots supporter contribution (Demo)' },
+          { id: 'demo_3', schedule: 'A', date: '2026-10-19', name: 'Priya Patel', amount: 1000, entityCode: 'IND', occupation: 'Small Business Owner', employer: 'Sunnymead Coffee Roasters', street: '23900 Sunnymead Blvd', city: 'Moreno Valley', state: 'CA', zip: '92553', description: 'Major donor contribution for Form 497 test (Demo)' },
+          { id: 'demo_4', schedule: 'C', date: '2026-10-22', name: 'Carlos Mendoza', amount: 120, entityCode: 'IND', occupation: 'Graphic Designer', employer: 'Self-Employed', street: '14220 Heacock St', city: 'Moreno Valley', state: 'CA', zip: '92553', description: 'In-kind event banner design (Demo)' },
+          { id: 'demo_5', schedule: 'E', date: '2026-10-25', name: 'Inland Valley Union Printers', amount: 340, expCode: 'CMP', street: '1120 Citrus Ave', city: 'Riverside', state: 'CA', zip: '92507', description: '100 grassroots yard signs (Demo)' },
+          { id: 'demo_6', schedule: 'E', date: '2026-11-02', name: 'ActBlue Technical Services', amount: 46.55, expCode: 'OFC', street: '366 Summer St', city: 'Somerville', state: 'MA', zip: '02144', description: 'Online donation processing fees (Demo)' },
+          { id: 'demo_7', schedule: 'E', date: '2026-11-10', name: 'Moreno Valley Community Center', amount: 175, expCode: 'MTG', street: '14075 Frederick St', city: 'Moreno Valley', state: 'CA', zip: '92553', description: 'Town hall room rental (Demo)' },
+          { id: 'demo_8', schedule: 'F', date: '2026-11-18', name: 'Local Digital Mail Co.', amount: 225, expCode: 'LIT', street: '22500 Town Cir', city: 'Moreno Valley', state: 'CA', zip: '92553', description: 'Pending invoice for neighborhood door hangers (Demo)' }
+        ];
+        transactions = samples;
+        persistState();
+        renderAll();
+        window.showToast('Demo transactions loaded! Try the FPPC Form Generator tab to see Form 460 & 497 in action.');
+      };
+
+      // Calculate Cumulative Totals by Contributor Name (for California $100 itemization rule)
+      function getContributorCumulatives() {
+        const map = {};
+        transactions.forEach(tx => {
+          if (tx.schedule === 'A' || tx.schedule === 'C') {
+            const key = tx.name.trim().toLowerCase();
+            map[key] = (map[key] || 0) + tx.amount;
+          }
+        });
+        return map;
+      }
+
+      // Core Financial Calculations
+      function computeMetrics() {
+        const schedA = transactions.filter(t => t.schedule === 'A');
+        const schedB = transactions.filter(t => t.schedule === 'B');
+        const schedC = transactions.filter(t => t.schedule === 'C');
+        const schedE = transactions.filter(t => t.schedule === 'E');
+        const schedF = transactions.filter(t => t.schedule === 'F');
+
+        const totalA = schedA.reduce((s, t) => s + t.amount, 0);
+        const totalB = schedB.reduce((s, t) => s + t.amount, 0);
+        const totalC = schedC.reduce((s, t) => s + t.amount, 0);
+        const totalE = schedE.reduce((s, t) => s + t.amount, 0);
+        const totalF = schedF.reduce((s, t) => s + t.amount, 0);
+
+        const totalRaised = totalA + totalB + totalC;
+        const cashReceipts = totalA + totalB;
+        const cashOnHand = (Number(committeeProfile.startingCash) || 0) + cashReceipts - totalE;
+        const avgContrib = schedA.length > 0 ? totalA / schedA.length : 0;
+
+        const cumMap = getContributorCumulatives();
+        const itemizedA = schedA.filter(t => (cumMap[t.name.trim().toLowerCase()] || 0) >= 100);
+        const unitemizedA = schedA.filter(t => (cumMap[t.name.trim().toLowerCase()] || 0) < 100);
+        const itemizedE = schedE.filter(t => t.amount >= 100);
+        const unitemizedE = schedE.filter(t => t.amount < 100);
+
+        return {
+          schedA, schedB, schedC, schedE, schedF,
+          totalA, totalB, totalC, totalE, totalF,
+          totalRaised, cashReceipts, cashOnHand, avgContrib,
+          cumMap, itemizedA, unitemizedA, itemizedE, unitemizedE
+        };
+      }
+
+      // Render Summary, Breakdown Bars, Public Table, and Active FPPC Form
+      window.renderAll = function () {
+        const m = computeMetrics();
+
+        // Top Summary Cards
+        document.getElementById('stat-raised').textContent = fmtMoney(m.totalRaised);
+        document.getElementById('stat-raised-sub').textContent = (m.schedA.length + m.schedC.length + m.schedB.length) + ' contributions & loans';
+        document.getElementById('stat-spent').textContent = fmtMoney(m.totalE);
+        document.getElementById('stat-spent-sub').textContent = m.schedE.length + ' payments made';
+        document.getElementById('stat-cash').textContent = fmtMoney(m.cashOnHand);
+        document.getElementById('stat-cash-sub').textContent = 'Starting cash: ' + fmtMoney(committeeProfile.startingCash);
+        document.getElementById('stat-avg').textContent = fmtMoney(m.avgContrib);
+        document.getElementById('stat-unpaid-sub').textContent = 'Accrued unpaid bills: ' + fmtMoney(m.totalF);
+
+        // Spending Breakdown Bars
+        const spendContainer = document.getElementById('spending-breakdown');
+        if (m.schedE.length === 0) {
+          spendContainer.innerHTML = '<p class="text-sm text-navy/60 py-2">No expenditures recorded yet.</p>';
+        } else {
+          const byCode = {};
+          m.schedE.forEach(t => {
+            const code = t.expCode || 'OFC';
+            byCode[code] = (byCode[code] || 0) + t.amount;
+          });
+          const sortedCodes = Object.entries(byCode).sort((a, b) => b[1] - a[1]);
+          spendContainer.innerHTML = sortedCodes.map(([code, amt]) => {
+            const pct = m.totalE > 0 ? Math.round((amt / m.totalE) * 100) : 0;
+            const label = EXP_CODE_LABELS[code] || code;
+            return `
+              <div>
+                <div class="flex justify-between text-xs font-heading text-navy mb-1">
+                  <span>${esc(code)} - ${esc(label)}</span>
+                  <span>${fmtMoney(amt)} (${pct}%)</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-ivory-warm border border-navy/20 overflow-hidden">
+                  <div class="h-full bg-navy rounded-full" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Contributions Breakdown Bars
+        const contribContainer = document.getElementById('contribution-breakdown');
+        if (m.totalRaised === 0) {
+          contribContainer.innerHTML = '<p class="text-sm text-navy/60 py-2">No contributions recorded yet.</p>';
+        } else {
+          const unitemizedSum = m.unitemizedA.reduce((s, t) => s + t.amount, 0);
+          const itemizedSum = m.itemizedA.reduce((s, t) => s + t.amount, 0);
+          const buckets = [
+            { label: 'Grassroots Under $100 (Unitemized)', amt: unitemizedSum, bar: 'bg-campaignYellow' },
+            { label: 'Itemized Contributions ($100+)', amt: itemizedSum, bar: 'bg-navy' },
+            { label: 'Non-Monetary / In-Kind (Sched. C)', amt: m.totalC, bar: 'bg-navy-light' },
+            { label: 'Loans Received (Sched. B)', amt: m.totalB, bar: 'bg-navy-muted' }
+          ].filter(b => b.amt > 0);
+
+          contribContainer.innerHTML = buckets.map(b => {
+            const pct = Math.round((b.amt / m.totalRaised) * 100);
+            return `
+              <div>
+                <div class="flex justify-between text-xs font-heading text-navy mb-1">
+                  <span>${esc(b.label)}</span>
+                  <span>${fmtMoney(b.amt)} (${pct}%)</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-ivory-warm border border-navy/20 overflow-hidden">
+                  <div class="h-full ${b.bar} rounded-full" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        // Public Ledger Table
+        const search = (document.getElementById('ledger-search').value || '').trim().toLowerCase();
+        const typeFilter = document.getElementById('ledger-type-filter').value;
+        const sortBy = document.getElementById('ledger-sort').value;
+
+        let filtered = transactions.filter(t => {
+          if (typeFilter !== 'ALL' && t.schedule !== typeFilter) return false;
+          if (!search) return true;
+          const hay = [t.name, t.city, t.occupation, t.employer, t.description, t.expCode, SCHEDULE_LABELS[t.schedule]].join(' ').toLowerCase();
+          return hay.includes(search);
+        });
+
+        filtered.sort((a, b) => {
+          if (sortBy === 'date-desc') return (b.date || '').localeCompare(a.date || '');
+          if (sortBy === 'date-asc') return (a.date || '').localeCompare(b.date || '');
+          if (sortBy === 'amount-desc') return b.amount - a.amount;
+          return a.amount - b.amount;
+        });
+
+        document.getElementById('ledger-count-badge').textContent = filtered.length + (filtered.length === 1 ? ' Entry' : ' Entries');
+
+        const tbody = document.getElementById('public-ledger-body');
+        const emptyState = document.getElementById('ledger-empty-state');
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = '';
+          emptyState.classList.remove('hidden');
+        } else {
+          emptyState.classList.add('hidden');
+          tbody.innerHTML = filtered.map(t => {
+            const isOut = t.schedule === 'E' || t.schedule === 'F';
+            const badgeClass = isOut
+              ? 'bg-navy text-ivory'
+              : 'bg-campaignYellow text-navy';
+            const cityLine = [t.city, t.state].filter(Boolean).join(', ') + (t.zip ? ' ' + t.zip : '');
+            const occLine = (t.schedule === 'A' || t.schedule === 'C') && (t.occupation || t.employer)
+              ? `<div class="text-xs text-navy/65">${esc([t.occupation, t.employer].filter(Boolean).join(' / '))}</div>`
+              : '';
+            const codeDesc = isOut
+              ? `<span class="inline-block px-1.5 py-0.5 rounded bg-ivory-warm border border-navy/25 font-heading text-[10px] mr-1">${esc(t.expCode || 'OFC')}</span>${esc(t.description || EXP_CODE_LABELS[t.expCode] || '')}`
+              : esc(t.description || (t.entityCode || 'IND'));
+
+            return `
+              <tr class="hover:bg-ivory/70 transition-colors">
+                <td class="py-3.5 px-4 whitespace-nowrap font-medium text-navy/85">${esc(t.date)}</td>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                  <span class="px-2.5 py-1 rounded-md font-heading text-[11px] uppercase tracking-wider ${badgeClass}">Sched. ${esc(t.schedule)}</span>
+                </td>
+                <td class="py-3.5 px-4 font-semibold text-navy">${esc(t.name)}</td>
+                <td class="py-3.5 px-4 text-navy/85">
+                  <div>${esc(cityLine || 'Moreno Valley, CA')}</div>
+                  ${occLine}
+                </td>
+                <td class="py-3.5 px-4 text-navy/85 max-w-xs">${codeDesc}</td>
+                <td class="py-3.5 px-4 whitespace-nowrap text-right font-heading text-base text-navy">${isOut ? '-' : '+'}${fmtMoney(t.amount)}</td>
+                <td class="py-3.5 px-4 whitespace-nowrap text-right space-x-2">
+                  <button type="button" onclick="editTransaction('${esc(t.id)}')" class="text-xs font-heading uppercase text-navy underline hover:text-navy-light">Edit</button>
+                  <button type="button" onclick="requestDeleteTx('${esc(t.id)}')" class="text-xs font-heading uppercase text-navy/60 hover:text-navy underline">Remove</button>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+
+        renderFppcForm();
+      };
+
+      // FPPC Form Selector & Renderer
+      window.selectFppcForm = function (formId) {
+        activeFppcForm = formId;
+        ['460', '497', '470'].forEach(id => {
+          const btn = document.getElementById('fppc-btn-' + id);
+          const isActive = id === formId;
+          if (btn) {
+            btn.classList.toggle('bg-navy', isActive);
+            btn.classList.toggle('text-campaignYellow', isActive);
+            btn.classList.toggle('bg-white', !isActive);
+            btn.classList.toggle('text-navy', !isActive);
+          }
+        });
+        renderFppcForm();
+      };
+
+      function renderFppcForm() {
+        const container = document.getElementById('fppc-print-sheet');
+        if (!container) return;
+        const m = computeMetrics();
+
+        if (activeFppcForm === '460') {
+          const itemizedASum = m.itemizedA.reduce((s, t) => s + t.amount, 0);
+          const unitemizedASum = m.unitemizedA.reduce((s, t) => s + t.amount, 0);
+          const itemizedESum = m.itemizedE.reduce((s, t) => s + t.amount, 0);
+          const unitemizedESum = m.unitemizedE.reduce((s, t) => s + t.amount, 0);
+          const totalExpenditures = m.totalE + m.totalF + m.totalC;
+
+          container.innerHTML = `
+            <!-- FORM 460 HEADER -->
+            <div class="border-b-4 border-navy pb-5 mb-6 flex flex-col sm:flex-row justify-between gap-4">
+              <div>
+                <p class="font-heading text-xs uppercase tracking-widest text-navy/70">California Fair Political Practices Commission</p>
+                <h2 class="font-display-campaign text-4xl sm:text-5xl text-navy mt-1">FPPC Form 460</h2>
+                <p class="text-sm font-semibold text-navy">Recipient Committee Campaign Statement Worksheet</p>
+              </div>
+              <div class="text-sm sm:text-right space-y-1">
+                <p><strong>Committee:</strong> ${esc(committeeProfile.committeeName)}</p>
+                <p><strong>FPPC ID:</strong> ${esc(committeeProfile.fppcId)}</p>
+                <p><strong>Treasurer:</strong> ${esc(committeeProfile.treasurer)}</p>
+                <p><strong>Period:</strong> ${esc(committeeProfile.periodStart)} through ${esc(committeeProfile.periodEnd)}</p>
+              </div>
+            </div>
+
+            <!-- SUMMARY PAGE -->
+            <div class="mb-8">
+              <h3 class="font-heading text-sm uppercase tracking-wider bg-navy text-campaignYellow px-4 py-2 rounded-t-lg">Summary Page (Auto-Calculated Totals)</h3>
+              <div class="border-2 border-navy border-t-0 rounded-b-lg divide-y divide-navy/15 text-sm">
+                <div class="grid grid-cols-12 p-3 bg-ivory-warm font-heading text-xs uppercase">
+                  <div class="col-span-9">Contributions Received</div>
+                  <div class="col-span-3 text-right">Column A (This Period)</div>
+                </div>
+                <div class="grid grid-cols-12 p-3"><div class="col-span-9">1. Monetary Contributions (Schedule A, Line 3)</div><div class="col-span-3 text-right font-semibold">${fmtMoney(m.totalA)}</div></div>
+                <div class="grid grid-cols-12 p-3"><div class="col-span-9">2. Loans Received (Schedule B, Part 1)</div><div class="col-span-3 text-right font-semibold">${fmtMoney(m.totalB)}</div></div>
+                <div class="grid grid-cols-12 p-3"><div class="col-span-9">3. Subtotal Cash Contributions (Lines 1 + 2)</div><div class="col-span-3 text-right font-semibold">${fmtMoney(m.cashReceipts)}</div></div>
+                <div class="grid grid-cols-12 p-3"><div class="col-span-9">4. Nonmonetary Contributions (Schedule C, Line 3)</div><div class="col-span-3 text-right font-semibold">${fmtMoney(m.totalC)}</div></div>
+                <div class="grid grid-cols-12 p-3 bg-ivory font-heading"><div class="col-span-9">5. TOTAL CONTRIBUTIONS RECEIVED (Lines 3 + 4)</div><div class="col-span-3 text-right">${fmtMoney(m.totalRaised)}</div></div>
+
+                <div class="grid grid-cols-12 p-3 bg-ivory-warm font-heading text-xs uppercase">
+                  <div class="col-span-9">Expenditures Made</div>
+                  <div class="col-span-3 text-right">Column A (This Period)</div>
+                </div>
+                <div class="grid grid-cols-12 p-3"><div class="col-span-9">6. Payments Made (Schedule E, Line 4)</div><div class="col-span-3 text-right font-semibold">${fmtMoney(m.totalE)}</div></div>
+                <div class="grid grid-cols-12 p-3"><div class="col-span-9">9. Accrued Expenses / Unpaid Bills (Schedule F, Line 3)</div><div class="col-span-3 text-right font-semibold">${fmtMoney(m.totalF)}</div></div>
+                <div class="grid grid-cols-12 p-3"><div class="col-span-9">10. Nonmonetary Adjustment (Line 4)</div><div class="col-span-3 text-right font-semibold">${fmtMoney(m.totalC)}</div></div>
+                <div class="grid grid-cols-12 p-3 bg-ivory font-heading"><div class="col-span-9">11. TOTAL EXPENDITURES MADE (Lines 6 + 9 + 10)</div><div class="col-span-3 text-right">${fmtMoney(totalExpenditures)}</div></div>
+
+                <div class="grid grid-cols-12 p-3 bg-ivory-warm font-heading text-xs uppercase">
+                  <div class="col-span-9">Current Cash Statement</div>
+                  <div class="col-span-3 text-right">Amount</div>
+                </div>
+                <div class="grid grid-cols-12 p-3"><div class="col-span-9">12. Beginning Cash Balance</div><div class="col-span-3 text-right font-semibold">${fmtMoney(committeeProfile.startingCash)}</div></div>
+                <div class="grid grid-cols-12 p-3"><div class="col-span-9">13. Cash Receipts (Line 3)</div><div class="col-span-3 text-right font-semibold">${fmtMoney(m.cashReceipts)}</div></div>
+                <div class="grid grid-cols-12 p-3"><div class="col-span-9">15. Cash Payments (Line 6)</div><div class="col-span-3 text-right font-semibold">${fmtMoney(m.totalE)}</div></div>
+                <div class="grid grid-cols-12 p-3 bg-campaignYellow/40 font-heading"><div class="col-span-9">16. ENDING CASH BALANCE (Lines 12 + 13 - 15)</div><div class="col-span-3 text-right">${fmtMoney(m.cashOnHand)}</div></div>
+              </div>
+            </div>
+
+            <!-- SCHEDULE A -->
+            <div class="mb-8 fppc-page-break">
+              <h3 class="font-heading text-sm uppercase tracking-wider bg-navy text-campaignYellow px-4 py-2 rounded-t-lg">Schedule A: Monetary Contributions Received</h3>
+              <div class="border-2 border-navy border-t-0 rounded-b-lg overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-ivory-warm border-b border-navy">
+                      <th class="p-2.5">Date</th>
+                      <th class="p-2.5">Full Name &amp; Street Address</th>
+                      <th class="p-2.5">Code</th>
+                      <th class="p-2.5">Occupation &amp; Employer</th>
+                      <th class="p-2.5 text-right">Amount</th>
+                      <th class="p-2.5 text-right">Cumulative</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-navy/15">
+                    ${m.itemizedA.length === 0
+                      ? '<tr><td colspan="6" class="p-4 text-center text-navy/60">No itemized contributions ($100+ cumulative) in this period.</td></tr>'
+                      : m.itemizedA.map(t => `
+                        <tr>
+                          <td class="p-2.5 whitespace-nowrap">${esc(t.date)}</td>
+                          <td class="p-2.5"><strong>${esc(t.name)}</strong><br />${esc([t.street, t.city, t.state, t.zip].filter(Boolean).join(', '))}</td>
+                          <td class="p-2.5">${esc(t.entityCode || 'IND')}</td>
+                          <td class="p-2.5">${esc([t.occupation, t.employer].filter(Boolean).join(' / ') || 'Pending')}</td>
+                          <td class="p-2.5 text-right font-semibold">${fmtMoney(t.amount)}</td>
+                          <td class="p-2.5 text-right">${fmtMoney(m.cumMap[t.name.trim().toLowerCase()] || t.amount)}</td>
+                        </tr>
+                      `).join('')}
+                  </tbody>
+                </table>
+                <div class="p-3 bg-ivory border-t border-navy text-xs space-y-1">
+                  <div class="flex justify-between"><span>Line 1. Itemized Monetary Contributions ($100 or more):</span><strong>${fmtMoney(itemizedASum)}</strong></div>
+                  <div class="flex justify-between"><span>Line 2. Unitemized Monetary Contributions (Less than $100 - ${m.unitemizedA.length} entries):</span><strong>${fmtMoney(unitemizedASum)}</strong></div>
+                  <div class="flex justify-between font-heading pt-1 border-t border-navy/20"><span>Line 3. Total Monetary Contributions (Carry to Summary Line 1):</span><span>${fmtMoney(m.totalA)}</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCHEDULE E -->
+            <div class="mb-8">
+              <h3 class="font-heading text-sm uppercase tracking-wider bg-navy text-campaignYellow px-4 py-2 rounded-t-lg">Schedule E: Payments Made</h3>
+              <div class="border-2 border-navy border-t-0 rounded-b-lg overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-ivory-warm border-b border-navy">
+                      <th class="p-2.5">Date</th>
+                      <th class="p-2.5">Payee Full Name &amp; Address</th>
+                      <th class="p-2.5">Code</th>
+                      <th class="p-2.5">Description of Payment</th>
+                      <th class="p-2.5 text-right">Amount Paid</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-navy/15">
+                    ${m.itemizedE.length === 0
+                      ? '<tr><td colspan="5" class="p-4 text-center text-navy/60">No itemized payments ($100 or more) in this period.</td></tr>'
+                      : m.itemizedE.map(t => `
+                        <tr>
+                          <td class="p-2.5 whitespace-nowrap">${esc(t.date)}</td>
+                          <td class="p-2.5"><strong>${esc(t.name)}</strong><br />${esc([t.street, t.city, t.state, t.zip].filter(Boolean).join(', '))}</td>
+                          <td class="p-2.5 font-heading">${esc(t.expCode || 'OFC')}</td>
+                          <td class="p-2.5">${esc(t.description || EXP_CODE_LABELS[t.expCode] || '')}</td>
+                          <td class="p-2.5 text-right font-semibold">${fmtMoney(t.amount)}</td>
+                        </tr>
+                      `).join('')}
+                  </tbody>
+                </table>
+                <div class="p-3 bg-ivory border-t border-navy text-xs space-y-1">
+                  <div class="flex justify-between"><span>Line 1. Itemized Payments Made ($100 or more):</span><strong>${fmtMoney(itemizedESum)}</strong></div>
+                  <div class="flex justify-between"><span>Line 2. Unitemized Payments Made (Less than $100 - ${m.unitemizedE.length} entries):</span><strong>${fmtMoney(unitemizedESum)}</strong></div>
+                  <div class="flex justify-between font-heading pt-1 border-t border-navy/20"><span>Line 4. Total Payments Made (Carry to Summary Line 6):</span><span>${fmtMoney(m.totalE)}</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCHEDULE C & F (Shown if entries exist) -->
+            ${m.schedC.length > 0 ? `
+              <div class="mb-8">
+                <h3 class="font-heading text-sm uppercase tracking-wider bg-navy text-campaignYellow px-4 py-2 rounded-t-lg">Schedule C: Nonmonetary Contributions Received</h3>
+                <div class="border-2 border-navy border-t-0 rounded-b-lg overflow-x-auto">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead><tr class="bg-ivory-warm border-b border-navy"><th class="p-2.5">Date</th><th class="p-2.5">Contributor</th><th class="p-2.5">Goods / Services</th><th class="p-2.5 text-right">Fair Market Value</th></tr></thead>
+                    <tbody class="divide-y divide-navy/15">
+                      ${m.schedC.map(t => `<tr><td class="p-2.5">${esc(t.date)}</td><td class="p-2.5"><strong>${esc(t.name)}</strong> (${esc(t.city || 'Moreno Valley')})</td><td class="p-2.5">${esc(t.description)}</td><td class="p-2.5 text-right font-semibold">${fmtMoney(t.amount)}</td></tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ` : ''}
+
+            ${m.schedF.length > 0 ? `
+              <div>
+                <h3 class="font-heading text-sm uppercase tracking-wider bg-navy text-campaignYellow px-4 py-2 rounded-t-lg">Schedule F: Accrued Expenses (Unpaid Bills)</h3>
+                <div class="border-2 border-navy border-t-0 rounded-b-lg overflow-x-auto">
+                  <table class="w-full text-left border-collapse text-xs">
+                    <thead><tr class="bg-ivory-warm border-b border-navy"><th class="p-2.5">Date</th><th class="p-2.5">Payee</th><th class="p-2.5">Code</th><th class="p-2.5">Description</th><th class="p-2.5 text-right">Amount Incurred</th></tr></thead>
+                    <tbody class="divide-y divide-navy/15">
+                      ${m.schedF.map(t => `<tr><td class="p-2.5">${esc(t.date)}</td><td class="p-2.5"><strong>${esc(t.name)}</strong></td><td class="p-2.5 font-heading">${esc(t.expCode || 'OFC')}</td><td class="p-2.5">${esc(t.description)}</td><td class="p-2.5 text-right font-semibold">${fmtMoney(t.amount)}</td></tr>`).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            ` : ''}
+          `;
+        } else if (activeFppcForm === '497') {
+          // Form 497: Contributions of $1,000+ (single or cumulative)
+          const qualifying = m.schedA.concat(m.schedC, m.schedB).filter(t => {
+            const cum = m.cumMap[t.name.trim().toLowerCase()] || t.amount;
+            return t.amount >= 1000 || cum >= 1000;
+          });
+
+          container.innerHTML = `
+            <div class="border-b-4 border-navy pb-5 mb-6 flex flex-col sm:flex-row justify-between gap-4">
+              <div>
+                <p class="font-heading text-xs uppercase tracking-widest text-navy/70">California Fair Political Practices Commission</p>
+                <h2 class="font-display-campaign text-4xl sm:text-5xl text-navy mt-1">FPPC Form 497</h2>
+                <p class="text-sm font-semibold text-navy">24-Hour / 10-Day Contribution Report ($1,000+)</p>
+              </div>
+              <div class="text-sm sm:text-right space-y-1">
+                <p><strong>Committee:</strong> ${esc(committeeProfile.committeeName)}</p>
+                <p><strong>FPPC ID:</strong> ${esc(committeeProfile.fppcId)}</p>
+                <p><strong>Address:</strong> ${esc(committeeProfile.address)}</p>
+              </div>
+            </div>
+
+            <p class="text-sm text-navy/85 mb-5">
+              California law requires filing Form 497 within 24 hours whenever a committee receives a contribution (or cumulative contributions from one source) totaling <strong>$1,000 or more</strong> during the 90-day election cycle before an election.
+            </p>
+
+            <div class="border-2 border-navy rounded-lg overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-navy text-campaignYellow font-heading uppercase">
+                    <th class="p-3">Date Received</th>
+                    <th class="p-3">Contributor Name &amp; Address</th>
+                    <th class="p-3">Code</th>
+                    <th class="p-3">Occupation &amp; Employer</th>
+                    <th class="p-3 text-right">Amount</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-navy/15">
+                  ${qualifying.length === 0
+                    ? '<tr><td colspan="5" class="p-6 text-center text-navy/70">No contributions of $1,000 or more are currently recorded in your ledger.</td></tr>'
+                    : qualifying.map(t => `
+                      <tr>
+                        <td class="p-3 whitespace-nowrap">${esc(t.date)}</td>
+                        <td class="p-3"><strong>${esc(t.name)}</strong><br />${esc([t.street, t.city, t.state, t.zip].filter(Boolean).join(', '))}</td>
+                        <td class="p-3">${esc(t.entityCode || 'IND')}</td>
+                        <td class="p-3">${esc([t.occupation, t.employer].filter(Boolean).join(' / ') || 'Pending')}</td>
+                        <td class="p-3 text-right font-semibold">${fmtMoney(t.amount)}</td>
+                      </tr>
+                    `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `;
+        } else {
+          // Form 470: Short Form (< $2,000 raised AND < $2,000 spent)
+          const eligible = m.totalRaised < 2000 && m.totalE < 2000;
+          container.innerHTML = `
+            <div class="border-b-4 border-navy pb-5 mb-6 flex flex-col sm:flex-row justify-between gap-4">
+              <div>
+                <p class="font-heading text-xs uppercase tracking-widest text-navy/70">California Fair Political Practices Commission</p>
+                <h2 class="font-display-campaign text-4xl sm:text-5xl text-navy mt-1">FPPC Form 470</h2>
+                <p class="text-sm font-semibold text-navy">Officeholder and Candidate Campaign Statement (Short Form)</p>
+              </div>
+              <div class="text-sm sm:text-right space-y-1">
+                <p><strong>Candidate:</strong> Rylee Peak</p>
+                <p><strong>Office Sought:</strong> Mayor of Moreno Valley (2028)</p>
+                <p><strong>Committee:</strong> ${esc(committeeProfile.committeeName)}</p>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-xl border-2 border-navy ${eligible ? 'bg-campaignYellow/30' : 'bg-ivory-warm'} mb-6">
+              <p class="font-heading text-sm uppercase tracking-wider text-navy mb-1">
+                ${eligible ? 'Eligibility Check: Under $2,000 Threshold' : 'Eligibility Check: $2,000 Threshold Reached'}
+              </p>
+              <p class="text-sm text-navy/85">
+                ${eligible
+                  ? 'Your recorded contributions (' + fmtMoney(m.totalRaised) + ') and expenditures (' + fmtMoney(m.totalE) + ') are currently both under $2,000. If you do not anticipate raising or spending $2,000 or more in the calendar year, Form 470 may apply.'
+                  : 'Your campaign has reached or exceeded $2,000 in contributions or expenditures. Under California law, once you cross $2,000 you must file Form 410 (Statement of Organization) and Form 460 instead of Form 470.'}
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+              <div class="p-4 rounded-xl border border-navy/25 bg-ivory">
+                <p class="text-xs font-heading uppercase text-navy/65">Current Total Raised</p>
+                <p class="font-display-campaign text-3xl text-navy mt-1">${fmtMoney(m.totalRaised)}</p>
+              </div>
+              <div class="p-4 rounded-xl border border-navy/25 bg-ivory">
+                <p class="text-xs font-heading uppercase text-navy/65">Current Total Spent</p>
+                <p class="font-display-campaign text-3xl text-navy mt-1">${fmtMoney(m.totalE)}</p>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      // CSV & JSON Exports
+      function downloadFile(filename, content, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function csvCell(val) {
+        const str = String(val === null || val === undefined ? '' : val);
+        return '"' + str.replace(/"/g, '""') + '"';
+      }
+
+      window.exportPublicCSV = function () {
+        if (transactions.length === 0) {
+          window.showToast('Add at least one transaction before exporting.');
+          return;
+        }
+        const headers = ['Date', 'Schedule', 'Name', 'City', 'State', 'ZIP', 'Occupation', 'Employer', 'FPPC_Code', 'Description', 'Amount'];
+        const rows = transactions.map(t => [
+          t.date, 'Schedule ' + t.schedule, t.name, t.city, t.state, t.zip,
+          t.occupation || '', t.employer || '', t.expCode || t.entityCode || '', t.description || '', t.amount.toFixed(2)
+        ].map(csvCell).join(','));
+        downloadFile('rylee-for-mayor-public-ledger.csv', [headers.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
+        window.showToast('Public transparency CSV downloaded.');
+      };
+
+      window.exportFppcCSV = function () {
+        if (transactions.length === 0) {
+          window.showToast('Add at least one transaction before exporting.');
+          return;
+        }
+        const headers = ['Schedule', 'Date', 'Entity_Code', 'Name', 'Street_Address', 'City', 'State', 'ZIP', 'Occupation', 'Employer', 'Expenditure_Code', 'Description', 'Amount'];
+        const rows = transactions.map(t => [
+          t.schedule, t.date, t.entityCode || '', t.name, t.street || '', t.city || '', t.state || 'CA', t.zip || '',
+          t.occupation || '', t.employer || '', t.expCode || '', t.description || '', t.amount.toFixed(2)
+        ].map(csvCell).join(','));
+        downloadFile('rylee-for-mayor-fppc-' + activeFppcForm + '.csv', [headers.join(','), ...rows].join('\n'), 'text/csv;charset=utf-8;');
+        window.showToast('FPPC Form ' + activeFppcForm + ' CSV downloaded (includes full addresses for e-filing).');
+      };
+
+      window.exportBackupJSON = function () {
+        const payload = {
+          committee: committeeProfile,
+          transactions: transactions
+        };
+        downloadFile('rylee-for-mayor-finances.json', JSON.stringify(payload, null, 2), 'application/json');
+        window.showToast('JSON ledger backup downloaded.');
+      };
+
+      window.importBackupJSON = function (event) {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            if (Array.isArray(parsed)) {
+              transactions = parsed;
+            } else if (parsed && Array.isArray(parsed.transactions)) {
+              transactions = parsed.transactions;
+              if (parsed.committee) {
+                committeeProfile = Object.assign(committeeProfile, parsed.committee);
+                populateProfileForm();
+              }
+            } else {
+              throw new Error('Invalid format');
+            }
+            persistState();
+            renderAll();
+            window.showToast('Imported ' + transactions.length + ' transactions successfully.');
+          } catch (err) {
+            window.showToast('Could not read that JSON file. Please select a valid campaign ledger export.');
+          }
+          event.target.value = '';
+        };
+        reader.readAsText(file);
+      };
+
+      // Initialize Portal
+      document.addEventListener('DOMContentLoaded', function () {
+        loadState();
+        document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
+        toggleScheduleFields();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
