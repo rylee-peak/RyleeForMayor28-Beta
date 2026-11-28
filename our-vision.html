@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Vision | Rylee Peak for Mayor 2028 | Moreno Valley, CA</title>
+  <meta name="description" content="Explore Rylee Peak's 2028 starting priorities for Moreno Valley: A City That Works, Opportunity for Everyone, Invest in Our Community, Safe Communities, and A Voice for Residents." />
+
+  <link rel="stylesheet" type="text/css" href="https://webfonts.fortfoundry.com/css/kensington.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#1B285F', deep: '#111A42', light: '#293A82', muted: '#3A4A8C' },
+            campaignYellow: { DEFAULT: '#F2C94C', hover: '#E4B833', soft: '#F9E6A2' },
+            ivory: { DEFAULT: '#F9F9F4', warm: '#F1F0E4' }
+          },
+          fontFamily: {
+            display: ['Kensington', 'Anton', 'Impact', 'sans-serif'],
+            heading: ['Montserrat', 'sans-serif'],
+            sans: ['Public Sans', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            'editorial-navy': '6px 6px 0px #1B285F',
+            'editorial-yellow': '6px 6px 0px #F2C94C',
+            'editorial-sm': '4px 4px 0px #1B285F'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root { --navy: #1B285F; --navy-deep: #111A42; --yellow: #F2C94C; --ivory: #F9F9F4; }
+    body { background-color: var(--ivory); color: var(--navy); font-family: 'Public Sans', system-ui, sans-serif; overflow-x: hidden; }
+    .font-display-campaign { font-family: 'Kensington', 'Anton', 'Impact', sans-serif; letter-spacing: 0.01em; line-height: 0.98; }
+    .btn-editorial { transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease; }
+    .btn-editorial:hover { transform: translate(-2px, -2px); }
+    .btn-editorial:active { transform: translate(1px, 1px); }
+    .nav-link { position: relative; }
+    .nav-link::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0%; height: 3px; background-color: var(--yellow); transition: width 0.2s ease; }
+    .nav-link:hover::after, .nav-link.active-link::after { width: 100%; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-campaignYellow selection:text-navy">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b-2 border-navy">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3 group focus:outline-none" aria-label="Rylee Peak for Mayor 2028 Home">
+          <img
+            src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/Sideways%20Logo.svg"
+            onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/Sideways%20Logo.png';}"
+            alt="Rylee Peak for Mayor of Moreno Valley"
+            class="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+          />
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Home</a>
+          <a href="meet-rylee.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Meet Rylee</a>
+          <a href="our-vision.html" class="nav-link active-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Our Vision</a>
+          <a href="news.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">News &amp; Updates</a>
+          <a href="get-involved.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Get Involved</a>
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="get-involved.html" class="px-4 py-2.5 rounded-lg border-2 border-navy font-heading font-extrabold text-xs uppercase tracking-wider text-navy hover:bg-navy hover:text-ivory transition-colors">Volunteer</a>
+          <a href="donate.html" class="btn-editorial px-5 py-2.5 rounded-lg bg-campaignYellow border-2 border-navy shadow-editorial-sm font-heading font-extrabold text-xs uppercase tracking-wider text-navy hover:bg-campaignYellow-hover">Donate</a>
+        </div>
+
+        <div class="flex lg:hidden items-center gap-2">
+          <a href="donate.html" class="px-3.5 py-2 rounded-lg bg-campaignYellow border-2 border-navy font-heading font-extrabold text-xs uppercase tracking-wider text-navy">Donate</a>
+          <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="p-2.5 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-ivory transition-colors">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy text-ivory border-t-2 border-campaignYellow">
+      <div class="px-5 py-6 space-y-2">
+        <a href="index.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Home</a>
+        <a href="meet-rylee.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Meet Rylee</a>
+        <a href="our-vision.html" class="block px-4 py-3 rounded-lg bg-campaignYellow text-navy font-heading font-extrabold text-base uppercase tracking-wider">Our Vision</a>
+        <a href="news.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">News &amp; Updates</a>
+        <a href="get-involved.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Get Involved</a>
+        <div class="pt-4 grid grid-cols-2 gap-3 border-t border-ivory/20">
+          <a href="get-involved.html" class="text-center px-4 py-3 rounded-lg border-2 border-ivory font-heading font-extrabold text-sm uppercase tracking-wider text-ivory">Volunteer</a>
+          <a href="donate.html" class="text-center px-4 py-3 rounded-lg bg-campaignYellow font-heading font-extrabold text-sm uppercase tracking-wider text-navy">Donate</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Hero -->
+    <section class="bg-navy text-ivory border-b-4 border-campaignYellow py-14 lg:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p class="inline-block bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-widest px-3 py-1 rounded mb-4">
+          2028 Starting Platform
+        </p>
+        <h1 class="font-display-campaign text-6xl sm:text-7xl text-ivory max-w-4xl">
+          Our Vision for <span class="text-campaignYellow">A City That Works.</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-ivory/90 max-w-3xl mt-4 leading-relaxed">
+          A serious platform isn't written in isolation. It's built alongside the people who live here. Below are the five core pillars guiding our campaign, with starting ideas we will expand and refine with Moreno Valley residents.
+        </p>
+      </div>
+    </section>
+
+    <!-- Living Platform Banner -->
+    <div class="bg-campaignYellow border-b-2 border-navy py-4">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-navy">
+        <p class="text-sm font-semibold">
+          <strong>Living Platform:</strong> These priorities are our starting framework for 2028 and will continue to grow through neighborhood listening sessions.
+        </p>
+        <a href="#resident-idea-form" class="font-heading font-extrabold text-xs uppercase tracking-wider underline whitespace-nowrap">
+          Submit Your Idea &darr;
+        </a>
+      </div>
+    </div>
+
+    <!-- Expanded 5 Priorities -->
+    <section class="py-16 lg:py-24 bg-ivory border-b-2 border-navy">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+
+        <article id="priority-1" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-8 lg:p-10 scroll-mt-24">
+          <div class="flex flex-col lg:flex-row gap-8">
+            <div class="lg:w-1/3">
+              <span class="inline-block px-3 py-1 rounded bg-navy text-campaignYellow font-heading font-extrabold text-xs uppercase tracking-widest mb-3">Priority 01</span>
+              <h2 class="font-display-campaign text-4xl sm:text-5xl text-navy">A City That Works</h2>
+              <p class="text-sm font-semibold text-navy/75 mt-2">Responsive, accessible, accountable, and effective city government.</p>
+            </div>
+            <div class="lg:w-2/3 space-y-4 text-navy/90 leading-relaxed">
+              <p>
+                Residents shouldn't have to fight through red tape just to get a pothole repaired, a permit answered, or a straightforward response from City Hall. Local government works best when it is practical, transparent, and focused on service delivery.
+              </p>
+              <div class="bg-ivory rounded-xl border border-navy/20 p-5">
+                <h3 class="font-heading font-extrabold text-xs uppercase tracking-wider text-navy mb-3">Starting Directions &amp; Potential Solutions</h3>
+                <ul class="space-y-2 text-sm sm:text-base">
+                  <li class="flex items-start gap-2.5"><span class="text-navy font-black">&bull;</span><span>Improve response times and clear tracking for resident service requests across city departments.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-navy font-black">&bull;</span><span>Modernize city communications so residents can easily access services, budgets, and updates online and in person.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-navy font-black">&bull;</span><span>Practice responsible, transparent budgeting that prioritizes core neighborhood needs over pet projects.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="priority-2" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-8 lg:p-10 scroll-mt-24">
+          <div class="flex flex-col lg:flex-row gap-8">
+            <div class="lg:w-1/3">
+              <span class="inline-block px-3 py-1 rounded bg-navy text-campaignYellow font-heading font-extrabold text-xs uppercase tracking-widest mb-3">Priority 02</span>
+              <h2 class="font-display-campaign text-4xl sm:text-5xl text-navy">Opportunity for Everyone</h2>
+              <p class="text-sm font-semibold text-navy/75 mt-2">Economic opportunity, local businesses, working families, and helping residents get ahead.</p>
+            </div>
+            <div class="lg:w-2/3 space-y-4 text-navy/90 leading-relaxed">
+              <p>
+                Moreno Valley shouldn't just be a place people commute out of every morning. We can build a stronger local economy that backs neighborhood small businesses, attracts quality jobs, and gives working families a real shot at stability.
+              </p>
+              <div class="bg-ivory rounded-xl border border-navy/20 p-5">
+                <h3 class="font-heading font-extrabold text-xs uppercase tracking-wider text-navy mb-3">Starting Directions &amp; Potential Solutions</h3>
+                <ul class="space-y-2 text-sm sm:text-base">
+                  <li class="flex items-start gap-2.5"><span class="text-navy font-black">&bull;</span><span>Cut unnecessary hurdles for local entrepreneurs and small businesses opening or growing in Moreno Valley.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-navy font-black">&bull;</span><span>Partner with local schools, colleges, and trades to connect residents with career pathways and good-paying jobs.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-navy font-black">&bull;</span><span>Ensure new development delivers genuine community benefits and strong wages, not just traffic and strain.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="priority-3" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-8 lg:p-10 scroll-mt-24">
+          <div class="flex flex-col lg:flex-row gap-8">
+            <div class="lg:w-1/3">
+              <span class="inline-block px-3 py-1 rounded bg-navy text-campaignYellow font-heading font-extrabold text-xs uppercase tracking-widest mb-3">Priority 03</span>
+              <h2 class="font-display-campaign text-4xl sm:text-5xl text-navy">Invest in Our Community</h2>
+              <p class="text-sm font-semibold text-navy/75 mt-2">Parks, recreation, infrastructure, public spaces, and quality of life.</p>
+            </div>
+            <div class="lg:w-2/3 space-y-4 text-navy/90 leading-relaxed">
+              <p>
+                Every neighborhood in Moreno Valley deserves safe streets, well-kept parks, vibrant youth and senior recreation programs, and public spaces we're proud to share with our families.
+              </p>
+              <div class="bg-ivory rounded-xl border border-navy/20 p-5">
+                <h3 class="font-heading font-extrabold text-xs uppercase tracking-wider text-navy mb-3">Starting Directions &amp; Potential Solutions</h3>
+                <ul class="space-y-2 text-sm sm:text-base">
+                  <li class="flex items-start gap-2.5"><span class="text-navy font-black">&bull;</span><span>Prioritize park maintenance, shade, lighting, and accessible community recreation spaces across all districts.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-navy font-black">&bull;</span><span>Focus infrastructure dollars on road quality, safer crosswalks, sidewalks, and smart neighborhood traffic solutions.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-navy font-black">&bull;</span><span>Support community arts, libraries, and gathering spaces that bring Moreno Valley together.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="priority-4" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-8 lg:p-10 scroll-mt-24">
+          <div class="flex flex-col lg:flex-row gap-8">
+            <div class="lg:w-1/3">
+              <span class="inline-block px-3 py-1 rounded bg-navy text-campaignYellow font-heading font-extrabold text-xs uppercase tracking-widest mb-3">Priority 04</span>
+              <h2 class="font-display-campaign text-4xl sm:text-5xl text-navy">Safe Communities</h2>
+              <p class="text-sm font-semibold text-navy/75 mt-2">Effective public safety, community wellbeing, and accountability.</p>
+            </div>
+            <div class="lg:w-2/3 space-y-4 text-navy/90 leading-relaxed">
+              <p>
+                Every family in Moreno Valley deserves to feel safe in their home, on their street, and in their neighborhood park. Real public safety combines effective emergency response, accountability, and proactive investments in community wellbeing.
+              </p>
+              <div class="bg-ivory rounded-xl border border-navy/20 p-5">
+                <h3 class="font-heading font-extrabold text-xs uppercase tracking-wider text-navy mb-3">Starting Directions &amp; Potential Solutions</h3>
+                <ul class="space-y-2 text-sm sm:text-base">
+                  <li class="flex items-start gap-2.5"><span class="text-navy font-black">&bull;</span><span>Focus on reliable, responsive public safety services paired with strong community trust and clear accountability.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-navy font-black">&bull;</span><span>Invest in street lighting, traffic safety, and preventative youth and mental health resources that keep neighborhoods strong.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-navy font-black">&bull;</span><span>Strengthen coordination between city services, county partners, and local nonprofits to address root causes effectively.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="priority-5" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-8 lg:p-10 scroll-mt-24">
+          <div class="flex flex-col lg:flex-row gap-8">
+            <div class="lg:w-1/3">
+              <span class="inline-block px-3 py-1 rounded bg-navy text-campaignYellow font-heading font-extrabold text-xs uppercase tracking-widest mb-3">Priority 05</span>
+              <h2 class="font-display-campaign text-4xl sm:text-5xl text-navy">A Voice for Residents</h2>
+              <p class="text-sm font-semibold text-navy/75 mt-2">Transparency, listening, and meaningful public participation.</p>
+            </div>
+            <div class="lg:w-2/3 space-y-4 text-navy/90 leading-relaxed">
+              <p>
+                City Hall belongs to the people of Moreno Valley. Residents shouldn't find out about major neighborhood decisions only after they've already been approved.
+              </p>
+              <div class="bg-ivory rounded-xl border border-navy/20 p-5">
+                <h3 class="font-heading font-extrabold text-xs uppercase tracking-wider text-navy mb-3">Starting Directions &amp; Potential Solutions</h3>
+                <ul class="space-y-2 text-sm sm:text-base">
+                  <li class="flex items-start gap-2.5"><span class="text-navy font-black">&bull;</span><span>Host regular, accessible neighborhood town halls and listening sessions across every part of the city.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-navy font-black">&bull;</span><span>Provide plain-language summaries of major council decisions, land-use proposals, and budget priorities well in advance.</span></li>
+                  <li class="flex items-start gap-2.5"><span class="text-navy font-black">&bull;</span><span>Expand multilingual outreach so every Moreno Valley household has an equal seat at the table.</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Resident Idea Form -->
+        <div id="resident-idea-form" class="bg-navy text-ivory rounded-2xl border-2 border-navy shadow-editorial-yellow p-8 lg:p-10 scroll-mt-24">
+          <h2 class="font-display-campaign text-4xl sm:text-5xl text-campaignYellow mb-2">
+            What should we prioritize in your neighborhood?
+          </h2>
+          <p class="text-ivory/85 mb-6 max-w-2xl">
+            Tell Rylee what's working, what's broken, and what you want to see from Moreno Valley's next Mayor.
+          </p>
+          <form onsubmit="handleIdeaForm(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input type="text" name="name" required placeholder="Your name *" class="w-full px-4 py-3 rounded-lg bg-ivory text-navy border-2 border-campaignYellow/60 placeholder-navy/50 font-medium" />
+            <input type="email" name="email" required placeholder="Your email *" class="w-full px-4 py-3 rounded-lg bg-ivory text-navy border-2 border-campaignYellow/60 placeholder-navy/50 font-medium" />
+            <select name="topic" class="w-full md:col-span-2 px-4 py-3 rounded-lg bg-ivory text-navy border-2 border-campaignYellow/60 font-medium">
+              <option value="A City That Works">Topic: A City That Works (City Services &amp; Government)</option>
+              <option value="Opportunity for Everyone">Topic: Opportunity for Everyone (Jobs &amp; Small Business)</option>
+              <option value="Invest in Our Community">Topic: Invest in Our Community (Parks &amp; Infrastructure)</option>
+              <option value="Safe Communities">Topic: Safe Communities</option>
+              <option value="A Voice for Residents">Topic: A Voice for Residents (Transparency)</option>
+              <option value="Other">Topic: Other Idea</option>
+            </select>
+            <textarea name="message" rows="4" required placeholder="Share your idea or concern for Moreno Valley... *" class="w-full md:col-span-2 px-4 py-3 rounded-lg bg-ivory text-navy border-2 border-campaignYellow/60 placeholder-navy/50 font-medium"></textarea>
+            <div class="md:col-span-2">
+              <button type="submit" class="btn-editorial px-7 py-3.5 rounded-lg bg-campaignYellow text-navy font-heading font-extrabold text-sm uppercase tracking-wider">
+                Send to Rylee's Team &rarr;
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Campaign Footer -->
+  <footer class="bg-navy-deep text-ivory border-t-4 border-campaignYellow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-ivory/15">
+        <div class="lg:col-span-4 space-y-4">
+          <a href="index.html" class="inline-block">
+            <img
+              src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/Sideways%20Logo.svg"
+              onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/Sideways%20Logo.png';}"
+              alt="Rylee Peak for Mayor 2028"
+              class="h-12 w-auto brightness-0 invert"
+            />
+          </a>
+          <p class="font-display-campaign text-2xl text-campaignYellow">A City That Works.</p>
+          <p class="text-sm text-ivory/75 leading-relaxed max-w-sm">
+            A grassroots movement for Mayor of Moreno Valley, California in 2028. Listening to residents, investing responsibly, and delivering results.
+          </p>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Campaign</h3>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li><a href="index.html" class="hover:text-campaignYellow transition-colors">Home</a></li>
+            <li><a href="meet-rylee.html" class="hover:text-campaignYellow transition-colors">Meet Rylee</a></li>
+            <li><a href="our-vision.html" class="hover:text-campaignYellow transition-colors">Our Vision</a></li>
+            <li><a href="news.html" class="hover:text-campaignYellow transition-colors">News &amp; Updates</a></li>
+            <li><a href="get-involved.html" class="hover:text-campaignYellow transition-colors">Get Involved</a></li>
+            <li><a href="donate.html" class="hover:text-campaignYellow transition-colors">Donate</a></li>
+            <li><a href="https://brand.voterylee.com/#sign-maker" target="_blank" rel="noopener noreferrer" class="text-campaignYellow hover:underline transition-colors">Supporter Sign Studio &nearr;</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Contact</h3>
+          <ul class="space-y-2.5 text-sm text-ivory/80">
+            <li>General: <span class="text-ivory">info@voterylee.com</span> <span class="text-xs text-ivory/50">(placeholder)</span></li>
+            <li>Press: <span class="text-ivory">press@voterylee.com</span> <span class="text-xs text-ivory/50">(placeholder)</span></li>
+            <li>Moreno Valley, California</li>
+            <li class="pt-2">
+              <div class="flex items-center gap-2.5">
+                <a href="#" onclick="showToast('Add your official Instagram URL here.'); return false;" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="#" onclick="showToast('Add your official Facebook URL here.'); return false;" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                </a>
+                <a href="#" onclick="showToast('Add your official TikTok URL here.'); return false;" aria-label="TikTok" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                </a>
+                <a href="#" onclick="showToast('Add your official X URL here.'); return false;" aria-label="X" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="#" onclick="showToast('Add your official YouTube URL here.'); return false;" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Take Action</h3>
+          <a href="donate.html" class="btn-editorial block text-center px-4 py-3 rounded-lg bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-wider">Donate Now</a>
+          <a href="get-involved.html" class="btn-editorial block text-center px-4 py-3 rounded-lg border-2 border-ivory text-ivory hover:bg-ivory hover:text-navy font-heading font-extrabold text-xs uppercase tracking-wider">Volunteer</a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col items-center text-center gap-4">
+        <div class="inline-block border-2 border-ivory/60 px-6 py-3 rounded-lg text-xs sm:text-sm font-heading font-bold tracking-wide text-ivory">
+          Paid for by Rylee Peak for Mayor 2028 | FPPC information pending
+        </div>
+        <p class="text-xs text-ivory/55">
+          &copy; 2028 Rylee Peak for Mayor. Moreno Valley, California. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="campaign-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy text-ivory border-2 border-campaignYellow shadow-editorial-yellow rounded-xl p-4">
+    <div class="flex items-start gap-3">
+      <span class="w-2.5 h-2.5 mt-1.5 rounded-full bg-campaignYellow shrink-0"></span>
+      <p id="campaign-toast-text" class="text-sm font-medium leading-snug"></p>
+      <button type="button" onclick="hideToast()" aria-label="Close message" class="text-ivory/70 hover:text-campaignYellow ml-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const btn = document.getElementById('mobile-menu-btn');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      const willOpen = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !willOpen);
+      openIcon.classList.toggle('hidden', willOpen);
+      closeIcon.classList.toggle('hidden', !willOpen);
+      btn.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    function handleIdeaForm(event) {
+      event.preventDefault();
+      event.target.reset();
+      showToast('Thank you for sharing your priority with Rylee! Connect your form handler when deploying.');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('campaign-toast');
+      document.getElementById('campaign-toast-text').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 5000);
+    }
+    function hideToast() {
+      document.getElementById('campaign-toast').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
