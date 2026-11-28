@@ -3,10 +3,32 @@
 body {
 background-color: #F9F9F4;
 color: #1B285F;
-font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+font-family: "halyard-text", system-ui, -apple-system, sans-serif;
+font-weight: 300;
+font-style: normal;
+-webkit-font-smoothing: antialiased;
+-moz-osx-font-smoothing: grayscale;
 }
 
-/* Primary Display Headlines: Adobe Fonts Kensington (Anton fallback) */
+/* Emphasized body copy uses Halyard Text Medium (500) */
+strong,
+b,
+p.font-medium,
+p.font-semibold,
+p.font-bold,
+span.font-medium,
+span.font-semibold,
+li.font-medium,
+li.font-semibold,
+div.font-medium,
+div.font-semibold,
+input,
+select,
+textarea {
+font-weight: 500;
+}
+
+/* Primary Display Headlines: Adobe Fonts Kensington Compressed Black (Anton fallback) */
 .font-display-campaign {
 font-family: "kensington", "Anton", Impact, sans-serif;
 font-weight: 900;
@@ -15,21 +37,41 @@ line-height: 0.96;
 letter-spacing: -0.01em;
 }
 
-/* Primary Navigation Links */
+/* Subheadings, Navigation, Buttons & Labels: Halyard Display Medium (500) */
+.font-heading {
+font-family: "halyard-display", system-ui, -apple-system, sans-serif;
+font-weight: 500;
+font-style: normal;
+line-height: 1.2;
+}
+
+/* Standard subheadings & nav links use Halyard Display Medium (500) */
+.font-heading.font-bold {
+font-weight: 500;
+}
+
+/* Emphasized subheadings, CTA buttons, badges & donation amounts use Halyard Display Semibold (600) */
+.font-heading.font-semibold,
+.font-heading.font-extrabold,
+.font-heading.font-black {
+font-weight: 600;
+}
+
+/* Active & hover underline treatment for desktop navigation */
 .nav-link {
 position: relative;
-transition: color 0.2s ease;
+white-space: nowrap;
 }
 
 .nav-link::after {
-content: "";
+content: '';
 position: absolute;
 left: 0;
-bottom: -2px;
+bottom: -4px;
 width: 0;
 height: 3px;
 background-color: #F2C94C;
-transition: width 0.22s ease;
+transition: width 0.2s ease;
 }
 
 .nav-link:hover::after,
@@ -37,7 +79,7 @@ transition: width 0.22s ease;
 width: 100%;
 }
 
-/* Editorial Campaign Buttons */
+/* Editorial button press interaction */
 .btn-editorial {
 transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
@@ -50,15 +92,15 @@ transform: translate(-2px, -2px);
 transform: translate(1px, 1px);
 }
 
-/* Clean Grid Texture for Editable Photo/Video Placeholders */
+/* Subtle grid texture for authentic photo placeholders */
 .photo-placeholder-grid {
 background-image:
-linear-gradient(to right, rgba(242, 201, 76, 0.12) 1px, transparent 1px),
-linear-gradient(to bottom, rgba(242, 201, 76, 0.12) 1px, transparent 1px);
+linear-gradient(to right, rgba(242, 201, 76, 0.08) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(242, 201, 76, 0.08) 1px, transparent 1px);
 background-size: 28px 28px;
 }
 
-/* Accessible Focus Rings */
+/* Accessible focus outlines */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
