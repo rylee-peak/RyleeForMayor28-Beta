@@ -126,6 +126,83 @@
   }
 
   // ---------------------------------------------------------------------------
+  // 2. Navigation, Top Donate Banner & Toast Controls
+  // ---------------------------------------------------------------------------
+  window.toggleMobileMenu = function () {
+    const menu = document.getElementById('mobile-menu');
+    const btn = document.getElementById('mobile-menu-btn');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    if (!menu || !btn) return;
+    const isHidden = menu.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', String(!isHidden));
+    if (iconOpen && iconClose) {
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    }
+  };
+
+  window.dismissDonateBanner = function () {
+    const banner = document.getElementById('top-donate-banner');
+    if (banner) banner.classList.add('hidden');
+  };
+
+  window.showToast = function (message) {
+    const toast = document.getElementById('campaign-toast');
+    const text = document.getElementById('campaign-toast-text');
+    if (!toast || !text) return;
+    text.textContent = message;
+    toast.classList.remove('hidden');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(window.hideToast, 6000);
+  };
+
+  window.hideToast = function () {
+    const toast = document.getElementById('campaign-toast');
+    if (toast) toast.classList.add('hidden');
+  };
+
+  // ---------------------------------------------------------------------------
+  // 3. Grassroots Form & Share Handlers
+  // ---------------------------------------------------------------------------
+  window.handleQuickSignup = function (event) {
+    event.preventDefault();
+    const form = event.target;
+    const firstName = (form.firstName && form.firstName.value.trim()) || 'friend';
+    window.showToast('Thanks for joining Rylee for Mayor, ' + firstName + '! Your signup is ready to connect to your form service.');
+    form.reset();
+  };
+
+  window.handleVolunteerForm = function (event) {
+    event.preventDefault();
+    const form = event.target;
+    const firstName = (form.firstName && form.firstName.value.trim()) || 'neighbor';
+    window.showToast('Welcome to Team Rylee, ' + firstName + '! Your volunteer signup is ready to connect to your form service.');
+    form.reset();
+  };
+
+  window.handleIdeaForm = function (event) {
+    event.preventDefault();
+    const form = event.target;
+    const name = (form.name && form.name.value.trim()) || 'neighbor';
+    window.showToast('Thank you, ' + name + '! Your priority idea for Moreno Valley has been recorded.');
+    form.reset();
+  };
+
+  window.copyCampaignLink = function () {
+    const url = window.location.origin && window.location.origin !== 'null'
+      ? window.location.origin
+      : 'https://voterylee.com';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url)
+        .then(() => window.showToast('Campaign link copied! Share it with your neighbors.'))
+        .catch(() => window.showToast('Share our campaign at voterylee.com!'));
+    } else {
+      window.showToast('Share our campaign at voterylee.com!');
+    }
+  };
+
+  // ---------------------------------------------------------------------------
   // 4. Donate Page & ActBlue Express Lane Controls
   // ---------------------------------------------------------------------------
   function updateDonateButton() {

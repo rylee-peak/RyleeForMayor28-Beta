@@ -3,8 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Get Involved | Rylee Peak for Mayor 2028 | Moreno Valley, CA</title>
-  <meta name="description" content="Volunteer, host a community conversation, make a supporter sign, and join the grassroots movement for Rylee Peak for Mayor of Moreno Valley 2028." />
+  <title>Rylee for Mayor | A City That Works | Moreno Valley, CA</title>
+  <meta name="description" content="Rylee for Mayor of Moreno Valley, California. A City That Works. Join our grassroots movement for a city government that listens, delivers, and puts people first." />
+
+  <!-- Favicon (For/MV Logo) -->
+  <link rel="icon" type="image/svg+xml" href="https://brand.voterylee.com/Logos/W:%20Background/SVG/For%20MV%20Logo.svg" />
+  <link rel="icon" type="image/png" href="https://brand.voterylee.com/Logos/W:%20Background/PNG/For%20MV%20Logo.png" />
+  <link rel="apple-touch-icon" href="https://brand.voterylee.com/Logos/W:%20Background/PNG/For%20MV%20Logo.png" />
 
   <link rel="stylesheet" type="text/css" href="https://webfonts.fortfoundry.com/css/kensington.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,28 +43,76 @@
 
   <!-- Universal Campaign Stylesheet -->
   <link rel="stylesheet" href="styles.css" />
+  <!-- Home-Only Styles: Flowing Hover Gradient on Featured $28 Banner Button -->
+  <style>
+    .donate-btn-featured {
+      background-color: #FFFFFF;
+      background-image: linear-gradient(125deg, #FFFFFF 0%, #FFFFFF 42%, #F9E086 52%, #F2C94C 62%, #F2C94C 100%);
+      background-size: 250% 250%;
+      background-position: 38% 38%;
+      transition: background-position 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .donate-btn-featured:hover {
+      background-position: 100% 100%;
+    }
+  </style>
 </head>
 <body class="antialiased selection:bg-campaignYellow selection:text-navy">
+
+  <!-- Top Grassroots Donate Banner (ActBlue Express Lane) -->
+  <div id="top-donate-banner" class="relative bg-navy-light text-ivory border-b-2 border-navy-deep">
+    <button
+      type="button"
+      onclick="dismissDonateBanner()"
+      aria-label="Close donation banner"
+      class="absolute top-3.5 right-3.5 sm:top-5 sm:right-6 w-8 h-8 rounded-full border-2 border-ivory/80 text-ivory hover:bg-ivory hover:text-navy flex items-center justify-center transition-colors"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-8 sm:py-10 pr-14 sm:pr-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center">
+        <div class="md:col-span-6 space-y-2.5">
+          <h2 class="font-display-campaign text-4xl sm:text-5xl text-ivory tracking-tight">Donate now!</h2>
+          <p class="text-base sm:text-lg text-ivory/90 leading-snug max-w-md">
+            Our campaign is powered by Moreno Valley residents like you, not special interests trying to buy City Hall.
+          </p>
+          <p class="text-[11px] text-ivory/75 leading-relaxed max-w-md pt-1">
+            If you've saved your payment information with ActBlue Express, your donation will go through immediately.
+          </p>
+        </div>
+
+        <div class="md:col-span-6 grid grid-cols-2 gap-3">
+          <a href="donate.html?amount=10" data-actblue-amount="10" data-actblue-ref="top_bar_10" onclick="donateWithActBlue(event, 10, 'top_bar_10', true)" class="py-3.5 px-4 rounded-md bg-white text-navy hover:bg-campaignYellow font-heading font-extrabold text-base text-center shadow-sm transition-colors">$10</a>
+          <a href="donate.html?amount=28" data-actblue-amount="28" data-actblue-ref="top_bar_28" onclick="donateWithActBlue(event, 28, 'top_bar_28', true)" class="donate-btn-featured py-3.5 px-4 rounded-md text-navy font-heading font-extrabold text-base text-center shadow-sm">$28</a>
+          <a href="donate.html?amount=100" data-actblue-amount="100" data-actblue-ref="top_bar_100" onclick="donateWithActBlue(event, 100, 'top_bar_100', true)" class="py-3.5 px-4 rounded-md bg-white text-navy hover:bg-campaignYellow font-heading font-extrabold text-base text-center shadow-sm transition-colors">$100</a>
+          <a href="donate.html?amount=250" data-actblue-amount="250" data-actblue-ref="top_bar_250" onclick="donateWithActBlue(event, 250, 'top_bar_250', true)" class="py-3.5 px-4 rounded-md bg-white text-navy hover:bg-campaignYellow font-heading font-extrabold text-base text-center shadow-sm transition-colors">$250</a>
+          <a href="donate.html?amount=500" data-actblue-amount="500" data-actblue-ref="top_bar_500" onclick="donateWithActBlue(event, 500, 'top_bar_500', true)" class="py-3.5 px-4 rounded-md bg-white text-navy hover:bg-campaignYellow font-heading font-extrabold text-base text-center shadow-sm transition-colors">$500</a>
+          <a href="donate.html" data-actblue-amount="other" data-actblue-ref="top_bar_other" onclick="donateWithActBlue(event, 0, 'top_bar_other', false)" class="py-3.5 px-4 rounded-md bg-white text-navy hover:bg-campaignYellow font-heading font-extrabold text-sm sm:text-base text-center shadow-sm transition-colors">Other amount</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Sticky Header -->
   <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b-2 border-navy">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
-        <a href="index.html" class="flex items-center gap-3 group focus:outline-none" aria-label="Rylee Peak for Mayor 2028 Home">
+        <a href="index.html" class="flex items-center gap-3 group focus:outline-none" aria-label="Rylee for Mayor Home">
           <img
             src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/Sideways%20Logo.svg"
             onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/Sideways%20Logo.png';}"
-            alt="Rylee Peak for Mayor of Moreno Valley"
+            alt="Rylee for Mayor"
             class="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]"
           />
         </a>
 
         <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
-          <a href="index.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Home</a>
+          <a href="index.html" class="nav-link active-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Home</a>
           <a href="meet-rylee.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Meet Rylee</a>
           <a href="our-vision.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Our Vision</a>
           <a href="news.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">News &amp; Updates</a>
-          <a href="get-involved.html" class="nav-link active-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Get Involved</a>
+          <a href="get-involved.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Get Involved</a>
         </nav>
 
         <div class="hidden lg:flex items-center gap-3">
@@ -79,11 +132,11 @@
 
     <div id="mobile-menu" class="hidden lg:hidden bg-navy text-ivory border-t-2 border-campaignYellow">
       <div class="px-5 py-6 space-y-2">
-        <a href="index.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Home</a>
+        <a href="index.html" class="block px-4 py-3 rounded-lg bg-campaignYellow text-navy font-heading font-extrabold text-base uppercase tracking-wider">Home</a>
         <a href="meet-rylee.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Meet Rylee</a>
         <a href="our-vision.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Our Vision</a>
         <a href="news.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">News &amp; Updates</a>
-        <a href="get-involved.html" class="block px-4 py-3 rounded-lg bg-campaignYellow text-navy font-heading font-extrabold text-base uppercase tracking-wider">Get Involved</a>
+        <a href="get-involved.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Get Involved</a>
         <div class="pt-4 grid grid-cols-2 gap-3 border-t border-ivory/20">
           <a href="get-involved.html" class="text-center px-4 py-3 rounded-lg border-2 border-ivory font-heading font-extrabold text-sm uppercase tracking-wider text-ivory">Volunteer</a>
           <a href="donate.html" class="text-center px-4 py-3 rounded-lg bg-campaignYellow font-heading font-extrabold text-sm uppercase tracking-wider text-navy">Donate</a>
@@ -93,151 +146,309 @@
   </header>
 
   <main>
-    <!-- Page Hero -->
-    <section class="bg-navy text-ivory border-b-4 border-campaignYellow py-14 lg:py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p class="inline-block bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-widest px-3 py-1 rounded mb-4">
-          Grassroots Organizing Hub
-        </p>
-        <h1 class="font-display-campaign text-6xl sm:text-7xl text-ivory max-w-4xl">
-          Be Part of the <span class="text-campaignYellow">Movement.</span>
-        </h1>
-        <p class="text-lg sm:text-xl text-ivory/90 max-w-2xl mt-3 leading-relaxed">
-          You're not just signing up to support a candidate. You're joining neighbors across Moreno Valley who are organizing for a city government that actually works for us.
-        </p>
-      </div>
-    </section>
+    <!-- Hero Section -->
+    <section class="bg-navy text-ivory border-b-4 border-campaignYellow">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <h1 class="font-display-campaign text-6xl sm:text-7xl lg:text-[5.5rem] text-ivory leading-[0.94]">
+              A City <span class="text-campaignYellow">That Works.</span>
+            </h1>
 
-    <!-- Volunteer Form + Organizing Cards -->
-    <section class="py-16 lg:py-24 bg-ivory border-b-2 border-navy">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
-        <!-- Volunteer Form -->
-        <div class="lg:col-span-7">
-          <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-7 sm:p-10">
-            <h2 class="font-display-campaign text-4xl text-navy mb-2">Sign Up to Volunteer</h2>
-            <p class="text-navy/80 mb-6">
-              Whether you have two hours a month or want to lead organizing in your neighborhood, there's a place for you on Team Rylee.
+            <p class="text-lg sm:text-xl text-ivory/90 max-w-2xl leading-relaxed">
+              Moreno Valley is our home. We deserve a city government that listens, puts people first, and gets things done. I'm running for mayor because I believe our city can work better for everyone who calls it home.
             </p>
 
-            <form onsubmit="handleVolunteerForm(event)" class="space-y-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block font-heading font-bold text-xs uppercase tracking-wider text-navy mb-1.5">First Name *</label>
-                  <input type="text" name="firstName" required placeholder="First name" class="w-full px-4 py-3 rounded-lg border-2 border-navy bg-ivory/40 text-navy font-medium" />
-                </div>
-                <div>
-                  <label class="block font-heading font-bold text-xs uppercase tracking-wider text-navy mb-1.5">Last Name *</label>
-                  <input type="text" name="lastName" required placeholder="Last name" class="w-full px-4 py-3 rounded-lg border-2 border-navy bg-ivory/40 text-navy font-medium" />
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label class="block font-heading font-bold text-xs uppercase tracking-wider text-navy mb-1.5">Email Address *</label>
-                  <input type="email" name="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-lg border-2 border-navy bg-ivory/40 text-navy font-medium" />
-                </div>
-                <div>
-                  <label class="block font-heading font-bold text-xs uppercase tracking-wider text-navy mb-1.5">Mobile Number</label>
-                  <input type="tel" name="phone" placeholder="(951) 555-0100" class="w-full px-4 py-3 rounded-lg border-2 border-navy bg-ivory/40 text-navy font-medium" />
-                </div>
-              </div>
-
-              <div>
-                <label class="block font-heading font-bold text-xs uppercase tracking-wider text-navy mb-1.5">ZIP Code *</label>
-                <input type="text" name="zip" required pattern="[0-9]{5}" maxlength="5" placeholder="92553" class="w-full sm:w-48 px-4 py-3 rounded-lg border-2 border-navy bg-ivory/40 text-navy font-medium" />
-              </div>
-
-              <div>
-                <span class="block font-heading font-bold text-xs uppercase tracking-wider text-navy mb-2.5">How would you like to get involved?</span>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <label class="flex items-center gap-3 p-3 rounded-lg border-2 border-navy/25 hover:border-navy cursor-pointer bg-ivory/50">
-                    <input type="checkbox" name="roles" value="Canvassing" class="w-4 h-4 accent-navy" />
-                    <span class="text-sm font-semibold text-navy">Knock Doors / Canvass</span>
-                  </label>
-                  <label class="flex items-center gap-3 p-3 rounded-lg border-2 border-navy/25 hover:border-navy cursor-pointer bg-ivory/50">
-                    <input type="checkbox" name="roles" value="Host Conversation" class="w-4 h-4 accent-navy" />
-                    <span class="text-sm font-semibold text-navy">Host a Community Conversation</span>
-                  </label>
-                  <label class="flex items-center gap-3 p-3 rounded-lg border-2 border-navy/25 hover:border-navy cursor-pointer bg-ivory/50">
-                    <input type="checkbox" name="roles" value="Phone & Text" class="w-4 h-4 accent-navy" />
-                    <span class="text-sm font-semibold text-navy">Phone &amp; Text Outreach</span>
-                  </label>
-                  <label class="flex items-center gap-3 p-3 rounded-lg border-2 border-navy/25 hover:border-navy cursor-pointer bg-ivory/50">
-                    <input type="checkbox" name="roles" value="Yard Sign" class="w-4 h-4 accent-navy" />
-                    <span class="text-sm font-semibold text-navy">Request a Lawn Sign</span>
-                  </label>
-                  <label class="flex items-center gap-3 p-3 rounded-lg border-2 border-navy/25 hover:border-navy cursor-pointer bg-ivory/50">
-                    <input type="checkbox" name="roles" value="Events" class="w-4 h-4 accent-navy" />
-                    <span class="text-sm font-semibold text-navy">Help at Community Events</span>
-                  </label>
-                  <label class="flex items-center gap-3 p-3 rounded-lg border-2 border-navy/25 hover:border-navy cursor-pointer bg-ivory/50">
-                    <input type="checkbox" name="roles" value="Digital" class="w-4 h-4 accent-navy" />
-                    <span class="text-sm font-semibold text-navy">Share on Social Media</span>
-                  </label>
-                </div>
-              </div>
-
-              <button type="submit" class="btn-editorial w-full py-4 rounded-xl bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading font-extrabold text-sm uppercase tracking-wider">
-                Count Me In &rarr;
-              </button>
-              <p class="text-[11px] text-navy/65 leading-relaxed">
-                By submitting this form, you agree to receive volunteer updates and campaign messages from Rylee Peak for Mayor 2028. Reply STOP to opt out at any time.
-              </p>
-            </form>
-          </div>
-        </div>
-
-        <!-- Right Sidebar: Supporter Sign Studio, Host, Share -->
-        <div class="lg:col-span-5 space-y-6">
-          <div class="bg-campaignYellow text-navy rounded-2xl border-2 border-navy shadow-editorial-navy p-7">
-            <p class="font-heading font-extrabold text-[11px] uppercase tracking-widest text-navy/80 mb-1">Make Your Own Sign</p>
-            <h3 class="font-display-campaign text-3xl text-navy mb-2">Supporter Sign Studio</h3>
-            <p class="text-navy/90 text-sm sm:text-base leading-relaxed mb-5">
-              Make your own Rylee Peak for Mayor supporter sign, whether you want to print a lawn sign for your yard or create something to post on social media.
-            </p>
-            <a href="https://brand.voterylee.com/#sign-maker" target="_blank" rel="noopener noreferrer" class="btn-editorial inline-flex items-center justify-center w-full py-3.5 rounded-xl bg-navy text-campaignYellow font-heading font-extrabold text-xs uppercase tracking-wider">
-              Open Supporter Sign Studio &nearr;
-            </a>
-          </div>
-
-          <div class="bg-navy text-ivory rounded-2xl border-2 border-navy shadow-editorial-yellow p-7">
-            <h3 class="font-display-campaign text-3xl text-campaignYellow mb-3">Host a Community Conversation</h3>
-            <p class="text-ivory/85 text-sm sm:text-base leading-relaxed mb-4">
-              Invite a few neighbors, coworkers, or friends to your living room, backyard, or a local coffee shop to talk directly with Rylee about the future of Moreno Valley.
-            </p>
-            <p class="text-xs font-heading uppercase tracking-wider text-campaignYellow">
-              Check "Host a Community Conversation" on the form and our team will reach out.
-            </p>
-          </div>
-
-          <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-7">
-            <h3 class="font-display-campaign text-3xl text-navy mb-2">Spread the Word</h3>
-            <p class="text-navy/85 text-sm sm:text-base leading-relaxed mb-5">
-              Word of mouth from trusted neighbors is the strongest force in local elections. Share the campaign link or follow along on social media.
-            </p>
-            <button type="button" onclick="copyCampaignLink()" class="btn-editorial w-full py-3.5 rounded-xl bg-navy text-ivory font-heading font-extrabold text-xs uppercase tracking-wider mb-5">
-              Copy Campaign Link
-            </button>
-
-            <div class="flex items-center gap-3 pt-4 border-t border-navy/15">
-              <a href="#" data-social="instagram" onclick="showToast('Add your official Instagram URL in Pages CMS under Site Settings.'); return false;" aria-label="Instagram" class="w-11 h-11 rounded-xl border-2 border-navy flex items-center justify-center text-navy hover:bg-navy hover:text-campaignYellow transition-colors">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            <div class="flex flex-wrap items-center gap-3.5 pt-2">
+              <a href="meet-rylee.html" class="btn-editorial px-6 py-3.5 rounded-xl bg-campaignYellow text-navy border-2 border-campaignYellow font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider">
+                Meet Rylee
               </a>
-              <a href="#" data-social="facebook" onclick="showToast('Add your official Facebook URL in Pages CMS under Site Settings.'); return false;" aria-label="Facebook" class="w-11 h-11 rounded-xl border-2 border-navy flex items-center justify-center text-navy hover:bg-navy hover:text-campaignYellow transition-colors">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+              <a href="our-vision.html" class="btn-editorial px-6 py-3.5 rounded-xl border-2 border-ivory text-ivory hover:bg-ivory hover:text-navy font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider">
+                Our Vision
               </a>
-              <a href="#" data-social="tiktok" onclick="showToast('Add your official TikTok URL in Pages CMS under Site Settings.'); return false;" aria-label="TikTok" class="w-11 h-11 rounded-xl border-2 border-navy flex items-center justify-center text-navy hover:bg-navy hover:text-campaignYellow transition-colors">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
-              </a>
-              <a href="#" data-social="x" onclick="showToast('Add your official X URL in Pages CMS under Site Settings.'); return false;" aria-label="X" class="w-11 h-11 rounded-xl border-2 border-navy flex items-center justify-center text-navy hover:bg-navy hover:text-campaignYellow transition-colors">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-              </a>
-              <a href="#" data-social="youtube" onclick="showToast('Add your official YouTube URL in Pages CMS under Site Settings.'); return false;" aria-label="YouTube" class="w-11 h-11 rounded-xl border-2 border-navy flex items-center justify-center text-navy hover:bg-navy hover:text-campaignYellow transition-colors">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              <a href="get-involved.html" class="btn-editorial px-6 py-3.5 rounded-xl bg-navy-light border-2 border-campaignYellow/70 text-campaignYellow hover:bg-campaignYellow hover:text-navy font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider">
+                Get Involved
               </a>
             </div>
           </div>
+
+          <div class="lg:col-span-5">
+            <div data-cms-photo="hero" class="rounded-2xl border-2 border-campaignYellow bg-navy-deep photo-placeholder-grid aspect-[4/5] overflow-hidden flex flex-col items-center justify-center p-6 text-center shadow-editorial-yellow">
+              <img
+                src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/For%20MV%20Logo.svg"
+                onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/For%20MV%20Logo.png';}"
+                alt="For Moreno Valley"
+                class="h-16 w-auto mb-4 brightness-0 invert opacity-90"
+              />
+              <p class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-2">Campaign Portrait Placeholder</p>
+              <p class="text-sm text-ivory/80 max-w-xs">
+                Upload a vertical portrait of Rylee Peak in Moreno Valley anytime through Pages CMS.
+              </p>
+            </div>
+          </div>
         </div>
+      </div>
+
+      <!-- Inline Grassroots Signup Bar -->
+      <div class="bg-navy-deep border-t-2 border-campaignYellow/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-7">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div class="lg:max-w-xs">
+              <p class="font-display-campaign text-3xl text-campaignYellow">Join the Movement</p>
+              <p class="text-sm text-ivory/80 mt-1">
+                Sign up for updates from Team Rylee, or visit our <a href="https://brand.voterylee.com/#sign-maker" target="_blank" rel="noopener noreferrer" class="text-campaignYellow underline hover:text-ivory">Supporter Sign Studio</a> to make your own lawn sign or social media graphic.
+              </p>
+            </div>
+
+            <form onsubmit="handleQuickSignup(event, 'Hero Bar')" class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <input type="text" name="firstName" required placeholder="First name *" class="px-4 py-3 rounded-lg bg-ivory text-navy placeholder-navy/55 font-medium border-2 border-transparent focus:border-campaignYellow" />
+              <input type="email" name="email" required placeholder="Email address *" class="px-4 py-3 rounded-lg bg-ivory text-navy placeholder-navy/55 font-medium border-2 border-transparent focus:border-campaignYellow" />
+              <input type="text" name="zip" required pattern="[0-9]{5}" maxlength="5" placeholder="ZIP code *" class="px-4 py-3 rounded-lg bg-ivory text-navy placeholder-navy/55 font-medium border-2 border-transparent focus:border-campaignYellow" />
+              <input type="tel" name="phone" placeholder="Mobile (optional)" class="px-4 py-3 rounded-lg bg-ivory text-navy placeholder-navy/55 font-medium border-2 border-transparent focus:border-campaignYellow" />
+              <button type="submit" class="btn-editorial px-5 py-3 rounded-lg bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-wider">
+                Join Us &rarr;
+              </button>
+            </form>
+          </div>
+          <p class="text-[11px] text-ivory/60 mt-3 leading-relaxed">
+            By submitting this form, you consent to receive campaign updates and messages from Rylee Peak for Mayor 2028. Msg &amp; data rates may apply. Reply STOP to unsubscribe at any time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet Rylee Section -->
+    <section class="py-16 lg:py-24 bg-ivory border-b-2 border-navy">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl border-2 border-navy bg-navy text-ivory p-8 sm:p-10 shadow-editorial-yellow space-y-5">
+            <img
+              src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/For%20MV%20Logo.svg"
+              onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/For%20MV%20Logo.png';}"
+              alt="For Moreno Valley"
+              class="h-14 w-auto brightness-0 invert"
+            />
+            <blockquote class="font-display-campaign text-3xl sm:text-4xl text-campaignYellow leading-tight">
+              "Public service isn't about titles. It's about showing up, listening honestly, and getting things done for our neighbors."
+            </blockquote>
+            <p class="font-heading font-bold text-xs uppercase tracking-widest text-ivory/80">
+              Rylee Peak, Moreno Valley
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-5">
+          <p class="inline-block px-3 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-widest">
+            Meet Rylee
+          </p>
+          <h2 class="font-display-campaign text-5xl sm:text-6xl text-navy">
+            A Neighbor Ready to Fight for Moreno Valley.
+          </h2>
+          <p class="text-base sm:text-lg text-navy/90 leading-relaxed">
+            As a community advocate, local commissioner, and Moreno Valley resident, I've seen firsthand what happens when City Hall stops listening to the people who actually live here. Families work hard, pay their taxes, and take pride in their neighborhoods. They deserve a city government that matches their energy.
+          </p>
+          <p class="text-base sm:text-lg text-navy/90 leading-relaxed">
+            I'm not running to protect the status quo. I'm running to bring fresh, accountable leadership to City Hall so Moreno Valley works better for working families, local small businesses, seniors, and the next generation.
+          </p>
+          <div class="pt-2">
+            <a href="meet-rylee.html" class="btn-editorial inline-flex items-center px-6 py-3.5 rounded-xl bg-navy text-campaignYellow border-2 border-navy shadow-editorial-sm font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider">
+              Read Rylee's Story &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Vision Section -->
+    <section class="py-16 lg:py-24 bg-navy text-ivory border-b-4 border-campaignYellow">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div class="max-w-2xl space-y-3">
+            <p class="inline-block px-3 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-widest">
+              Our Vision
+            </p>
+            <h2 class="font-display-campaign text-5xl sm:text-6xl text-ivory">
+              Priorities for <span class="text-campaignYellow">Our Future.</span>
+            </h2>
+            <p class="text-ivory/85 text-base sm:text-lg leading-relaxed">
+              These five starting pillars guide our campaign and will keep growing as we listen to residents across every neighborhood in Moreno Valley.
+            </p>
+          </div>
+          <a href="our-vision.html" class="btn-editorial self-start lg:self-auto px-6 py-3.5 rounded-xl bg-campaignYellow text-navy font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider whitespace-nowrap">
+            Explore Full Vision &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <a href="our-vision.html#priority-1" class="group bg-navy-deep rounded-2xl border-2 border-campaignYellow/40 hover:border-campaignYellow p-7 transition-all flex flex-col justify-between">
+            <div>
+              <span class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow">01</span>
+              <h3 class="font-display-campaign text-3xl text-ivory group-hover:text-campaignYellow mt-2 mb-3 transition-colors">A City That Works</h3>
+              <p class="text-ivory/80 text-sm sm:text-base leading-relaxed">
+                Responsive, accessible, accountable, and effective city government that gets the basics right.
+              </p>
+            </div>
+            <span class="mt-5 font-heading font-extrabold text-xs uppercase tracking-wider text-campaignYellow">Read more &rarr;</span>
+          </a>
+
+          <a href="our-vision.html#priority-2" class="group bg-navy-deep rounded-2xl border-2 border-campaignYellow/40 hover:border-campaignYellow p-7 transition-all flex flex-col justify-between">
+            <div>
+              <span class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow">02</span>
+              <h3 class="font-display-campaign text-3xl text-ivory group-hover:text-campaignYellow mt-2 mb-3 transition-colors">Opportunity for Everyone</h3>
+              <p class="text-ivory/80 text-sm sm:text-base leading-relaxed">
+                Economic opportunity, local small businesses, working families, and helping residents get ahead.
+              </p>
+            </div>
+            <span class="mt-5 font-heading font-extrabold text-xs uppercase tracking-wider text-campaignYellow">Read more &rarr;</span>
+          </a>
+
+          <a href="our-vision.html#priority-3" class="group bg-navy-deep rounded-2xl border-2 border-campaignYellow/40 hover:border-campaignYellow p-7 transition-all flex flex-col justify-between">
+            <div>
+              <span class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow">03</span>
+              <h3 class="font-display-campaign text-3xl text-ivory group-hover:text-campaignYellow mt-2 mb-3 transition-colors">Invest in Our Community</h3>
+              <p class="text-ivory/80 text-sm sm:text-base leading-relaxed">
+                Parks, recreation, infrastructure, public spaces, and everyday quality of life in every district.
+              </p>
+            </div>
+            <span class="mt-5 font-heading font-extrabold text-xs uppercase tracking-wider text-campaignYellow">Read more &rarr;</span>
+          </a>
+
+          <a href="our-vision.html#priority-4" class="group bg-navy-deep rounded-2xl border-2 border-campaignYellow/40 hover:border-campaignYellow p-7 transition-all flex flex-col justify-between">
+            <div>
+              <span class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow">04</span>
+              <h3 class="font-display-campaign text-3xl text-ivory group-hover:text-campaignYellow mt-2 mb-3 transition-colors">Safe Communities</h3>
+              <p class="text-ivory/80 text-sm sm:text-base leading-relaxed">
+                Effective public safety, community wellbeing, and clear accountability you can trust.
+              </p>
+            </div>
+            <span class="mt-5 font-heading font-extrabold text-xs uppercase tracking-wider text-campaignYellow">Read more &rarr;</span>
+          </a>
+
+          <a href="our-vision.html#priority-5" class="group bg-navy-deep rounded-2xl border-2 border-campaignYellow/40 hover:border-campaignYellow p-7 transition-all flex flex-col justify-between">
+            <div>
+              <span class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow">05</span>
+              <h3 class="font-display-campaign text-3xl text-ivory group-hover:text-campaignYellow mt-2 mb-3 transition-colors">A Voice for Residents</h3>
+              <p class="text-ivory/80 text-sm sm:text-base leading-relaxed">
+                Transparency, real listening, and meaningful public participation before decisions are made.
+              </p>
+            </div>
+            <span class="mt-5 font-heading font-extrabold text-xs uppercase tracking-wider text-campaignYellow">Read more &rarr;</span>
+          </a>
+
+          <div class="bg-campaignYellow text-navy rounded-2xl border-2 border-campaignYellow p-7 flex flex-col justify-between">
+            <div>
+              <span class="font-heading font-extrabold text-xs uppercase tracking-widest text-navy/80">Your Turn</span>
+              <h3 class="font-display-campaign text-3xl text-navy mt-2 mb-3">Help Shape This Platform</h3>
+              <p class="text-navy/90 text-sm sm:text-base leading-relaxed">
+                Tell Rylee what matters most on your block. Our platform is built with residents, not consultants.
+              </p>
+            </div>
+            <a href="our-vision.html#resident-idea-form" class="mt-5 btn-editorial inline-flex items-center justify-center px-5 py-3 rounded-lg bg-navy text-campaignYellow font-heading font-extrabold text-xs uppercase tracking-wider">
+              Share Your Priority &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get Involved Section -->
+    <section class="py-16 lg:py-24 bg-ivory border-b-2 border-navy">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+          <p class="inline-block px-3 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-widest">
+            People-Powered
+          </p>
+          <h2 class="font-display-campaign text-5xl sm:text-6xl text-navy">
+            Join the Movement.
+          </h2>
+          <p class="text-base sm:text-lg text-navy/85 leading-relaxed">
+            Real change in Moreno Valley starts at the doors, in living rooms, and across every neighborhood. Pitch in however you can.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display-campaign text-3xl text-navy mb-2">Volunteer with Us</h3>
+              <p class="text-navy/85 text-sm sm:text-base leading-relaxed mb-6">
+                Knock doors, make calls, help at community events, or organize your own neighborhood with Team Rylee.
+              </p>
+            </div>
+            <a href="get-involved.html" class="btn-editorial text-center px-5 py-3 rounded-xl bg-navy text-campaignYellow font-heading font-extrabold text-xs uppercase tracking-wider">
+              Sign Up to Volunteer &rarr;
+            </a>
+          </div>
+
+          <div class="bg-campaignYellow rounded-2xl border-2 border-navy shadow-editorial-navy p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display-campaign text-3xl text-navy mb-2">Supporter Sign Studio</h3>
+              <p class="text-navy/90 text-sm sm:text-base leading-relaxed mb-6">
+                Make your own Rylee for Mayor supporter sign, whether you want a lawn sign for your yard or something to post on social media.
+              </p>
+            </div>
+            <a href="https://brand.voterylee.com/#sign-maker" target="_blank" rel="noopener noreferrer" class="btn-editorial text-center px-5 py-3 rounded-xl bg-navy text-campaignYellow font-heading font-extrabold text-xs uppercase tracking-wider">
+              Make Your Sign &nearr;
+            </a>
+          </div>
+
+          <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-7 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display-campaign text-3xl text-navy mb-2">Host a Conversation</h3>
+              <p class="text-navy/85 text-sm sm:text-base leading-relaxed mb-6">
+                Gather neighbors, friends, or coworkers for a casual conversation with Rylee about the future of Moreno Valley.
+              </p>
+            </div>
+            <a href="get-involved.html" class="btn-editorial text-center px-5 py-3 rounded-xl border-2 border-navy text-navy hover:bg-navy hover:text-ivory font-heading font-extrabold text-xs uppercase tracking-wider">
+              Host With Rylee &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Updates Section -->
+    <section class="py-16 lg:py-24 bg-ivory-warm border-b-2 border-navy">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="inline-block px-3 py-1 rounded bg-navy text-campaignYellow font-heading font-extrabold text-xs uppercase tracking-widest mb-3">
+              On the Trail
+            </p>
+            <h2 class="font-display-campaign text-5xl sm:text-6xl text-navy">
+              Latest Updates
+            </h2>
+          </div>
+          <a href="news.html" class="btn-editorial self-start sm:self-auto px-5 py-3 rounded-xl border-2 border-navy bg-white text-navy hover:bg-navy hover:text-campaignYellow font-heading font-extrabold text-xs uppercase tracking-wider">
+            All News &amp; Updates &rarr;
+          </a>
+        </div>
+
+        <div id="home-updates-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7"></div>
+      </div>
+    </section>
+
+    <!-- Contribute Band (ActBlue Express Lane) -->
+    <section class="py-16 lg:py-20 bg-navy text-ivory">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+        <h2 class="font-display-campaign text-5xl sm:text-6xl text-campaignYellow">
+          Fuel a People-Powered Campaign.
+        </h2>
+        <p class="text-lg sm:text-xl text-ivory/90 max-w-2xl mx-auto leading-relaxed">
+          We're not counting on big-money insiders to win this race. Every grassroots contribution helps us reach more Moreno Valley voters and build a city that works.
+        </p>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 max-w-3xl mx-auto pt-2">
+          <a href="donate.html?amount=10" data-actblue-amount="10" data-actblue-ref="home_band_10" onclick="donateWithActBlue(event, 10, 'home_band_10', true)" class="btn-editorial py-3.5 rounded-xl bg-ivory text-navy hover:bg-campaignYellow font-heading font-black text-lg">$10</a>
+          <a href="donate.html?amount=28" data-actblue-amount="28" data-actblue-ref="home_band_28" onclick="donateWithActBlue(event, 28, 'home_band_28', true)" class="btn-editorial py-3.5 rounded-xl bg-campaignYellow text-navy font-heading font-black text-lg">$28</a>
+          <a href="donate.html?amount=50" data-actblue-amount="50" data-actblue-ref="home_band_50" onclick="donateWithActBlue(event, 50, 'home_band_50', true)" class="btn-editorial py-3.5 rounded-xl bg-ivory text-navy hover:bg-campaignYellow font-heading font-black text-lg">$50</a>
+          <a href="donate.html?amount=100" data-actblue-amount="100" data-actblue-ref="home_band_100" onclick="donateWithActBlue(event, 100, 'home_band_100', true)" class="btn-editorial py-3.5 rounded-xl bg-ivory text-navy hover:bg-campaignYellow font-heading font-black text-lg">$100</a>
+          <a href="donate.html?amount=250" data-actblue-amount="250" data-actblue-ref="home_band_250" onclick="donateWithActBlue(event, 250, 'home_band_250', true)" class="btn-editorial py-3.5 rounded-xl bg-ivory text-navy hover:bg-campaignYellow font-heading font-black text-lg">$250</a>
+          <a href="donate.html" data-actblue-amount="other" data-actblue-ref="home_band_other" onclick="donateWithActBlue(event, 0, 'home_band_other', false)" class="btn-editorial py-3.5 rounded-xl border-2 border-campaignYellow text-campaignYellow hover:bg-campaignYellow hover:text-navy font-heading font-extrabold text-sm flex items-center justify-center">Other</a>
+        </div>
+
+        <p class="text-xs text-ivory/70 max-w-xl mx-auto">
+          If you've saved your payment information with ActBlue Express, your donation will go through immediately.
+        </p>
       </div>
     </section>
   </main>
@@ -251,7 +462,7 @@
             <img
               src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/Sideways%20Logo.svg"
               onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/Sideways%20Logo.png';}"
-              alt="Rylee Peak for Mayor 2028"
+              alt="Rylee for Mayor"
               class="h-12 w-auto brightness-0 invert"
             />
           </a>
@@ -314,7 +525,7 @@
           Paid for by Rylee Peak for Mayor 2028 | FPPC information pending
         </div>
         <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-ivory/55">
-          <span>&copy; 2028 Rylee Peak for Mayor. Moreno Valley, California. All rights reserved.</span>
+          <span>&copy; 2028 Rylee for Mayor. Moreno Valley, California. All rights reserved.</span>
           <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer" class="text-ivory/45 hover:text-campaignYellow underline underline-offset-2 transition-colors">Edit Site</a>
         </div>
       </div>
