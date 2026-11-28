@@ -1,35 +1,45 @@
-/* ==========================================================================
-Rylee Peak for Mayor 2028 - Universal Campaign Stylesheet
-Edit this single file to update fonts, colors, and shared styles sitewide.
-========================================================================== */
-
-:root {
---navy: #1B285F;
---navy-deep: #111A42;
---yellow: #F2C94C;
---ivory: #F9F9F4;
-}
+/* Rylee for Mayor - Universal Campaign Stylesheet */
 
 body {
-background-color: var(--ivory);
-color: var(--navy);
+background-color: #F9F9F4;
+color: #1B285F;
 font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
-overflow-x: hidden;
 }
 
-/* Primary Display Font: Kensington Compressed Black (with Anton fallback) */
+/* Primary Display Headlines: Adobe Fonts Kensington (Anton fallback) */
 .font-display-campaign {
-font-family: 'Kensington Compressed Black', 'Kensington Compressed', 'Kensington-CompressedBlack', 'Kensington', 'Anton', 'Impact', sans-serif;
+font-family: "kensington", "Anton", Impact, sans-serif;
 font-weight: 900;
-font-stretch: extra-condensed;
-font-synthesis: none;
-letter-spacing: 0.01em;
-line-height: 0.98;
+font-style: normal;
+line-height: 0.96;
+letter-spacing: -0.01em;
 }
 
-/* Editorial Button Motion */
+/* Primary Navigation Links */
+.nav-link {
+position: relative;
+transition: color 0.2s ease;
+}
+
+.nav-link::after {
+content: "";
+position: absolute;
+left: 0;
+bottom: -2px;
+width: 0;
+height: 3px;
+background-color: #F2C94C;
+transition: width 0.22s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active-link::after {
+width: 100%;
+}
+
+/* Editorial Campaign Buttons */
 .btn-editorial {
-transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .btn-editorial:hover {
@@ -38,27 +48,6 @@ transform: translate(-2px, -2px);
 
 .btn-editorial:active {
 transform: translate(1px, 1px);
-}
-
-/* Navigation Underline Indicator */
-.nav-link {
-position: relative;
-}
-
-.nav-link::after {
-content: '';
-position: absolute;
-left: 0;
-bottom: -4px;
-width: 0%;
-height: 3px;
-background-color: var(--yellow);
-transition: width 0.2s ease;
-}
-
-.nav-link:hover::after,
-.nav-link.active-link::after {
-width: 100%;
 }
 
 /* Clean Grid Texture for Editable Photo/Video Placeholders */
@@ -75,6 +64,6 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-outline: 3px solid var(--yellow);
+outline: 3px solid #F2C94C;
 outline-offset: 2px;
 }
