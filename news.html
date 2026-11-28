@@ -22,7 +22,7 @@
             ivory: { DEFAULT: '#F9F9F4', warm: '#F1F0E4' }
           },
           fontFamily: {
-            display: ['Kensington', 'Anton', 'Impact', 'sans-serif'],
+            display: ['Kensington Compressed Black', 'Kensington Compressed', 'Kensington-CompressedBlack', 'Kensington', 'Anton', 'Impact', 'sans-serif'],
             heading: ['Montserrat', 'sans-serif'],
             sans: ['Public Sans', 'system-ui', '-apple-system', 'sans-serif']
           },
@@ -36,24 +36,8 @@
     };
   </script>
 
-  <style>
-    :root { --navy: #1B285F; --navy-deep: #111A42; --yellow: #F2C94C; --ivory: #F9F9F4; }
-    body { background-color: var(--ivory); color: var(--navy); font-family: 'Public Sans', system-ui, sans-serif; overflow-x: hidden; }
-    .font-display-campaign { font-family: 'Kensington', 'Anton', 'Impact', sans-serif; letter-spacing: 0.01em; line-height: 0.98; }
-    .btn-editorial { transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease; }
-    .btn-editorial:hover { transform: translate(-2px, -2px); }
-    .btn-editorial:active { transform: translate(1px, 1px); }
-    .nav-link { position: relative; }
-    .nav-link::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0%; height: 3px; background-color: var(--yellow); transition: width 0.2s ease; }
-    .nav-link:hover::after, .nav-link.active-link::after { width: 100%; }
-    .photo-placeholder-grid {
-      background-image:
-        linear-gradient(to right, rgba(242, 201, 76, 0.12) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(242, 201, 76, 0.12) 1px, transparent 1px);
-      background-size: 28px 28px;
-    }
-    a:focus-visible, button:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
-  </style>
+  <!-- Universal Campaign Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="antialiased selection:bg-campaignYellow selection:text-navy">
 
@@ -244,109 +228,7 @@
     </div>
   </div>
 
-  <script>
-    const CAMPAIGN_UPDATES = [
-      {
-        category: 'Announcement',
-        date: 'Campaign Launch Template',
-        title: 'A New Chapter for Moreno Valley: Building A City That Works',
-        excerpt: 'Placeholder for your official 2028 campaign launch announcement explaining why you are running for Mayor and how residents can join from day one.'
-      },
-      {
-        category: 'Event',
-        date: 'Upcoming Listening Session',
-        title: 'Neighborhood Listening Sessions Across Moreno Valley',
-        excerpt: 'Placeholder for upcoming community conversations, coffee chats, and town halls where residents can share priorities directly with Rylee.'
-      },
-      {
-        category: 'Community',
-        date: 'Community Visit Template',
-        title: 'Out in the Community: Supporting Local Small Businesses & Parks',
-        excerpt: 'Placeholder for recaps and photos from visits with local business owners, neighborhood associations, and families across Moreno Valley.'
-      },
-      {
-        category: 'Statement',
-        date: 'Policy & City Hall Statement',
-        title: 'Statement Placeholder: Putting Residents First at City Hall',
-        excerpt: 'Use this slot for timely statements on Moreno Valley City Council decisions, budget priorities, infrastructure, and transparency.'
-      },
-      {
-        category: 'Video',
-        date: 'Campaign Video Slot',
-        title: 'Watch: Why Moreno Valley Deserves A City That Works',
-        excerpt: 'Embed your campaign launch video, short-form community reels, or neighborhood interviews right here.'
-      },
-      {
-        category: 'Event',
-        date: 'Volunteer Action Day',
-        title: 'Grassroots Organizing Kickoff & Volunteer Training',
-        excerpt: 'Placeholder for your first volunteer meetup, door-knocking launch, or phone bank with Team Rylee.'
-      }
-    ];
-
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      const btn = document.getElementById('mobile-menu-btn');
-      const openIcon = document.getElementById('menu-icon-open');
-      const closeIcon = document.getElementById('menu-icon-close');
-      const willOpen = menu.classList.contains('hidden');
-      menu.classList.toggle('hidden', !willOpen);
-      openIcon.classList.toggle('hidden', willOpen);
-      closeIcon.classList.toggle('hidden', !willOpen);
-      btn.setAttribute('aria-expanded', String(willOpen));
-    }
-
-    function renderNews(category) {
-      const grid = document.getElementById('news-page-grid');
-      const items = category === 'All' ? CAMPAIGN_UPDATES : CAMPAIGN_UPDATES.filter(u => u.category === category);
-      grid.innerHTML = items.map(item => `
-        <article class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm overflow-hidden flex flex-col justify-between">
-          <div>
-            <div class="h-44 bg-navy photo-placeholder-grid p-5 flex flex-col justify-between border-b-2 border-navy">
-              <div class="flex items-center justify-between">
-                <span class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-[11px] uppercase tracking-wider">${item.category}</span>
-                <span class="text-[11px] font-heading uppercase tracking-wider text-ivory/75">Editable Slot</span>
-              </div>
-              <p class="text-xs text-ivory/70 font-medium">Replace with campaign photo or video thumbnail</p>
-            </div>
-            <div class="p-6">
-              <p class="font-heading font-bold text-xs uppercase tracking-wider text-navy/60 mb-2">${item.date}</p>
-              <h3 class="font-display-campaign text-2xl sm:text-3xl text-navy mb-3 leading-tight">${item.title}</h3>
-              <p class="text-sm text-navy/85 leading-relaxed">${item.excerpt}</p>
-            </div>
-          </div>
-          <div class="px-6 pb-6 pt-2">
-            <button type="button" onclick="showToast('Edit this post inside CAMPAIGN_UPDATES in news.html when your live story is ready.')" class="font-heading font-extrabold text-xs uppercase tracking-wider text-navy hover:text-navy-light inline-flex items-center gap-1">Read Update &rarr;</button>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function filterNews(category) {
-      document.querySelectorAll('.news-filter-btn').forEach(btn => {
-        const isActive = btn.dataset.newsFilter === category;
-        btn.classList.toggle('bg-navy', isActive);
-        btn.classList.toggle('text-campaignYellow', isActive);
-        btn.classList.toggle('bg-white', !isActive);
-        btn.classList.toggle('text-navy', !isActive);
-      });
-      renderNews(category);
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('campaign-toast');
-      document.getElementById('campaign-toast-text').textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(hideToast, 5000);
-    }
-    function hideToast() {
-      document.getElementById('campaign-toast').classList.add('hidden');
-    }
-
-    window.addEventListener('DOMContentLoaded', () => renderNews('All'));
-  </script>
-  <script src="campaign-cms.js"></script>
+  <!-- Universal Campaign Script -->
+  <script src="campaign.js"></script>
 </body>
 </html>

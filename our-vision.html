@@ -22,7 +22,7 @@
             ivory: { DEFAULT: '#F9F9F4', warm: '#F1F0E4' }
           },
           fontFamily: {
-            display: ['Kensington', 'Anton', 'Impact', 'sans-serif'],
+            display: ['Kensington Compressed Black', 'Kensington Compressed', 'Kensington-CompressedBlack', 'Kensington', 'Anton', 'Impact', 'sans-serif'],
             heading: ['Montserrat', 'sans-serif'],
             sans: ['Public Sans', 'system-ui', '-apple-system', 'sans-serif']
           },
@@ -36,18 +36,8 @@
     };
   </script>
 
-  <style>
-    :root { --navy: #1B285F; --navy-deep: #111A42; --yellow: #F2C94C; --ivory: #F9F9F4; }
-    body { background-color: var(--ivory); color: var(--navy); font-family: 'Public Sans', system-ui, sans-serif; overflow-x: hidden; }
-    .font-display-campaign { font-family: 'Kensington', 'Anton', 'Impact', sans-serif; letter-spacing: 0.01em; line-height: 0.98; }
-    .btn-editorial { transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease; }
-    .btn-editorial:hover { transform: translate(-2px, -2px); }
-    .btn-editorial:active { transform: translate(1px, 1px); }
-    .nav-link { position: relative; }
-    .nav-link::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 0%; height: 3px; background-color: var(--yellow); transition: width 0.2s ease; }
-    .nav-link:hover::after, .nav-link.active-link::after { width: 100%; }
-    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
-  </style>
+  <!-- Universal Campaign Stylesheet -->
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="antialiased selection:bg-campaignYellow selection:text-navy">
 
@@ -369,37 +359,7 @@
     </div>
   </div>
 
-  <script>
-    function toggleMobileMenu() {
-      const menu = document.getElementById('mobile-menu');
-      const btn = document.getElementById('mobile-menu-btn');
-      const openIcon = document.getElementById('menu-icon-open');
-      const closeIcon = document.getElementById('menu-icon-close');
-      const willOpen = menu.classList.contains('hidden');
-      menu.classList.toggle('hidden', !willOpen);
-      openIcon.classList.toggle('hidden', willOpen);
-      closeIcon.classList.toggle('hidden', !willOpen);
-      btn.setAttribute('aria-expanded', String(willOpen));
-    }
-
-    function handleIdeaForm(event) {
-      event.preventDefault();
-      event.target.reset();
-      showToast('Thank you for sharing your priority with Rylee! Connect your form handler when deploying.');
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('campaign-toast');
-      document.getElementById('campaign-toast-text').textContent = msg;
-      toast.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(hideToast, 5000);
-    }
-    function hideToast() {
-      document.getElementById('campaign-toast').classList.add('hidden');
-    }
-  </script>
-  <script src="campaign-cms.js"></script>
+  <!-- Universal Campaign Script -->
+  <script src="campaign.js"></script>
 </body>
 </html>
