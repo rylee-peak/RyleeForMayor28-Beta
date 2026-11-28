@@ -1,0 +1,58 @@
+{
+"posts": [
+{
+"category": "Announcement",
+"date": "Campaign Launch Template",
+"title": "A New Chapter for Moreno Valley: Building A City That Works",
+"image": "",
+"excerpt": "Placeholder for your official 2028 campaign launch announcement explaining why you are running for Mayor and how residents can join from day one.",
+"body": "Edit or replace this post anytime inside Pages CMS under News & Updates. You can upload a photo, write your full announcement, and publish it straight to your website.",
+"linkUrl": ""
+},
+{
+"category": "Event",
+"date": "Upcoming Listening Session",
+"title": "Neighborhood Listening Sessions Across Moreno Valley",
+"image": "",
+"excerpt": "Placeholder for upcoming community conversations, coffee chats, and town halls where residents can share priorities directly with Rylee.",
+"body": "Use this post to share dates, times, and RSVP links for upcoming neighborhood listening sessions across Moreno Valley.",
+"linkUrl": ""
+},
+{
+"category": "Community",
+"date": "Community Visit Template",
+"title": "Out in the Community: Supporting Local Small Businesses & Parks",
+"image": "",
+"excerpt": "Placeholder for recaps and photos from visits with local business owners, neighborhood associations, and families across Moreno Valley.",
+"body": "Share recaps and photos from your community visits across Moreno Valley. Every update you add here automatically appears on both the Home page and the News & Updates page.",
+"linkUrl": ""
+},
+{
+"category": "Statement",
+"date": "Policy & City Hall Statement",
+"title": "Statement Placeholder: Putting Residents First at City Hall",
+"image": "",
+"excerpt": "Use this slot for timely statements on Moreno Valley City Council decisions, budget priorities, infrastructure, and transparency.",
+"body": "Publish official statements on Moreno Valley issues directly from Pages CMS.",
+"linkUrl": ""
+},
+{
+"category": "Video",
+"date": "Campaign Video Slot",
+"title": "Watch: Why Moreno Valley Deserves A City That Works",
+"image": "",
+"excerpt": "Share your campaign launch video, short-form community reels, or neighborhood interviews right here.",
+"body": "Add a YouTube, Instagram, or TikTok link in the External Link field in Pages CMS to send supporters straight to your video.",
+"linkUrl": ""
+},
+{
+"category": "Event",
+"date": "Volunteer Action Day",
+"title": "Grassroots Organizing Kickoff & Volunteer Training",
+"image": "",
+"excerpt": "Placeholder for your first volunteer meetup, door-knocking launch, or phone bank with Team Rylee.",
+"body": "Update this post in Pages CMS when your first volunteer kickoff date is set.",
+"linkUrl": ""
+}
+]
+}
