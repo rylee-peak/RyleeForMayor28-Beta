@@ -1,191 +1,87 @@
 /**
  * Rylee Peak for Mayor 2028 - Universal Campaign Script
  * Handles navigation, toast messages, forms, donation widget, newsroom filtering,
- * and live content loading from Pages CMS (content/settings.json & content/news.json).
+ * and live Firebase Firestore integration (settings, news, and form submissions).
  */
 (function () {
   // ---------------------------------------------------------------------------
-  // 1. Default Fallback News Posts (used if previewing locally without a server)
+  // 3. Grassroots Form & Share Handlers (Connected to Firebase Firestore)
   // ---------------------------------------------------------------------------
-  const DEFAULT_UPDATES = [
-    {
-      category: 'Announcement',
-      date: 'Campaign Launch Template',
-      title: 'A New Chapter for Moreno Valley: Building A City That Works',
-      image: '',
-      excerpt: 'Placeholder for your official 2028 campaign launch announcement explaining why you are running for Mayor and how residents can join from day one.',
-      body: 'Edit or replace this post anytime inside Pages CMS under News & Updates. You can upload a photo, write your full announcement, and publish it straight to your website.',
-      linkUrl: ''
-    },
-    {
-      category: 'Event',
-      date: 'Upcoming Listening Session',
-      title: 'Neighborhood Listening Sessions Across Moreno Valley',
-      image: '',
-      excerpt: 'Placeholder for upcoming community conversations, coffee chats, and town halls where residents can share priorities directly with Rylee.',
-      body: 'Use this post to share dates, times, and RSVP links for upcoming neighborhood listening sessions across Moreno Valley.',
-      linkUrl: ''
-    },
-    {
-      category: 'Community',
-      date: 'Community Visit Template',
-      title: 'Out in the Community: Supporting Local Small Businesses & Parks',
-      image: '',
-      excerpt: 'Placeholder for recaps and photos from visits with local business owners, neighborhood associations, and families across Moreno Valley.',
-      body: 'Share recaps and photos from your community visits across Moreno Valley. Every update you add here automatically appears on both the Home page and the News & Updates page.',
-      linkUrl: ''
-    },
-    {
-      category: 'Statement',
-      date: 'Policy & City Hall Statement',
-      title: 'Statement Placeholder: Putting Residents First at City Hall',
-      image: '',
-      excerpt: 'Use this slot for timely statements on Moreno Valley City Council decisions, budget priorities, infrastructure, and transparency.',
-      body: 'Publish official statements on Moreno Valley issues directly from Pages CMS.',
-      linkUrl: ''
-    },
-    {
-      category: 'Video',
-      date: 'Campaign Video Slot',
-      title: 'Watch: Why Moreno Valley Deserves A City That Works',
-      image: '',
-      excerpt: 'Share your campaign launch video, short-form community reels, or neighborhood interviews right here.',
-      body: 'Add a YouTube, Instagram, or TikTok link in the External Link field in Pages CMS to send supporters straight to your video.',
-      linkUrl: ''
-    },
-    {
-      category: 'Event',
-      date: 'Volunteer Action Day',
-      title: 'Grassroots Organizing Kickoff & Volunteer Training',
-      image: '',
-      excerpt: 'Placeholder for your first volunteer meetup, door-knocking launch, or phone bank with Team Rylee.',
-      body: 'Update this post in Pages CMS when your first volunteer kickoff date is set.',
-      linkUrl: ''
+  async function saveSubmissionToFirestore(payload) {
+    try {
+      const fb = await import('./firebase-config.js');
+      await fb.ensureVisitorAuth();
+      await fb.addDoc(fb.collection(fb.db, 'submissions'), {
+        ...payload,
+        createdAt: fb.serverTimestamp()
+      });
+      return true;
+    } catch (e) {
+      return false;
     }
-  ];
-
-  let cmsPosts = DEFAULT_UPDATES.slice();
-  let activeNewsCategory = 'All';
-  let toastTimer = null;
-
-  // Donation page state
-  window.DONATE_CONFIG = window.DONATE_CONFIG || { donateUrl: '' };
-  const donateState = { amount: 0, frequency: 'once' };
-
-  function buildActBlueUrl(amount, frequency, refcode, useExpressLane) {
-    const base = window.DONATE_CONFIG && window.DONATE_CONFIG.donateUrl
-      ? window.DONATE_CONFIG.donateUrl.trim()
-      : '';
-    if (!base) return '';
-
-    const params = [];
-    if (amount && amount > 0) {
-      if (useExpressLane) params.push('express_lane=true');
-      params.push('amount=' + encodeURIComponent(amount));
-    }
-    if (frequency === 'monthly') {
-      params.push('recurring=true');
-    }
-    if (refcode) {
-      params.push('refcode=' + encodeURIComponent(refcode));
-    }
-
-    if (params.length === 0) return base;
-    const sep = base.includes('?') ? '&' : '?';
-    return base + sep + params.join('&');
   }
 
-  function syncActBlueLinks() {
-    const base = window.DONATE_CONFIG && window.DONATE_CONFIG.donateUrl
-      ? window.DONATE_CONFIG.donateUrl.trim()
-      : '';
-    if (!base) return;
-
-    document.querySelectorAll('[data-actblue-amount]').forEach(el => {
-      const rawAmt = el.getAttribute('data-actblue-amount');
-      const amt = rawAmt === 'other' ? 0 : parseInt(rawAmt, 10);
-      const ref = el.getAttribute('data-actblue-ref') || 'website';
-      const isExpress = amt > 0;
-      const url = buildActBlueUrl(amt, 'once', ref, isExpress);
-      if (url && el.tagName === 'A') {
-        el.setAttribute('href', url);
-        el.setAttribute('target', '_blank');
-        el.setAttribute('rel', 'noopener noreferrer');
-      }
-    });
-  }
-
-  function escapeHtml(str) {
-    if (!str) return '';
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  // ---------------------------------------------------------------------------
-  // 2. Navigation, Top Donate Banner & Toast Controls
-  // ---------------------------------------------------------------------------
-  window.toggleMobileMenu = function () {
-    const menu = document.getElementById('mobile-menu');
-    const btn = document.getElementById('mobile-menu-btn');
-    const iconOpen = document.getElementById('menu-icon-open');
-    const iconClose = document.getElementById('menu-icon-close');
-    if (!menu || !btn) return;
-    const isHidden = menu.classList.toggle('hidden');
-    btn.setAttribute('aria-expanded', String(!isHidden));
-    if (iconOpen && iconClose) {
-      iconOpen.classList.toggle('hidden', !isHidden);
-      iconClose.classList.toggle('hidden', isHidden);
-    }
-  };
-
-  window.dismissDonateBanner = function () {
-    const banner = document.getElementById('top-donate-banner');
-    if (banner) banner.classList.add('hidden');
-  };
-
-  window.showToast = function (message) {
-    const toast = document.getElementById('campaign-toast');
-    const text = document.getElementById('campaign-toast-text');
-    if (!toast || !text) return;
-    text.textContent = message;
-    toast.classList.remove('hidden');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(window.hideToast, 6000);
-  };
-
-  window.hideToast = function () {
-    const toast = document.getElementById('campaign-toast');
-    if (toast) toast.classList.add('hidden');
-  };
-
-  // ---------------------------------------------------------------------------
-  // 3. Grassroots Form & Share Handlers
-  // ---------------------------------------------------------------------------
-  window.handleQuickSignup = function (event) {
+  window.handleQuickSignup = async function (event, source) {
     event.preventDefault();
     const form = event.target;
     const firstName = (form.firstName && form.firstName.value.trim()) || 'friend';
-    window.showToast('Thanks for joining Rylee for Mayor, ' + firstName + '! Your signup is ready to connect to your form service.');
+    const payload = {
+      formType: 'Quick Signup',
+      source: source || 'Website',
+      firstName: firstName,
+      email: (form.email && form.email.value.trim()) || '',
+      zip: (form.zip && form.zip.value.trim()) || '',
+      phone: (form.phone && form.phone.value.trim()) || ''
+    };
+    const saved = await saveSubmissionToFirestore(payload);
+    window.showToast(
+      saved
+        ? 'Thanks for joining Rylee for Mayor, ' + firstName + '! You are officially on the list.'
+        : 'Thanks for signing up, ' + firstName + '! (Preview mode: live saves activate once hosted online.)'
+    );
     form.reset();
   };
 
-  window.handleVolunteerForm = function (event) {
+  window.handleVolunteerForm = async function (event) {
     event.preventDefault();
     const form = event.target;
     const firstName = (form.firstName && form.firstName.value.trim()) || 'neighbor';
-    window.showToast('Welcome to Team Rylee, ' + firstName + '! Your volunteer signup is ready to connect to your form service.');
+    const roles = Array.from(form.querySelectorAll('input[name="roles"]:checked')).map(cb => cb.value);
+    const payload = {
+      formType: 'Volunteer',
+      firstName: firstName,
+      lastName: (form.lastName && form.lastName.value.trim()) || '',
+      email: (form.email && form.email.value.trim()) || '',
+      phone: (form.phone && form.phone.value.trim()) || '',
+      zip: (form.zip && form.zip.value.trim()) || '',
+      roles: roles
+    };
+    const saved = await saveSubmissionToFirestore(payload);
+    window.showToast(
+      saved
+        ? 'Welcome to Team Rylee, ' + firstName + '! Our organizing team received your signup.'
+        : 'Welcome to Team Rylee, ' + firstName + '! (Preview mode: live saves activate once hosted online.)'
+    );
     form.reset();
   };
 
-  window.handleIdeaForm = function (event) {
+  window.handleIdeaForm = async function (event) {
     event.preventDefault();
     const form = event.target;
     const name = (form.name && form.name.value.trim()) || 'neighbor';
-    window.showToast('Thank you, ' + name + '! Your priority idea for Moreno Valley has been recorded.');
+    const payload = {
+      formType: 'Priority Idea',
+      name: name,
+      email: (form.email && form.email.value.trim()) || '',
+      topic: (form.topic && form.topic.value) || 'Other',
+      message: (form.message && form.message.value.trim()) || ''
+    };
+    const saved = await saveSubmissionToFirestore(payload);
+    window.showToast(
+      saved
+        ? 'Thank you, ' + name + '! Your priority idea for Moreno Valley has been sent to Rylee\'s team.'
+        : 'Thank you, ' + name + '! (Preview mode: live saves activate once hosted online.)'
+    );
     form.reset();
   };
 
@@ -232,7 +128,7 @@
     if (document.getElementById('donate-submit-btn')) {
       if (event) event.preventDefault();
       const label = numAmount > 0 ? '$' + numAmount + (freq === 'monthly' ? '/mo' : '') : 'your contribution';
-      window.showToast('ActBlue Express ready for ' + label + '! Add your official ActBlue URL in Pages CMS under Site Settings to activate live checkout.');
+      window.showToast('ActBlue Express ready for ' + label + '! Add your official ActBlue URL in the Admin Portal under Site Settings.');
     }
   };
 
@@ -401,7 +297,7 @@
            <div class="flex items-center justify-between">
              <span class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-[11px] uppercase tracking-wider">${escapeHtml(item.category)}</span>
            </div>
-           <p class="text-xs text-ivory/70 font-medium">Add a photo anytime in Pages CMS</p>
+           <p class="text-xs text-ivory/70 font-medium">Add a photo URL anytime in the Admin Portal</p>
          </div>`;
 
     return `
@@ -454,7 +350,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // 6. Pages CMS Live Settings & News Loader
+  // 6. Firebase Firestore Live Settings & News Loader
   // ---------------------------------------------------------------------------
   function applySettings(settings) {
     if (!settings) return;
@@ -529,28 +425,33 @@
     renderNewsGrids();
 
     try {
-      const settingsRes = await fetch('content/settings.json', { cache: 'no-store' });
-      if (settingsRes.ok) {
-        const settings = await settingsRes.json();
-        applySettings(settings);
+      const fb = await import('./firebase-config.js');
+
+      // Load Site Settings from Firestore (site/settings)
+      try {
+        const settingsSnap = await fb.getDoc(fb.doc(fb.db, 'site', 'settings'));
+        if (settingsSnap.exists()) {
+          applySettings(settingsSnap.data());
+        }
+      } catch (e) {
+        // Fallback gracefully if settings doc has not been created yet
+      }
+
+      // Load News Posts from Firestore (news collection)
+      if (document.getElementById('home-updates-grid') || document.getElementById('news-page-grid')) {
+        try {
+          const newsQuery = fb.query(fb.collection(fb.db, 'news'), fb.orderBy('createdAt', 'desc'));
+          const newsSnap = await fb.getDocs(newsQuery);
+          if (!newsSnap.empty) {
+            cmsPosts = newsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+            renderNewsGrids();
+          }
+        } catch (e) {
+          // Fallback gracefully to DEFAULT_UPDATES
+        }
       }
     } catch (e) {
       // Fallback gracefully when previewing locally without a web server
-    }
-
-    if (document.getElementById('home-updates-grid') || document.getElementById('news-page-grid')) {
-      try {
-        const newsRes = await fetch('content/news.json', { cache: 'no-store' });
-        if (newsRes.ok) {
-          const data = await newsRes.json();
-          if (Array.isArray(data.posts) && data.posts.length > 0) {
-            cmsPosts = data.posts;
-            renderNewsGrids();
-          }
-        }
-      } catch (e) {
-        // Fallback gracefully to DEFAULT_UPDATES
-      }
     }
   }
 

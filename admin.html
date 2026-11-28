@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | Rylee for Mayor</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Favicon (For/MV Logo) -->
+  <link rel="icon" type="image/svg+xml" href="https://brand.voterylee.com/Logos/W:%20Background/SVG/For%20MV%20Logo.svg" />
+  <link rel="icon" type="image/png" href="https://brand.voterylee.com/Logos/W:%20Background/PNG/For%20MV%20Logo.png" />
+  <link rel="apple-touch-icon" href="https://brand.voterylee.com/Logos/W:%20Background/PNG/For%20MV%20Logo.png" />
+
+  <link rel="stylesheet" href="https://use.typekit.net/cri4jyk.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { DEFAULT: '#1B285F', deep: '#111A42', light: '#293A82', muted: '#3A4A8C' },
+            campaignYellow: { DEFAULT: '#F2C94C', hover: '#E4B833', soft: '#F9E6A2' },
+            ivory: { DEFAULT: '#F9F9F4', warm: '#F1F0E4' }
+          },
+          fontFamily: {
+            display: ['"kensington"', 'Anton', 'Impact', 'sans-serif'],
+            heading: ['"halyard-display"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"halyard-text"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            'editorial-navy': '6px 6px 0px #1B285F',
+            'editorial-yellow': '6px 6px 0px #F2C94C',
+            'editorial-sm': '4px 4px 0px #1B285F'
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="antialiased selection:bg-campaignYellow selection:text-navy min-h-screen flex flex-col">
+
+  <!-- Top Admin Header -->
+  <header class="sticky top-0 z-40 bg-navy text-ivory border-b-4 border-campaignYellow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a href="index.html" class="flex items-center gap-3">
+          <img
+            src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/Sideways%20Logo.svg"
+            onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/Sideways%20Logo.png';}"
+            alt="Rylee for Mayor"
+            class="h-10 w-auto brightness-0 invert"
+          />
+        </a>
+        <span class="hidden sm:inline-block px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-xs uppercase tracking-wider">Admin</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="px-3.5 py-2 rounded-lg border border-ivory/35 text-ivory hover:border-campaignYellow hover:text-campaignYellow font-heading text-xs uppercase tracking-wider transition-colors">
+          View Site &nearr;
+        </a>
+        <div id="admin-user-bar" class="hidden items-center gap-3">
+          <span id="admin-user-email" class="hidden md:inline text-xs text-ivory/80 font-medium"></span>
+          <button type="button" id="logout-btn" class="px-4 py-2 rounded-lg bg-campaignYellow text-navy font-heading text-xs uppercase tracking-wider hover:bg-campaignYellow-hover transition-colors">
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Loading Screen -->
+  <div id="auth-loading" class="flex-1 flex items-center justify-center p-8">
+    <div class="text-center space-y-3">
+      <div class="w-10 h-10 border-4 border-navy border-t-campaignYellow rounded-full animate-spin mx-auto"></div>
+      <p class="font-heading text-xs uppercase tracking-widest text-navy/70">Connecting to Firebase...</p>
+    </div>
+  </div>
+
+  <!-- Login Screen -->
+  <section id="login-view" class="hidden flex-1 flex items-center justify-center px-4 py-12 bg-ivory">
+    <div class="w-full max-w-md bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-8 space-y-6">
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 rounded-xl bg-navy text-campaignYellow flex items-center justify-center mx-auto">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+          </svg>
+        </div>
+        <h1 class="font-display-campaign text-4xl text-navy">Campaign Admin</h1>
+        <p class="text-sm text-navy/75">Sign in with your authorized campaign account to manage site settings, news, transparency data, and signups.</p>
+      </div>
+
+      <div id="login-error" class="hidden p-3.5 rounded-xl bg-ivory-warm border-2 border-navy text-xs text-navy font-semibold"></div>
+
+      <!-- Google Login -->
+      <button type="button" id="google-login-btn" class="btn-editorial w-full py-3.5 px-4 rounded-xl bg-navy text-ivory border-2 border-navy font-heading text-xs uppercase tracking-wider flex items-center justify-center gap-3">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M21.35 11.1h-9.18v2.98h5.27c-.23 1.45-1.69 4.25-5.27 4.25-3.17 0-5.76-2.62-5.76-5.83s2.59-5.83 5.76-5.83c1.81 0 3.02.77 3.71 1.43l2.53-2.44C16.79 4.16 14.69 3.25 12.17 3.25 7.21 3.25 3.2 7.26 3.2 12.22s4.01 8.97 8.97 8.97c5.18 0 8.61-3.64 8.61-8.77 0-.59-.06-1.04-.15-1.32z"/>
+        </svg>
+        Continue with Google
+      </button>
+
+      <div class="relative flex items-center">
+        <div class="flex-grow border-t border-navy/20"></div>
+        <span class="px-3 text-xs font-heading uppercase tracking-wider text-navy/50">or email</span>
+        <div class="flex-grow border-t border-navy/20"></div>
+      </div>
+
+      <!-- Email / Password Login -->
+      <form id="email-login-form" class="space-y-4">
+        <div>
+          <label for="login-email" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Email Address</label>
+          <input id="login-email" type="email" required placeholder="rylee@voterylee.com" class="w-full px-4 py-3 rounded-xl border-2 border-navy bg-ivory/40 text-navy text-sm" />
+        </div>
+        <div>
+          <label for="login-password" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Password</label>
+          <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border-2 border-navy bg-ivory/40 text-navy text-sm" />
+        </div>
+        <button type="submit" class="btn-editorial w-full py-3.5 rounded-xl bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading text-xs uppercase tracking-wider">
+          Sign In with Email
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main Authenticated Dashboard -->
+  <main id="dashboard-view" class="hidden flex-1 bg-ivory py-8 lg:py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+
+      <!-- Admin Tab Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b-2 border-navy/15">
+        <div class="flex flex-wrap gap-2.5" role="tablist">
+          <button type="button" data-admin-tab="settings" class="admin-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-navy text-campaignYellow font-heading text-xs uppercase tracking-wider transition-colors">
+            Site Settings
+          </button>
+          <button type="button" data-admin-tab="news" class="admin-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-white text-navy hover:bg-campaignYellow font-heading text-xs uppercase tracking-wider transition-colors">
+            News &amp; Updates
+          </button>
+          <button type="button" data-admin-tab="finance" class="admin-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-white text-navy hover:bg-campaignYellow font-heading text-xs uppercase tracking-wider transition-colors">
+            Transparency &amp; FPPC
+          </button>
+          <button type="button" data-admin-tab="submissions" class="admin-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-white text-navy hover:bg-campaignYellow font-heading text-xs uppercase tracking-wider transition-colors">
+            Form Submissions <span id="sub-count-pill" class="ml-1 px-1.5 py-0.5 rounded bg-campaignYellow text-navy text-[10px]">0</span>
+          </button>
+        </div>
+
+        <button type="button" id="refresh-all-btn" class="px-4 py-2.5 rounded-lg border-2 border-navy/30 bg-white hover:border-navy text-navy font-heading text-xs uppercase tracking-wider transition-colors">
+          Refresh Data
+        </button>
+      </div>
+
+      <!-- =================================================================
+           TAB 1: SITE SETTINGS
+           ================================================================= -->
+      <section id="panel-settings" class="admin-panel">
+        <form id="settings-form" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-6 sm:p-8 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-navy/15 pb-4">
+            <div>
+              <h2 class="font-display-campaign text-3xl sm:text-4xl text-navy">Site-Wide Settings &amp; Links</h2>
+              <p class="text-xs text-navy/70">Changes here update live across all pages of voterylee.com immediately. Use hosted URLs for photos (no file uploads stored in Firestore).</p>
+            </div>
+            <button type="submit" class="btn-editorial px-6 py-3 rounded-xl bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading text-xs uppercase tracking-wider">
+              Save Settings
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="md:col-span-2">
+              <label for="set-donateUrl" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Official ActBlue Donation URL</label>
+              <input id="set-donateUrl" type="url" placeholder="https://secure.actblue.com/donate/ryleeformayor" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="set-disclaimer" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Footer Legal Disclaimer</label>
+              <input id="set-disclaimer" type="text" required placeholder="Paid for by Rylee Peak for Mayor 2028 | FPPC information pending" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+            </div>
+
+            <div>
+              <label for="set-generalEmail" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">General Contact Email</label>
+              <input id="set-generalEmail" type="email" placeholder="info@voterylee.com" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+            </div>
+
+            <div>
+              <label for="set-pressEmail" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Press Contact Email</label>
+              <input id="set-pressEmail" type="email" placeholder="press@voterylee.com" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+            </div>
+
+            <div class="md:col-span-2">
+              <label for="set-mailingAddress" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Donate By Mail Address</label>
+              <textarea id="set-mailingAddress" rows="3" placeholder="Rylee Peak for Mayor 2028&#10;P.O. Box ...&#10;Moreno Valley, CA 92553" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm"></textarea>
+            </div>
+
+            <div>
+              <label for="set-heroPhoto" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Homepage Hero Photo URL (4:5 vertical)</label>
+              <input id="set-heroPhoto" type="text" placeholder="https://... or assets/hero.jpg" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+            </div>
+
+            <div>
+              <label for="set-meetRyleePhoto" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Meet Rylee Page Photo URL (4:3 horizontal)</label>
+              <input id="set-meetRyleePhoto" type="text" placeholder="https://... or assets/meet-rylee.jpg" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-navy/15 space-y-4">
+            <h3 class="font-display-campaign text-2xl text-navy">Social Media Links</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label for="set-instagram" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Instagram URL</label>
+                <input id="set-instagram" type="url" placeholder="https://instagram.com/..." class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              </div>
+              <div>
+                <label for="set-facebook" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Facebook URL</label>
+                <input id="set-facebook" type="url" placeholder="https://facebook.com/..." class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              </div>
+              <div>
+                <label for="set-tiktok" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">TikTok URL</label>
+                <input id="set-tiktok" type="url" placeholder="https://tiktok.com/@..." class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              </div>
+              <div>
+                <label for="set-x" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">X (Twitter) URL</label>
+                <input id="set-x" type="url" placeholder="https://x.com/..." class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              </div>
+              <div>
+                <label for="set-youtube" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">YouTube URL</label>
+                <input id="set-youtube" type="url" placeholder="https://youtube.com/@..." class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- =================================================================
+           TAB 2: NEWS & UPDATES
+           ================================================================= -->
+      <section id="panel-news" class="admin-panel hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 id="news-form-title" class="font-display-campaign text-3xl text-navy">New Campaign Update</h2>
+              <button type="button" id="news-cancel-btn" class="hidden px-3 py-1 rounded-lg border-2 border-navy text-xs font-heading uppercase">Cancel</button>
+            </div>
+
+            <form id="news-form" class="space-y-3.5">
+              <input type="hidden" id="news-id" value="" />
+              <div>
+                <label for="news-title" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Headline *</label>
+                <input id="news-title" type="text" required placeholder="Headline for your update" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="news-date" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Date Label *</label>
+                  <input id="news-date" type="text" required placeholder="November 28, 2026" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                </div>
+                <div>
+                  <label for="news-category" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Category *</label>
+                  <select id="news-category" required class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
+                    <option value="Announcement">Announcement</option>
+                    <option value="Event">Event</option>
+                    <option value="Community">Community</option>
+                    <option value="Statement">Statement</option>
+                    <option value="Video">Video</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="news-image" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Photo URL (Optional)</label>
+                <input id="news-image" type="text" placeholder="https://... or assets/photo.jpg" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              </div>
+              <div>
+                <label for="news-excerpt" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Short Summary *</label>
+                <textarea id="news-excerpt" rows="2" required placeholder="1-2 sentence preview shown on the card" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm"></textarea>
+              </div>
+              <div>
+                <label for="news-body" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Full Story</label>
+                <textarea id="news-body" rows="5" placeholder="Full post text (opens when someone clicks Read Update)" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm"></textarea>
+              </div>
+              <div>
+                <label for="news-linkUrl" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">External Link or Video URL (Optional)</label>
+                <input id="news-linkUrl" type="url" placeholder="https://youtube.com/..." class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              </div>
+              <button type="submit" id="news-submit-btn" class="btn-editorial w-full py-3.5 rounded-xl bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading text-xs uppercase tracking-wider">
+                Publish Update
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 bg-white rounded-2xl border-2 border-navy shadow-editorial-sm overflow-hidden">
+            <div class="px-6 py-4 bg-navy text-ivory flex items-center justify-between">
+              <h3 class="font-display-campaign text-2xl text-campaignYellow">Published Updates</h3>
+              <span id="news-count-badge" class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-xs uppercase">0 Posts</span>
+            </div>
+            <div id="admin-news-list" class="divide-y divide-navy/15"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 3: TRANSPARENCY & FPPC FINANCE MANAGER
+           ================================================================= -->
+      <section id="panel-finance" class="admin-panel hidden space-y-8">
+
+        <!-- Finance Summary + Exports -->
+        <div class="bg-navy text-ivory rounded-2xl border-2 border-navy shadow-editorial-yellow p-6 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap gap-6">
+            <div>
+              <p class="font-heading text-[11px] uppercase tracking-widest text-campaignYellow">Total Raised</p>
+              <p id="fin-stat-raised" class="font-display-campaign text-3xl text-ivory">$0.00</p>
+            </div>
+            <div>
+              <p class="font-heading text-[11px] uppercase tracking-widest text-campaignYellow">Total Spent</p>
+              <p id="fin-stat-spent" class="font-display-campaign text-3xl text-ivory">$0.00</p>
+            </div>
+            <div>
+              <p class="font-heading text-[11px] uppercase tracking-widest text-campaignYellow">Cash on Hand</p>
+              <p id="fin-stat-cash" class="font-display-campaign text-3xl text-campaignYellow">$0.00</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button type="button" id="export-full-csv-btn" class="btn-editorial px-4 py-2.5 rounded-lg bg-campaignYellow text-navy font-heading text-xs uppercase tracking-wider">
+              Export Full FPPC CSV
+            </button>
+            <a href="transparency.html" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-lg border-2 border-ivory text-ivory hover:bg-ivory hover:text-navy font-heading text-xs uppercase tracking-wider transition-colors">
+              View Public Portal &nearr;
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Add / Edit Transaction -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 id="tx-form-heading" class="font-display-campaign text-3xl text-navy">Record a Transaction</h2>
+              <button type="button" id="tx-cancel-btn" class="hidden px-3 py-1 rounded-lg border-2 border-navy text-xs font-heading uppercase">Cancel</button>
+            </div>
+
+            <form id="tx-form" class="space-y-3.5">
+              <input type="hidden" id="tx-id" value="" />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div>
+                  <label for="tx-schedule" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">FPPC Schedule *</label>
+                  <select id="tx-schedule" required class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
+                    <option value="A">Schedule A - Monetary Contribution</option>
+                    <option value="E">Schedule E - Payment / Expenditure</option>
+                    <option value="C">Schedule C - Non-Monetary (In-Kind)</option>
+                    <option value="B">Schedule B - Loan Received</option>
+                    <option value="F">Schedule F - Accrued Expense (Unpaid)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="tx-date" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Date *</label>
+                  <input id="tx-date" type="date" required class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                <div class="sm:col-span-2">
+                  <label for="tx-name" id="tx-name-label" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Contributor / Payee Name *</label>
+                  <input id="tx-name" type="text" required placeholder="Full name or vendor" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                </div>
+                <div>
+                  <label for="tx-amount" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Amount ($) *</label>
+                  <input id="tx-amount" type="number" min="0.01" step="0.01" required placeholder="28.00" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                </div>
+              </div>
+
+              <div id="tx-contrib-fields" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label for="tx-entityCode" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Entity Code</label>
+                  <select id="tx-entityCode" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
+                    <option value="IND">IND - Individual</option>
+                    <option value="COM">COM - Committee</option>
+                    <option value="OTH">OTH - Other</option>
+                    <option value="PTY">PTY - Party</option>
+                    <option value="SCC">SCC - Small Contrib.</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="tx-occupation" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Occupation</label>
+                  <input id="tx-occupation" type="text" placeholder="Req. $100+" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                </div>
+                <div>
+                  <label for="tx-employer" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Employer</label>
+                  <input id="tx-employer" type="text" placeholder="Req. $100+" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                </div>
+              </div>
+
+              <div id="tx-exp-fields" class="hidden">
+                <label for="tx-expCode" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">FPPC Expenditure Code</label>
+                <select id="tx-expCode" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
+                  <option value="CMP">CMP - Campaign Paraphernalia / Signs</option>
+                  <option value="CNS">CNS - Campaign Consultants</option>
+                  <option value="FIL">FIL - Candidate Filing / Ballot Fees</option>
+                  <option value="FND">FND - Fundraising Events</option>
+                  <option value="LIT">LIT - Campaign Literature &amp; Mailings</option>
+                  <option value="MTG">MTG - Meetings &amp; Appearances</option>
+                  <option value="OFC">OFC - Office Expenses / Processing Fees</option>
+                  <option value="PHO">PHO - Phone Banks</option>
+                  <option value="POL">POL - Polling &amp; Research</option>
+                  <option value="POS">POS - Postage &amp; Delivery</option>
+                  <option value="PRO">PRO - Professional Services</option>
+                  <option value="PRT">PRT - Print Ads</option>
+                  <option value="RAD">RAD - Radio Airtime</option>
+                  <option value="RFD">RFD - Returned Contributions</option>
+                  <option value="SAL">SAL - Campaign Workers' Salaries</option>
+                  <option value="TEL">TEL - TV / Cable Airtime</option>
+                  <option value="TRC">TRC - Candidate Travel &amp; Meals</option>
+                  <option value="TRS">TRS - Staff Travel &amp; Meals</option>
+                  <option value="VOT">VOT - Voter Registration</option>
+                  <option value="WEB">WEB - Website &amp; Digital Tech</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+                <div class="sm:col-span-5">
+                  <label for="tx-street" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Street (Private FPPC Only)</label>
+                  <input id="tx-street" type="text" placeholder="Stored privately in Firestore" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                </div>
+                <div class="sm:col-span-4">
+                  <label for="tx-city" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">City</label>
+                  <input id="tx-city" type="text" placeholder="Moreno Valley" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                </div>
+                <div class="sm:col-span-1">
+                  <label for="tx-state" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">ST</label>
+                  <input id="tx-state" type="text" maxlength="2" value="CA" class="w-full px-1.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm text-center uppercase" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label for="tx-zip" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">ZIP</label>
+                  <input id="tx-zip" type="text" maxlength="10" placeholder="92553" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label for="tx-description" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Description / Purpose</label>
+                <input id="tx-description" type="text" placeholder="e.g., Lawn signs or ActBlue contribution" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              </div>
+
+              <button type="submit" id="tx-submit-btn" class="btn-editorial w-full py-3.5 rounded-xl bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading text-xs uppercase tracking-wider">
+                Save Transaction to Firestore
+              </button>
+            </form>
+          </div>
+
+          <!-- Right: Committee Profile + Official FPPC Filings -->
+          <div class="lg:col-span-5 space-y-6">
+            <form id="finance-profile-form" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 space-y-3.5">
+              <h3 class="font-display-campaign text-2xl text-navy">Committee &amp; Filing Period</h3>
+              <div>
+                <label for="fp-committeeName" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Committee Name</label>
+                <input id="fp-committeeName" type="text" placeholder="Rylee Peak for Mayor 2028" class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="fp-fppcId" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">FPPC ID</label>
+                  <input id="fp-fppcId" type="text" placeholder="Pending" class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                </div>
+                <div>
+                  <label for="fp-startingCash" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Starting Cash ($)</label>
+                  <input id="fp-startingCash" type="number" step="0.01" min="0" value="0" class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="fp-periodStart" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Period Start</label>
+                  <input id="fp-periodStart" type="date" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                </div>
+                <div>
+                  <label for="fp-periodEnd" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Period End</label>
+                  <input id="fp-periodEnd" type="date" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                </div>
+              </div>
+              <button type="submit" class="btn-editorial w-full py-2.5 rounded-xl bg-navy text-campaignYellow font-heading text-xs uppercase tracking-wider">
+                Save Committee Info
+              </button>
+            </form>
+
+            <!-- Post Official FPPC PDF Link -->
+            <form id="filing-form" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 space-y-3.5">
+              <h3 class="font-display-campaign text-2xl text-navy">Post Finished FPPC Form</h3>
+              <p class="text-xs text-navy/70">Link a completed PDF hosted on your site or Google Drive (text link only).</p>
+              <div class="grid grid-cols-2 gap-3">
+                <select id="fil-type" required class="px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
+                  <option value="Form 501">Form 501</option>
+                  <option value="Form 410">Form 410</option>
+                  <option value="Form 460">Form 460</option>
+                  <option value="Form 470">Form 470</option>
+                  <option value="Form 497">Form 497</option>
+                  <option value="Amendment">Amendment</option>
+                </select>
+                <input id="fil-date" type="date" required class="px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              </div>
+              <input id="fil-title" type="text" required placeholder="e.g., Semi-Annual Form 460 (Jul - Dec 2026)" class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              <input id="fil-url" type="text" required placeholder="https://... or assets/fppc/Form-460.pdf" class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              <input id="fil-notes" type="text" placeholder="Optional notes" class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              <button type="submit" class="btn-editorial w-full py-2.5 rounded-xl bg-campaignYellow text-navy border-2 border-navy font-heading text-xs uppercase tracking-wider">
+                Publish Official Filing
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Transactions List & Filings List -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-8 bg-white rounded-2xl border-2 border-navy shadow-editorial-sm overflow-hidden">
+            <div class="px-6 py-4 bg-navy text-ivory flex items-center justify-between">
+              <h3 class="font-display-campaign text-2xl text-campaignYellow">Recorded Transactions</h3>
+              <span id="tx-count-badge" class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-xs uppercase">0</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-ivory-warm border-b-2 border-navy text-xs font-heading uppercase text-navy">
+                  <tr>
+                    <th class="py-3 px-4">Date</th>
+                    <th class="py-3 px-4">Sch.</th>
+                    <th class="py-3 px-4">Name / Payee</th>
+                    <th class="py-3 px-4 text-right">Amount</th>
+                    <th class="py-3 px-4 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-tx-tbody" class="divide-y divide-navy/15"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 bg-white rounded-2xl border-2 border-navy shadow-editorial-sm overflow-hidden">
+            <div class="px-6 py-4 bg-navy text-ivory flex items-center justify-between">
+              <h3 class="font-display-campaign text-2xl text-campaignYellow">Posted FPPC PDFs</h3>
+              <span id="fil-count-badge" class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-xs uppercase">0</span>
+            </div>
+            <div id="admin-filings-list" class="divide-y divide-navy/15"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TAB 4: FORM SUBMISSIONS INBOX
+           ================================================================= -->
+      <section id="panel-submissions" class="admin-panel hidden">
+        <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy overflow-hidden">
+          <div class="px-6 py-4 bg-navy text-ivory flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display-campaign text-3xl text-campaignYellow">Supporter &amp; Volunteer Submissions</h2>
+              <p class="text-xs text-ivory/80">Live signups from the Home bar, Volunteer page, and Resident Idea form.</p>
+            </div>
+            <button type="button" id="export-subs-csv-btn" class="btn-editorial px-4 py-2 rounded-lg bg-campaignYellow text-navy font-heading text-xs uppercase tracking-wider">
+              Export CSV
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-ivory-warm border-b-2 border-navy text-xs font-heading uppercase text-navy">
+                <tr>
+                  <th class="py-3 px-4">Type</th>
+                  <th class="py-3 px-4">Name</th>
+                  <th class="py-3 px-4">Contact</th>
+                  <th class="py-3 px-4">Details / Roles</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-subs-tbody" class="divide-y divide-navy/15"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirm-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden bg-navy-deep/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-ivory text-navy rounded-2xl border-2 border-campaignYellow shadow-editorial-yellow max-w-md w-full p-6 space-y-4">
+      <h3 id="confirm-title" class="font-display-campaign text-3xl text-navy">Confirm</h3>
+      <p id="confirm-msg" class="text-sm text-navy/85"></p>
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" id="confirm-cancel" class="px-4 py-2 rounded-lg border-2 border-navy text-navy font-heading text-xs uppercase">Cancel</button>
+        <button type="button" id="confirm-ok" class="btn-editorial px-5 py-2 rounded-lg bg-navy text-campaignYellow font-heading text-xs uppercase">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="campaign-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy text-ivory border-2 border-campaignYellow shadow-editorial-yellow rounded-xl p-4">
+    <div class="flex items-start gap-3">
+      <span class="w-2.5 h-2.5 mt-1.5 rounded-full bg-campaignYellow shrink-0"></span>
+      <p id="campaign-toast-text" class="text-sm font-medium leading-snug"></p>
+      <button type="button" id="toast-close-btn" aria-label="Close message" class="text-ivory/70 hover:text-campaignYellow ml-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      db,
+      auth,
+      googleProvider,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      addDoc,
+      deleteDoc,
+      query,
+      orderBy,
+      serverTimestamp,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "./firebase-config.js";
+
+    let newsList = [];
+    let txList = [];
+    let privateStreets = {};
+    let filingsList = [];
+    let submissionsList = [];
+    let financeProfile = { committeeName: "Rylee Peak for Mayor 2028", fppcId: "Pending", startingCash: 0, periodStart: "", periodEnd: "" };
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById("campaign-toast");
+      document.getElementById("campaign-toast-text").textContent = msg;
+      el.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 5000);
+    }
+    document.getElementById("toast-close-btn").onclick = () => document.getElementById("campaign-toast").classList.add("hidden");
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function formatCurrency(v) {
+      return "$" + (Number(v) || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function csvCell(v) {
+      return '"' + String(v === null || v === undefined ? "" : v).replace(/"/g, '""') + '"';
+    }
+
+    function downloadCSV(rows, headers, filename) {
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function openConfirm(title, msg, onConfirm) {
+      const modal = document.getElementById("confirm-modal");
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-msg").textContent = msg;
+      modal.classList.remove("hidden");
+      document.getElementById("confirm-cancel").onclick = () => modal.classList.add("hidden");
+      document.getElementById("confirm-ok").onclick = () => {
+        modal.classList.add("hidden");
+        onConfirm();
+      };
+    }
+
+    // -------------------------------------------------------------------------
+    // Tab Switching
+    // -------------------------------------------------------------------------
+    document.querySelectorAll(".admin-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.adminTab;
+        document.querySelectorAll(".admin-tab-btn").forEach(b => {
+          const active = b.dataset.adminTab === target;
+          b.classList.toggle("bg-navy", active);
+          b.classList.toggle("text-campaignYellow", active);
+          b.classList.toggle("bg-white", !active);
+          b.classList.toggle("text-navy", !active);
+        });
+        document.querySelectorAll(".admin-panel").forEach(p => {
+          p.classList.toggle("hidden", p.id !== "panel-" + target);
+        });
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // Authentication (Google + Email/Password)
+    // -------------------------------------------------------------------------
+    function showLoginError(msg) {
+      const box = document.getElementById("login-error");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+    }
+
+    document.getElementById("google-login-btn").addEventListener("click", async () => {
+      document.getElementById("login-error").classList.add("hidden");
+      try {
+        await signInWithPopup(auth, googleProvider);
+      } catch (err) {
+        showLoginError(err.message || "Google sign-in failed.");
+      }
+    });
+
+    document.getElementById("email-login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      document.getElementById("login-error").classList.add("hidden");
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (err) {
+        showLoginError("Invalid email or password. Please try again.");
+      }
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      await signOut(auth);
+      showToast("Signed out.");
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      document.getElementById("auth-loading").classList.add("hidden");
+      const isSignedInAdmin = user && !user.isAnonymous;
+
+      if (!isSignedInAdmin) {
+        document.getElementById("dashboard-view").classList.add("hidden");
+        document.getElementById("admin-user-bar").classList.add("hidden");
+        document.getElementById("login-view").classList.remove("hidden");
+        return;
+      }
+
+      document.getElementById("login-view").classList.add("hidden");
+      document.getElementById("dashboard-view").classList.remove("hidden");
+      const bar = document.getElementById("admin-user-bar");
+      bar.classList.remove("hidden");
+      bar.classList.add("flex");
+      document.getElementById("admin-user-email").textContent = user.email || "";
+
+      await loadAllAdminData();
+    });
+
+    // -------------------------------------------------------------------------
+    // Load All Firestore Collections
+    // -------------------------------------------------------------------------
+    async function loadAllAdminData() {
+      try {
+        // 1. Site Settings
+        const setSnap = await getDoc(doc(db, "site", "settings"));
+        if (setSnap.exists()) {
+          const s = setSnap.data();
+          document.getElementById("set-donateUrl").value = s.donateUrl || "";
+          document.getElementById("set-disclaimer").value = s.disclaimer || "Paid for by Rylee Peak for Mayor 2028 | FPPC information pending";
+          document.getElementById("set-generalEmail").value = s.generalEmail || "info@voterylee.com";
+          document.getElementById("set-pressEmail").value = s.pressEmail || "press@voterylee.com";
+          document.getElementById("set-mailingAddress").value = s.mailingAddress || "";
+          document.getElementById("set-heroPhoto").value = s.heroPhoto || "";
+          document.getElementById("set-meetRyleePhoto").value = s.meetRyleePhoto || "";
+          const soc = s.socials || {};
+          document.getElementById("set-instagram").value = soc.instagram || "";
+          document.getElementById("set-facebook").value = soc.facebook || "";
+          document.getElementById("set-tiktok").value = soc.tiktok || "";
+          document.getElementById("set-x").value = soc.x || "";
+          document.getElementById("set-youtube").value = soc.youtube || "";
+        } else {
+          document.getElementById("set-disclaimer").value = "Paid for by Rylee Peak for Mayor 2028 | FPPC information pending";
+          document.getElementById("set-generalEmail").value = "info@voterylee.com";
+          document.getElementById("set-pressEmail").value = "press@voterylee.com";
+        }
+
+        // 2. News Posts
+        const newsSnap = await getDocs(query(collection(db, "news"), orderBy("createdAt", "desc")));
+        newsList = newsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderAdminNews();
+
+        // 3. Finance Profile
+        const finSnap = await getDoc(doc(db, "site", "finance"));
+        if (finSnap.exists()) {
+          financeProfile = Object.assign(financeProfile, finSnap.data());
+        }
+        document.getElementById("fp-committeeName").value = financeProfile.committeeName || "";
+        document.getElementById("fp-fppcId").value = financeProfile.fppcId || "";
+        document.getElementById("fp-startingCash").value = financeProfile.startingCash || 0;
+        document.getElementById("fp-periodStart").value = financeProfile.periodStart || "";
+        document.getElementById("fp-periodEnd").value = financeProfile.periodEnd || "";
+
+        // 4. Transactions & Private Streets
+        const txSnap = await getDocs(collection(db, "transactions"));
+        txList = txSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+
+        privateStreets = {};
+        try {
+          const privSnap = await getDocs(collection(db, "transactions_private"));
+          privSnap.docs.forEach(d => { privateStreets[d.id] = d.data().street || ""; });
+        } catch (e) {
+          // Will only fail if signed-in email is not in Firestore isAdmin() rules
+        }
+        renderAdminFinance();
+
+        // 5. Official FPPC Filings
+        const filSnap = await getDocs(collection(db, "fppc_filings"));
+        filingsList = filSnap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        renderAdminFilings();
+
+        // 6. Submissions Inbox
+        try {
+          const subSnap = await getDocs(query(collection(db, "submissions"), orderBy("createdAt", "desc")));
+          submissionsList = subSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+          renderAdminSubmissions();
+        } catch (e) {
+          document.getElementById("admin-subs-tbody").innerHTML =
+            '<tr><td colspan="5" class="p-6 text-center text-xs text-navy/70">Unable to load submissions. Make sure your email is listed in your Firestore Security Rules isAdmin() list.</td></tr>';
+        }
+      } catch (err) {
+        showToast("Error loading Firestore data: " + (err.message || "Check your Firestore rules."));
+      }
+    }
+
+    document.getElementById("refresh-all-btn").addEventListener("click", async () => {
+      await loadAllAdminData();
+      showToast("Data refreshed from Firestore.");
+    });
+
+    // -------------------------------------------------------------------------
+    // Save Site Settings
+    // -------------------------------------------------------------------------
+    document.getElementById("settings-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await setDoc(doc(db, "site", "settings"), {
+          donateUrl: document.getElementById("set-donateUrl").value.trim(),
+          disclaimer: document.getElementById("set-disclaimer").value.trim(),
+          generalEmail: document.getElementById("set-generalEmail").value.trim(),
+          pressEmail: document.getElementById("set-pressEmail").value.trim(),
+          mailingAddress: document.getElementById("set-mailingAddress").value.trim(),
+          heroPhoto: document.getElementById("set-heroPhoto").value.trim(),
+          meetRyleePhoto: document.getElementById("set-meetRyleePhoto").value.trim(),
+          socials: {
+            instagram: document.getElementById("set-instagram").value.trim(),
+            facebook: document.getElementById("set-facebook").value.trim(),
+            tiktok: document.getElementById("set-tiktok").value.trim(),
+            x: document.getElementById("set-x").value.trim(),
+            youtube: document.getElementById("set-youtube").value.trim()
+          },
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        showToast("Site settings saved live!");
+      } catch (err) {
+        showToast("Permission denied or error saving settings. Make sure your email is in Firestore rules.");
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // News CRUD
+    // -------------------------------------------------------------------------
+    function resetNewsForm() {
+      document.getElementById("news-form").reset();
+      document.getElementById("news-id").value = "";
+      document.getElementById("news-form-title").textContent = "New Campaign Update";
+      document.getElementById("news-submit-btn").textContent = "Publish Update";
+      document.getElementById("news-cancel-btn").classList.add("hidden");
+    }
+    document.getElementById("news-cancel-btn").addEventListener("click", resetNewsForm);
+
+    document.getElementById("news-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("news-id").value;
+      const payload = {
+        title: document.getElementById("news-title").value.trim(),
+        date: document.getElementById("news-date").value.trim(),
+        category: document.getElementById("news-category").value,
+        image: document.getElementById("news-image").value.trim(),
+        excerpt: document.getElementById("news-excerpt").value.trim(),
+        body: document.getElementById("news-body").value.trim(),
+        linkUrl: document.getElementById("news-linkUrl").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        if (id) {
+          await setDoc(doc(db, "news", id), payload, { merge: true });
+          showToast("Update saved.");
+        } else {
+          payload.createdAt = serverTimestamp();
+          await addDoc(collection(db, "news"), payload);
+          showToast("New update published live!");
+        }
+        resetNewsForm();
+        await loadAllAdminData();
+      } catch (err) {
+        showToast("Error saving update: " + (err.message || "Check permissions."));
+      }
+    });
+
+    function renderAdminNews() {
+      document.getElementById("news-count-badge").textContent = newsList.length + " Posts";
+      const list = document.getElementById("admin-news-list");
+      if (newsList.length === 0) {
+        list.innerHTML = '<p class="p-6 text-sm text-navy/60 text-center">No updates published in Firestore yet.</p>';
+        return;
+      }
+      list.innerHTML = newsList.map(p => `
+        <div class="p-5 flex items-start justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-campaignYellow text-navy font-heading text-[10px] uppercase">${escapeHtml(p.category)}</span>
+              <span class="text-xs text-navy/60">${escapeHtml(p.date)}</span>
+            </div>
+            <h4 class="font-display-campaign text-2xl text-navy leading-tight">${escapeHtml(p.title)}</h4>
+            <p class="text-xs text-navy/75 line-clamp-2">${escapeHtml(p.excerpt)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" data-edit-news="${escapeHtml(p.id)}" class="text-xs font-heading uppercase text-navy hover:underline">Edit</button>
+            <button type="button" data-del-news="${escapeHtml(p.id)}" class="text-xs font-heading uppercase text-navy/55 hover:text-navy hover:underline">Delete</button>
+          </div>
+        </div>
+      `).join("");
+
+      list.querySelectorAll("[data-edit-news]").forEach(btn => {
+        btn.onclick = () => {
+          const p = newsList.find(item => item.id === btn.dataset.editNews);
+          if (!p) return;
+          document.getElementById("news-id").value = p.id;
+          document.getElementById("news-title").value = p.title || "";
+          document.getElementById("news-date").value = p.date || "";
+          document.getElementById("news-category").value = p.category || "Announcement";
+          document.getElementById("news-image").value = p.image || "";
+          document.getElementById("news-excerpt").value = p.excerpt || "";
+          document.getElementById("news-body").value = p.body || "";
+          document.getElementById("news-linkUrl").value = p.linkUrl || "";
+          document.getElementById("news-form-title").textContent = "Edit Update";
+          document.getElementById("news-submit-btn").textContent = "Save Changes";
+          document.getElementById("news-cancel-btn").classList.remove("hidden");
+        };
+      });
+
+      list.querySelectorAll("[data-del-news]").forEach(btn => {
+        btn.onclick = () => {
+          const p = newsList.find(item => item.id === btn.dataset.delNews);
+          if (!p) return;
+          openConfirm("Delete Update?", 'Permanently delete "' + p.title + '"?', async () => {
+            await deleteDoc(doc(db, "news", p.id));
+            showToast("Update deleted.");
+            await loadAllAdminData();
+          });
+        };
+      });
+    }
+
+    // -------------------------------------------------------------------------
+    // Finance & Transactions CRUD
+    // -------------------------------------------------------------------------
+    function toggleTxFields() {
+      const s = document.getElementById("tx-schedule").value;
+      const isExp = s === "E" || s === "F";
+      document.getElementById("tx-contrib-fields").classList.toggle("hidden", isExp);
+      document.getElementById("tx-exp-fields").classList.toggle("hidden", !isExp);
+      document.getElementById("tx-name-label").textContent = isExp ? "Payee / Vendor Name *" : "Contributor / Lender Name *";
+    }
+    document.getElementById("tx-schedule").addEventListener("change", toggleTxFields);
+
+    function resetTxForm() {
+      document.getElementById("tx-form").reset();
+      document.getElementById("tx-id").value = "";
+      document.getElementById("tx-state").value = "CA";
+      document.getElementById("tx-date").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("tx-form-heading").textContent = "Record a Transaction";
+      document.getElementById("tx-submit-btn").textContent = "Save Transaction to Firestore";
+      document.getElementById("tx-cancel-btn").classList.add("hidden");
+      toggleTxFields();
+    }
+    document.getElementById("tx-cancel-btn").addEventListener("click", resetTxForm);
+
+    document.getElementById("tx-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const id = document.getElementById("tx-id").value;
+      const sched = document.getElementById("tx-schedule").value;
+      const amount = Math.round((parseFloat(document.getElementById("tx-amount").value) || 0) * 100) / 100;
+      const street = document.getElementById("tx-street").value.trim();
+
+      const publicData = {
+        schedule: sched,
+        date: document.getElementById("tx-date").value,
+        name: document.getElementById("tx-name").value.trim(),
+        amount: amount,
+        entityCode: (sched === "E" || sched === "F") ? "" : document.getElementById("tx-entityCode").value,
+        occupation: (sched === "E" || sched === "F") ? "" : document.getElementById("tx-occupation").value.trim(),
+        employer: (sched === "E" || sched === "F") ? "" : document.getElementById("tx-employer").value.trim(),
+        expCode: (sched === "E" || sched === "F") ? document.getElementById("tx-expCode").value : "",
+        city: document.getElementById("tx-city").value.trim(),
+        state: (document.getElementById("tx-state").value.trim() || "CA").toUpperCase(),
+        zip: document.getElementById("tx-zip").value.trim(),
+        description: document.getElementById("tx-description").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        let docId = id;
+        if (docId) {
+          await setDoc(doc(db, "transactions", docId), publicData, { merge: true });
+        } else {
+          publicData.createdAt = serverTimestamp();
+          const ref = await addDoc(collection(db, "transactions"), publicData);
+          docId = ref.id;
+        }
+        // Store street address strictly in private admin-only collection
+        await setDoc(doc(db, "transactions_private", docId), { street: street, updatedAt: serverTimestamp() });
+        showToast("Transaction saved live to Firestore.");
+        resetTxForm();
+        await loadAllAdminData();
+      } catch (err) {
+        showToast("Error saving transaction: " + (err.message || "Check permissions."));
+      }
+    });
+
+    document.getElementById("finance-profile-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await setDoc(doc(db, "site", "finance"), {
+          committeeName: document.getElementById("fp-committeeName").value.trim() || "Rylee Peak for Mayor 2028",
+          fppcId: document.getElementById("fp-fppcId").value.trim() || "Pending",
+          startingCash: parseFloat(document.getElementById("fp-startingCash").value) || 0,
+          periodStart: document.getElementById("fp-periodStart").value,
+          periodEnd: document.getElementById("fp-periodEnd").value,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+        showToast("Committee finance profile saved.");
+        await loadAllAdminData();
+      } catch (err) {
+        showToast("Error saving committee info.");
+      }
+    });
+
+    document.getElementById("filing-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        await addDoc(collection(db, "fppc_filings"), {
+          type: document.getElementById("fil-type").value,
+          date: document.getElementById("fil-date").value,
+          title: document.getElementById("fil-title").value.trim(),
+          url: document.getElementById("fil-url").value.trim(),
+          notes: document.getElementById("fil-notes").value.trim(),
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("filing-form").reset();
+        document.getElementById("fil-date").value = new Date().toISOString().slice(0, 10);
+        showToast("Official FPPC filing published.");
+        await loadAllAdminData();
+      } catch (err) {
+        showToast("Error publishing filing.");
+      }
+    });
+
+    function renderAdminFinance() {
+      let raised = 0, spent = 0, loans = 0, schA = 0;
+      txList.forEach(t => {
+        const amt = Number(t.amount) || 0;
+        if (t.schedule === "A") { raised += amt; schA += amt; }
+        else if (t.schedule === "C") { raised += amt; }
+        else if (t.schedule === "B") { loans += amt; }
+        else if (t.schedule === "E") { spent += amt; }
+      });
+      const cash = (Number(financeProfile.startingCash) || 0) + schA + loans - spent;
+      document.getElementById("fin-stat-raised").textContent = formatCurrency(raised);
+      document.getElementById("fin-stat-spent").textContent = formatCurrency(spent);
+      document.getElementById("fin-stat-cash").textContent = formatCurrency(cash);
+
+      document.getElementById("tx-count-badge").textContent = String(txList.length);
+      const tbody = document.getElementById("admin-tx-tbody");
+      if (txList.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-6 text-center text-navy/60">No transactions recorded yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = txList.map(t => {
+        const isExp = t.schedule === "E" || t.schedule === "F";
+        return `
+          <tr class="hover:bg-ivory/60">
+            <td class="py-3 px-4 whitespace-nowrap text-xs text-navy/75">${escapeHtml(t.date)}</td>
+            <td class="py-3 px-4 font-heading text-xs">${escapeHtml(t.schedule)}</td>
+            <td class="py-3 px-4 font-semibold text-navy">${escapeHtml(t.name)}</td>
+            <td class="py-3 px-4 text-right font-heading text-xs whitespace-nowrap">${isExp ? "-" : "+"}${formatCurrency(t.amount)}</td>
+            <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
+              <button type="button" data-edit-tx="${escapeHtml(t.id)}" class="text-xs font-heading uppercase text-navy hover:underline">Edit</button>
+              <button type="button" data-del-tx="${escapeHtml(t.id)}" class="text-xs font-heading uppercase text-navy/55 hover:text-navy hover:underline">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-edit-tx]").forEach(btn => {
+        btn.onclick = () => {
+          const t = txList.find(item => item.id === btn.dataset.editTx);
+          if (!t) return;
+          document.getElementById("tx-id").value = t.id;
+          document.getElementById("tx-schedule").value = t.schedule || "A";
+          toggleTxFields();
+          document.getElementById("tx-date").value = t.date || "";
+          document.getElementById("tx-name").value = t.name || "";
+          document.getElementById("tx-amount").value = t.amount || "";
+          document.getElementById("tx-entityCode").value = t.entityCode || "IND";
+          document.getElementById("tx-occupation").value = t.occupation || "";
+          document.getElementById("tx-employer").value = t.employer || "";
+          if (t.expCode) document.getElementById("tx-expCode").value = t.expCode;
+          document.getElementById("tx-street").value = privateStreets[t.id] || "";
+          document.getElementById("tx-city").value = t.city || "";
+          document.getElementById("tx-state").value = t.state || "CA";
+          document.getElementById("tx-zip").value = t.zip || "";
+          document.getElementById("tx-description").value = t.description || "";
+          document.getElementById("tx-form-heading").textContent = "Edit Transaction";
+          document.getElementById("tx-submit-btn").textContent = "Update Transaction";
+          document.getElementById("tx-cancel-btn").classList.remove("hidden");
+        };
+      });
+
+      tbody.querySelectorAll("[data-del-tx]").forEach(btn => {
+        btn.onclick = () => {
+          const t = txList.find(item => item.id === btn.dataset.delTx);
+          if (!t) return;
+          openConfirm("Delete Transaction?", 'Remove "' + t.name + '" (' + formatCurrency(t.amount) + ')?', async () => {
+            await deleteDoc(doc(db, "transactions", t.id));
+            try { await deleteDoc(doc(db, "transactions_private", t.id)); } catch (e) {}
+            showToast("Transaction deleted.");
+            await loadAllAdminData();
+          });
+        };
+      });
+    }
+
+    function renderAdminFilings() {
+      document.getElementById("fil-count-badge").textContent = String(filingsList.length);
+      const box = document.getElementById("admin-filings-list");
+      if (filingsList.length === 0) {
+        box.innerHTML = '<p class="p-6 text-xs text-navy/60 text-center">No FPPC filings posted yet.</p>';
+        return;
+      }
+      box.innerHTML = filingsList.map(f => `
+        <div class="p-4 flex items-start justify-between gap-3">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-campaignYellow text-navy font-heading text-[10px] uppercase">${escapeHtml(f.type)}</span>
+            <p class="font-semibold text-sm text-navy mt-1">${escapeHtml(f.title)}</p>
+            <p class="text-xs text-navy/60">${escapeHtml(f.date)}</p>
+          </div>
+          <button type="button" data-del-fil="${escapeHtml(f.id)}" class="text-xs font-heading uppercase text-navy/55 hover:text-navy hover:underline shrink-0">Delete</button>
+        </div>
+      `).join("");
+
+      box.querySelectorAll("[data-del-fil]").forEach(btn => {
+        btn.onclick = () => {
+          const f = filingsList.find(item => item.id === btn.dataset.delFil);
+          if (!f) return;
+          openConfirm("Remove Filing?", 'Remove "' + f.title + '" from the public archive?', async () => {
+            await deleteDoc(doc(db, "fppc_filings", f.id));
+            showToast("Filing removed.");
+            await loadAllAdminData();
+          });
+        };
+      });
+    }
+
+    document.getElementById("export-full-csv-btn").addEventListener("click", () => {
+      if (txList.length === 0) {
+        showToast("No transactions to export yet.");
+        return;
+      }
+      const headers = ["Date", "Schedule", "Entity_Code", "Name_Payee", "Street_Address", "City", "State", "ZIP", "Occupation", "Employer", "Exp_Code", "Description", "Amount"];
+      const rows = txList.map(t => [
+        t.date, t.schedule, t.entityCode, t.name, privateStreets[t.id] || "",
+        t.city, t.state, t.zip, t.occupation, t.employer, t.expCode, t.description, (Number(t.amount) || 0).toFixed(2)
+      ].map(csvCell).join(","));
+      downloadCSV(rows, headers, "rylee-for-mayor-fppc-full.csv");
+      showToast("Full FPPC CSV downloaded.");
+    });
+
+    // -------------------------------------------------------------------------
+    // Submissions Inbox
+    // -------------------------------------------------------------------------
+    function renderAdminSubmissions() {
+      document.getElementById("sub-count-pill").textContent = String(submissionsList.length);
+      const tbody = document.getElementById("admin-subs-tbody");
+      if (submissionsList.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-8 text-center text-navy/60">No form submissions yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = submissionsList.map(s => {
+        const fullName = s.name || [s.firstName, s.lastName].filter(Boolean).join(" ") || "Supporter";
+        const details = [
+          s.topic ? "Topic: " + s.topic : "",
+          Array.isArray(s.roles) && s.roles.length ? "Roles: " + s.roles.join(", ") : "",
+          s.message || ""
+        ].filter(Boolean).join(" | ");
+        return `
+          <tr class="hover:bg-ivory/60 align-top">
+            <td class="py-3.5 px-4 whitespace-nowrap"><span class="px-2 py-0.5 rounded bg-campaignYellow text-navy font-heading text-[10px] uppercase">${escapeHtml(s.formType || "Signup")}</span></td>
+            <td class="py-3.5 px-4 font-semibold text-navy whitespace-nowrap">${escapeHtml(fullName)}</td>
+            <td class="py-3.5 px-4 text-xs text-navy/80">
+              <div>${escapeHtml(s.email || "")}</div>
+              <div>${escapeHtml([s.phone, s.zip ? "ZIP " + s.zip : ""].filter(Boolean).join(" • "))}</div>
+            </td>
+            <td class="py-3.5 px-4 text-xs text-navy/85 max-w-md">${escapeHtml(details || "-")}</td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <button type="button" data-del-sub="${escapeHtml(s.id)}" class="text-xs font-heading uppercase text-navy/55 hover:text-navy hover:underline">Delete</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-del-sub]").forEach(btn => {
+        btn.onclick = () => {
+          openConfirm("Delete Submission?", "Remove this form submission permanently?", async () => {
+            await deleteDoc(doc(db, "submissions", btn.dataset.delSub));
+            showToast("Submission removed.");
+            await loadAllAdminData();
+          });
+        };
+      });
+    }
+
+    document.getElementById("export-subs-csv-btn").addEventListener("click", () => {
+      if (submissionsList.length === 0) {
+        showToast("No submissions to export.");
+        return;
+      }
+      const headers = ["Form_Type", "Name", "Email", "Phone", "ZIP", "Roles", "Topic", "Message"];
+      const rows = submissionsList.map(s => [
+        s.formType, s.name || [s.firstName, s.lastName].filter(Boolean).join(" "),
+        s.email, s.phone, s.zip, Array.isArray(s.roles) ? s.roles.join("; ") : "", s.topic, s.message
+      ].map(csvCell).join(","));
+      downloadCSV(rows, headers, "rylee-for-mayor-submissions.csv");
+      showToast("Submissions CSV downloaded.");
+    });
+
+    // Init default date inputs
+    const today = new Date().toISOString().slice(0, 10);
+    document.getElementById("tx-date").value = today;
+    document.getElementById("fil-date").value = today;
+    toggleTxFields();
+  </script>
+</body>
+</html>

@@ -168,26 +168,15 @@
             <button type="button" id="tab-btn-ledger" onclick="switchPortalTab('ledger')" class="portal-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-navy text-campaignYellow font-heading text-xs sm:text-sm uppercase tracking-wider transition-colors">
               Public Ledger
             </button>
-            <button type="button" id="tab-btn-manage" onclick="switchPortalTab('manage')" class="portal-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-white text-navy hover:bg-campaignYellow font-heading text-xs sm:text-sm uppercase tracking-wider transition-colors">
-              Add / Manage Transactions
-            </button>
             <button type="button" id="tab-btn-fppc" onclick="switchPortalTab('fppc')" class="portal-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-white text-navy hover:bg-campaignYellow font-heading text-xs sm:text-sm uppercase tracking-wider transition-colors">
               Official FPPC Filings
             </button>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <button type="button" onclick="loadSampleTransactions()" class="px-3.5 py-2 rounded-lg border border-navy/30 bg-white hover:border-navy text-navy font-heading text-[11px] uppercase tracking-wider transition-colors">
-              Load Demo Data
-            </button>
-            <button type="button" onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-lg border border-navy/30 bg-white hover:border-navy text-navy font-heading text-[11px] uppercase tracking-wider transition-colors">
-              Export JSON
-            </button>
-            <label class="px-3.5 py-2 rounded-lg border border-navy/30 bg-white hover:border-navy text-navy font-heading text-[11px] uppercase tracking-wider transition-colors cursor-pointer">
-              Import JSON
-              <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
-            </label>
-          </div>
+          <a href="admin.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border-2 border-navy/25 bg-white hover:border-navy text-navy font-heading text-xs uppercase tracking-wider transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+            Treasurer Admin
+          </a>
         </div>
 
         <!-- ===============================================================
@@ -265,244 +254,29 @@
                     <th class="py-3.5 px-4">City / Details</th>
                     <th class="py-3.5 px-4">Code / Purpose</th>
                     <th class="py-3.5 px-4 text-right">Amount</th>
-                    <th class="py-3.5 px-4 text-right">Actions</th>
                   </tr>
                 </thead>
                 <tbody id="public-ledger-body" class="divide-y divide-navy/15 text-sm"></tbody>
               </table>
             </div>
 
-            <div id="ledger-empty-state" class="p-10 text-center space-y-4 hidden">
-              <p class="font-display-campaign text-3xl text-navy">No Transactions Recorded Yet</p>
+            <div id="ledger-empty-state" class="p-10 text-center space-y-3 hidden">
+              <p class="font-display-campaign text-3xl text-navy">No Transactions Posted Yet</p>
               <p class="text-sm text-navy/75 max-w-md mx-auto">
-                Add your first contribution or campaign expenditure in the Treasurer Workspace, or click "Load Demo Data" above to preview how the ledger and FPPC forms work.
+                Campaign contributions and expenditures will appear here live as soon as they are recorded by the campaign treasurer.
               </p>
-              <button type="button" onclick="switchPortalTab('manage')" class="btn-editorial px-6 py-3 rounded-xl bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading text-xs uppercase tracking-wider">
-                Add First Transaction &rarr;
-              </button>
             </div>
           </div>
 
           <p class="text-xs text-navy/70 leading-relaxed">
-            Privacy Note: Street addresses for individual contributors are stored privately for required California FPPC filings and are not shown in the public web table. City, state, ZIP, and occupation/employer (for itemized contributions of $100 or more) are displayed in accordance with California transparency standards.
+            Privacy Note: Street addresses for individual contributors are stored privately for required California FPPC filings and are never exposed in the public ledger. City, state, ZIP, and occupation/employer (for itemized contributions of $100 or more) are displayed in accordance with California transparency standards.
           </p>
         </div>
 
         <!-- ===============================================================
-             TAB 2: ADD / MANAGE TRANSACTIONS & COMMITTEE SETTINGS
-             =============================================================== -->
-        <div id="tab-panel-manage" class="portal-tab-panel hidden no-print">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-            <!-- Left: Add / Edit Transaction Form -->
-            <div class="lg:col-span-7 bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-6 sm:p-8">
-              <div class="flex items-center justify-between gap-4 mb-5">
-                <div>
-                  <h2 id="tx-form-heading" class="font-display-campaign text-3xl sm:text-4xl text-navy">Record a Transaction</h2>
-                  <p class="text-xs text-navy/70 mt-1">All entries automatically flow into your public ledger and FPPC Form 460 / 497 schedules.</p>
-                </div>
-                <button type="button" id="tx-cancel-edit-btn" onclick="resetTxForm()" class="hidden px-3 py-1.5 rounded-lg border-2 border-navy text-navy font-heading text-xs uppercase tracking-wider">
-                  Cancel Edit
-                </button>
-              </div>
-
-              <form id="transaction-form" onsubmit="saveTransaction(event)" class="space-y-4">
-                <input type="hidden" id="tx-id" value="" />
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="tx-schedule" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">FPPC Schedule / Type *</label>
-                    <select id="tx-schedule" onchange="toggleScheduleFields()" required class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
-                      <option value="A">Schedule A - Monetary Contribution</option>
-                      <option value="E">Schedule E - Payment / Expenditure</option>
-                      <option value="C">Schedule C - Non-Monetary (In-Kind)</option>
-                      <option value="B">Schedule B - Loan Received</option>
-                      <option value="F">Schedule F - Accrued Expense (Unpaid)</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label for="tx-date" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Transaction Date *</label>
-                    <input id="tx-date" type="date" required class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                  </div>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div class="sm:col-span-2">
-                    <label for="tx-name" id="tx-name-label" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Contributor Full Name *</label>
-                    <input id="tx-name" type="text" required placeholder="e.g., Jordan Alvarez or Moreno Valley Print Co." class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                  </div>
-
-                  <div>
-                    <label for="tx-amount" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Amount ($) *</label>
-                    <input id="tx-amount" type="number" min="0.01" step="0.01" required placeholder="28.00" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                  </div>
-                </div>
-
-                <!-- Contributor-Specific Fields (Schedules A, B, C) -->
-                <div id="contributor-fields" class="space-y-4">
-                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div>
-                      <label for="tx-entity-code" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">FPPC Entity Code</label>
-                      <select id="tx-entity-code" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
-                        <option value="IND">IND - Individual</option>
-                        <option value="COM">COM - Committee</option>
-                        <option value="OTH">OTH - Other (Business/Org)</option>
-                        <option value="PTY">PTY - Political Party</option>
-                        <option value="SCC">SCC - Small Contributor Comm.</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label for="tx-occupation" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Occupation (Req. $100+)</label>
-                      <input id="tx-occupation" type="text" placeholder="e.g., Teacher, Nurse, Retired" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                    </div>
-                    <div>
-                      <label for="tx-employer" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Employer (Req. $100+)</label>
-                      <input id="tx-employer" type="text" placeholder="e.g., MVUSD or Self-Employed" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Expenditure-Specific Fields (Schedules E, F) -->
-                <div id="expenditure-fields" class="hidden space-y-4">
-                  <div>
-                    <label for="tx-exp-code" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Official FPPC Expenditure Code *</label>
-                    <select id="tx-exp-code" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
-                      <option value="CMP">CMP - Campaign Paraphernalia / Misc. (Lawn Signs, Shirts)</option>
-                      <option value="CNS">CNS - Campaign Consultants</option>
-                      <option value="FIL">FIL - Candidate Filing / Ballot Fees</option>
-                      <option value="FND">FND - Fundraising Events</option>
-                      <option value="LIT">LIT - Campaign Literature and Mailings</option>
-                      <option value="MTG">MTG - Meetings and Appearances</option>
-                      <option value="OFC">OFC - Office Expenses (Supplies, Software, Fees)</option>
-                      <option value="PHO">PHO - Phone Banks</option>
-                      <option value="POL">POL - Polling and Survey Research</option>
-                      <option value="POS">POS - Postage, Delivery and Messenger Services</option>
-                      <option value="PRO">PRO - Professional Services (Legal, Accounting)</option>
-                      <option value="PRT">PRT - Print Ads</option>
-                      <option value="RAD">RAD - Radio Airtime and Production Costs</option>
-                      <option value="RFD">RFD - Returned Contributions</option>
-                      <option value="SAL">SAL - Campaign Workers' Salaries</option>
-                      <option value="TEL">TEL - T.V. or Cable Airtime and Production</option>
-                      <option value="TRC">TRC - Candidate Travel, Lodging, and Meals</option>
-                      <option value="TRS">TRS - Staff / Spouse Travel, Lodging, and Meals</option>
-                      <option value="VOT">VOT - Voter Registration</option>
-                      <option value="WEB">WEB - Information Technology Costs (Website, Email, Digital)</option>
-                    </select>
-                  </div>
-                </div>
-
-                <!-- Loan-Specific Fields (Schedule B) -->
-                <div id="loan-fields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="tx-interest-rate" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Interest Rate (%)</label>
-                    <input id="tx-interest-rate" type="text" placeholder="0%" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                  </div>
-                  <div>
-                    <label for="tx-due-date" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Due Date (if any)</label>
-                    <input id="tx-due-date" type="date" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                  </div>
-                </div>
-
-                <!-- Address Fields (Required for FPPC Forms) -->
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                  <div class="sm:col-span-5">
-                    <label for="tx-street" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Street Address (FPPC Only)</label>
-                    <input id="tx-street" type="text" placeholder="14177 Frederick St" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                  </div>
-                  <div class="sm:col-span-4">
-                    <label for="tx-city" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">City</label>
-                    <input id="tx-city" type="text" placeholder="Moreno Valley" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                  </div>
-                  <div class="sm:col-span-1">
-                    <label for="tx-state" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">State</label>
-                    <input id="tx-state" type="text" maxlength="2" value="CA" class="w-full px-2 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm uppercase text-center" />
-                  </div>
-                  <div class="sm:col-span-2">
-                    <label for="tx-zip" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">ZIP</label>
-                    <input id="tx-zip" type="text" maxlength="10" placeholder="92553" class="w-full px-3 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                  </div>
-                </div>
-
-                <div>
-                  <label for="tx-description" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Description / Purpose</label>
-                  <input id="tx-description" type="text" placeholder="e.g., 250 yard signs, ActBlue processing fee, or Online grassroots contribution" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-
-                <div class="pt-2 flex flex-wrap gap-3">
-                  <button type="submit" id="tx-submit-btn" class="btn-editorial flex-1 py-3.5 px-6 rounded-xl bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading text-sm uppercase tracking-wider">
-                    Save Transaction
-                  </button>
-                  <button type="button" onclick="openClearConfirm()" class="px-4 py-3.5 rounded-xl border-2 border-navy/40 text-navy hover:border-navy font-heading text-xs uppercase tracking-wider transition-colors">
-                    Clear All
-                  </button>
-                </div>
-              </form>
-            </div>
-
-            <!-- Right: Committee & Filing Period Settings -->
-            <div class="lg:col-span-5 space-y-6">
-              <div class="bg-navy text-ivory rounded-2xl border-2 border-navy shadow-editorial-yellow p-6 sm:p-7 space-y-4">
-                <div>
-                  <h2 class="font-display-campaign text-3xl text-campaignYellow">Committee &amp; Filing Period</h2>
-                  <p class="text-xs text-ivory/80 mt-1">Used to calculate your Cash on Hand and summarize your Form 460 filing totals.</p>
-                </div>
-
-                <form onsubmit="saveCommitteeProfile(event)" class="space-y-3.5">
-                  <div>
-                    <label for="cfg-committee-name" class="block font-heading text-[11px] uppercase tracking-wider text-campaignYellow mb-1">Official Committee Name</label>
-                    <input id="cfg-committee-name" type="text" class="w-full px-3.5 py-2 rounded-lg bg-ivory text-navy text-sm" />
-                  </div>
-
-                  <div class="grid grid-cols-2 gap-3">
-                    <div>
-                      <label for="cfg-fppc-id" class="block font-heading text-[11px] uppercase tracking-wider text-campaignYellow mb-1">FPPC ID Number</label>
-                      <input id="cfg-fppc-id" type="text" placeholder="Pending" class="w-full px-3.5 py-2 rounded-lg bg-ivory text-navy text-sm" />
-                    </div>
-                    <div>
-                      <label for="cfg-starting-cash" class="block font-heading text-[11px] uppercase tracking-wider text-campaignYellow mb-1">Beginning Cash ($)</label>
-                      <input id="cfg-starting-cash" type="number" step="0.01" min="0" class="w-full px-3.5 py-2 rounded-lg bg-ivory text-navy text-sm" />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label for="cfg-treasurer" class="block font-heading text-[11px] uppercase tracking-wider text-campaignYellow mb-1">Treasurer Name</label>
-                    <input id="cfg-treasurer" type="text" placeholder="Treasurer full name" class="w-full px-3.5 py-2 rounded-lg bg-ivory text-navy text-sm" />
-                  </div>
-
-                  <div class="grid grid-cols-2 gap-3">
-                    <div>
-                      <label for="cfg-period-start" class="block font-heading text-[11px] uppercase tracking-wider text-campaignYellow mb-1">460 Period Start</label>
-                      <input id="cfg-period-start" type="date" class="w-full px-3 py-2 rounded-lg bg-ivory text-navy text-sm" />
-                    </div>
-                    <div>
-                      <label for="cfg-period-end" class="block font-heading text-[11px] uppercase tracking-wider text-campaignYellow mb-1">460 Period End</label>
-                      <input id="cfg-period-end" type="date" class="w-full px-3 py-2 rounded-lg bg-ivory text-navy text-sm" />
-                    </div>
-                  </div>
-
-                  <button type="submit" class="btn-editorial w-full py-3 rounded-xl bg-campaignYellow text-navy font-heading text-xs uppercase tracking-wider">
-                    Save Committee Details
-                  </button>
-                </form>
-              </div>
-
-              <div class="bg-white rounded-2xl border-2 border-navy p-6 space-y-2">
-                <h3 class="font-display-campaign text-2xl text-navy">Local Workspace Mode</h3>
-                <p class="text-xs text-navy/80 leading-relaxed">
-                  Transactions and filings you enter right now are saved safely in your browser so you can test every feature immediately. When you're ready to connect this portal to your live GitHub / Pages CMS site, we can link it to a shared JSON file.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===============================================================
-             TAB 3: OFFICIAL FPPC FILINGS ARCHIVE & MANUAL FILING REFERENCE
+             TAB 2: OFFICIAL FPPC FILINGS ARCHIVE
              =============================================================== -->
         <div id="tab-panel-fppc" class="portal-tab-panel hidden space-y-8">
-
-          <!-- Public Archive of Finished FPPC Forms -->
           <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy overflow-hidden">
             <div class="px-6 py-5 bg-navy text-ivory flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
@@ -520,92 +294,10 @@
               <div id="filings-empty-state" class="py-10 text-center space-y-3 hidden">
                 <p class="font-display-campaign text-3xl text-navy">No Official Filings Posted Yet</p>
                 <p class="text-sm text-navy/75 max-w-md mx-auto">
-                  As soon as your Form 501, Form 410, and Form 460 filings are completed, add them below so residents can view and download every official PDF here.
+                  As soon as Form 501, Form 410, and Form 460 filings are completed, official PDFs will be published here for public review.
                 </p>
               </div>
             </div>
-          </div>
-
-          <!-- Add Finished Form + Manual Filing Helper Side by Side -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-
-            <!-- Left: Add Finished FPPC Form -->
-            <div class="lg:col-span-6 bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 sm:p-8 space-y-5">
-              <div>
-                <h3 class="font-display-campaign text-3xl text-navy">Post a Finished FPPC Form</h3>
-                <p class="text-xs text-navy/75 mt-1">
-                  Add a completed form PDF to your public archive. Paste a hosted PDF link (for example, <code class="px-1.5 py-0.5 rounded bg-ivory border border-navy/20">assets/fppc/Form-501-Filed.pdf</code>) or attach a local PDF to preview.
-                </p>
-              </div>
-
-              <form id="filing-form" onsubmit="saveFiling(event)" class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label for="filing-type" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Form Type *</label>
-                    <select id="filing-type" required class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
-                      <option value="Form 501">Form 501 (Candidate Intention)</option>
-                      <option value="Form 410">Form 410 (Committee Organization)</option>
-                      <option value="Form 460">Form 460 (Campaign Statement)</option>
-                      <option value="Form 470">Form 470 (Short Form)</option>
-                      <option value="Form 497">Form 497 (24-Hour Contribution)</option>
-                      <option value="Amendment">Amended Filing</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label for="filing-date" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Date Filed *</label>
-                    <input id="filing-date" type="date" required class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                  </div>
-                </div>
-
-                <div>
-                  <label for="filing-title" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Filing Title / Period *</label>
-                  <input id="filing-title" type="text" required placeholder="e.g., Semi-Annual Form 460 (Jul 1 - Dec 31, 2026)" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-
-                <div>
-                  <label for="filing-url" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Finished PDF Link / File Path</label>
-                  <input id="filing-url" type="text" placeholder="assets/fppc/Form-460-2026.pdf or https://..." class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-
-                <div>
-                  <label for="filing-notes" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1.5">Notes (Optional)</label>
-                  <input id="filing-notes" type="text" placeholder="e.g., Filed with Moreno Valley City Clerk" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-
-                <button type="submit" class="btn-editorial w-full py-3.5 px-6 rounded-xl bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading text-xs uppercase tracking-wider">
-                  Add to Official Filings Archive
-                </button>
-              </form>
-            </div>
-
-            <!-- Right: Quick Reference Totals for Manual Filing -->
-            <div class="lg:col-span-6 space-y-6">
-              <div class="bg-ivory-warm rounded-2xl border-2 border-navy p-6 sm:p-7 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h3 class="font-display-campaign text-3xl text-navy">Quick Totals for Manual Filing</h3>
-                    <p class="text-xs text-navy/75 mt-0.5">Live math from your ledger to make filling out Form 460 fast and accurate.</p>
-                  </div>
-                  <button type="button" onclick="exportFppcCSV()" class="btn-editorial px-4 py-2.5 rounded-lg bg-navy text-campaignYellow font-heading text-[11px] uppercase tracking-wider">
-                    Export Full CSV
-                  </button>
-                </div>
-
-                <div id="manual-filing-totals" class="bg-white rounded-xl border-2 border-navy/25 divide-y divide-navy/15 text-sm">
-                  <!-- Populated dynamically -->
-                </div>
-
-                <div class="pt-2 space-y-2">
-                  <p class="font-heading text-[11px] uppercase tracking-wider text-navy/70">Official Blank California FPPC Forms</p>
-                  <div class="flex flex-wrap gap-2">
-                    <a href="https://www.fppc.ca.gov/siteassets/documents/tad/forms/campaign/501.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border-2 border-navy bg-white hover:bg-navy hover:text-campaignYellow text-navy font-heading text-xs uppercase tracking-wider transition-colors">Form 501 PDF &nearr;</a>
-                    <a href="https://www.fppc.ca.gov/siteassets/documents/tad/forms/campaign/410.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border-2 border-navy bg-white hover:bg-navy hover:text-campaignYellow text-navy font-heading text-xs uppercase tracking-wider transition-colors">Form 410 PDF &nearr;</a>
-                    <a href="https://www.fppc.ca.gov/siteassets/documents/tad/forms/campaign/460.pdf" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-lg border-2 border-navy bg-white hover:bg-navy hover:text-campaignYellow text-navy font-heading text-xs uppercase tracking-wider transition-colors">Form 460 PDF &nearr;</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
           </div>
         </div>
 
@@ -687,23 +379,13 @@
         </div>
         <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-ivory/55">
           <span>&copy; 2028 Rylee for Mayor. Moreno Valley, California. All rights reserved.</span>
-          <a href="https://app.pagescms.org" target="_blank" rel="noopener noreferrer" class="text-ivory/45 hover:text-campaignYellow underline underline-offset-2 transition-colors">Edit Site</a>
+          <a href="admin.html" aria-label="Campaign Admin" title="Campaign Admin" class="text-ivory/40 hover:text-campaignYellow transition-colors inline-flex items-center">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+          </a>
         </div>
       </div>
     </div>
   </footer>
-
-  <!-- Custom Confirmation Modal (No browser confirm()) -->
-  <div id="confirm-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden bg-navy-deep/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
-    <div class="bg-ivory text-navy rounded-2xl border-2 border-campaignYellow shadow-editorial-yellow max-w-md w-full p-6 space-y-4">
-      <h3 id="confirm-modal-title" class="font-display-campaign text-3xl text-navy">Confirm Action</h3>
-      <p id="confirm-modal-msg" class="text-sm text-navy/85 leading-relaxed"></p>
-      <div class="flex items-center justify-end gap-3 pt-2">
-        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-lg border-2 border-navy text-navy font-heading text-xs uppercase tracking-wider">Cancel</button>
-        <button type="button" id="confirm-modal-ok" class="btn-editorial px-5 py-2.5 rounded-lg bg-navy text-campaignYellow font-heading text-xs uppercase tracking-wider">Confirm</button>
-      </div>
-    </div>
-  </div>
 
   <!-- Toast Notification -->
   <div id="campaign-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy text-ivory border-2 border-campaignYellow shadow-editorial-yellow rounded-xl p-4 no-print">
@@ -716,320 +398,140 @@
     </div>
   </div>
 
-  <!-- Transparency Portal & Campaign Finance Engine -->
-  <script>
-    (function () {
-      // Built-in fallbacks so toast notifications and mobile nav work in standalone preview
-      let fallbackToastTimer = null;
-      if (typeof window.hideToast !== 'function') {
-        window.hideToast = function () {
-          const toast = document.getElementById('campaign-toast');
-          if (toast) toast.classList.add('hidden');
-        };
-      }
-      if (typeof window.showToast !== 'function') {
-        window.showToast = function (message) {
-          const toast = document.getElementById('campaign-toast');
-          const text = document.getElementById('campaign-toast-text');
-          if (!toast || !text) return;
-          text.textContent = message;
-          toast.classList.remove('hidden');
-          if (fallbackToastTimer) clearTimeout(fallbackToastTimer);
-          fallbackToastTimer = setTimeout(window.hideToast, 6000);
-        };
-      }
-      if (typeof window.toggleMobileMenu !== 'function') {
-        window.toggleMobileMenu = function () {
-          const menu = document.getElementById('mobile-menu');
-          const btn = document.getElementById('mobile-menu-btn');
-          const iconOpen = document.getElementById('menu-icon-open');
-          const iconClose = document.getElementById('menu-icon-close');
-          if (!menu || !btn) return;
-          const isHidden = menu.classList.toggle('hidden');
-          btn.setAttribute('aria-expanded', String(!isHidden));
-          if (iconOpen && iconClose) {
-            iconOpen.classList.toggle('hidden', !isHidden);
-            iconClose.classList.toggle('hidden', isHidden);
-          }
-        };
-      }
+  <!-- Live Firebase Transparency Portal Engine -->
+  <script type="module">
+    import { db, collection, doc, getDoc, getDocs } from "./firebase-config.js";
 
-      const STORAGE_TX_KEY = 'rylee2028_transparency_transactions';
-      const STORAGE_PROFILE_KEY = 'rylee2028_transparency_profile';
-      const STORAGE_FILINGS_KEY = 'rylee2028_transparency_filings';
+    const SCHEDULE_LABELS = {
+      A: "Sch. A - Contribution",
+      B: "Sch. B - Loan",
+      C: "Sch. C - In-Kind",
+      E: "Sch. E - Expenditure",
+      F: "Sch. F - Accrued Bill"
+    };
 
-      const SCHEDULE_LABELS = {
-        A: 'Sch. A - Contribution',
-        B: 'Sch. B - Loan',
-        C: 'Sch. C - In-Kind',
-        E: 'Sch. E - Expenditure',
-        F: 'Sch. F - Accrued Bill'
-      };
+    const EXP_CODE_LABELS = {
+      CMP: "Campaign Paraphernalia / Signs",
+      CNS: "Campaign Consultants",
+      FIL: "Filing / Ballot Fees",
+      FND: "Fundraising Events",
+      LIT: "Literature & Mailings",
+      MTG: "Meetings & Appearances",
+      OFC: "Office & Processing Fees",
+      PHO: "Phone Banks",
+      POL: "Polling & Research",
+      POS: "Postage & Delivery",
+      PRO: "Professional Services",
+      PRT: "Print Ads",
+      RAD: "Radio Airtime",
+      RFD: "Returned Contributions",
+      SAL: "Staff Salaries",
+      TEL: "TV / Cable Airtime",
+      TRC: "Candidate Travel & Meals",
+      TRS: "Staff Travel & Meals",
+      VOT: "Voter Registration",
+      WEB: "Website & Digital Tech"
+    };
 
-      const EXP_CODE_LABELS = {
-        CMP: 'Campaign Paraphernalia / Signs',
-        CNS: 'Campaign Consultants',
-        FIL: 'Filing / Ballot Fees',
-        FND: 'Fundraising Events',
-        LIT: 'Literature & Mailings',
-        MTG: 'Meetings & Appearances',
-        OFC: 'Office & Processing Fees',
-        PHO: 'Phone Banks',
-        POL: 'Polling & Research',
-        POS: 'Postage & Delivery',
-        PRO: 'Professional Services',
-        PRT: 'Print Ads',
-        RAD: 'Radio Airtime',
-        RFD: 'Returned Contributions',
-        SAL: 'Staff Salaries',
-        TEL: 'TV / Cable Airtime',
-        TRC: 'Candidate Travel & Meals',
-        TRS: 'Staff Travel & Meals',
-        VOT: 'Voter Registration',
-        WEB: 'Website & Digital Tech'
-      };
+    let transactions = [];
+    let filings = [];
+    let profile = { startingCash: 0 };
 
-      const DEFAULT_PROFILE = {
-        committeeName: 'Rylee Peak for Mayor 2028',
-        fppcId: 'Pending',
-        startingCash: 0,
-        treasurer: '',
-        periodStart: '2026-07-01',
-        periodEnd: '2026-12-31'
-      };
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return "";
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
 
-      let transactions = [];
-      let filings = [];
-      let profile = Object.assign({}, DEFAULT_PROFILE);
-      let pendingConfirmCallback = null;
+    function formatCurrency(val) {
+      const num = Number(val) || 0;
+      return "$" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
 
-      function escapeHtml(str) {
-        if (str === null || str === undefined) return '';
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
-      }
+    function csvCell(val) {
+      return '"' + String(val === null || val === undefined ? "" : val).replace(/"/g, '""') + '"';
+    }
 
-      function formatCurrency(val) {
-        const num = Number(val) || 0;
-        return '$' + num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      }
-
-      function csvCell(val) {
-        const str = val === null || val === undefined ? '' : String(val);
-        return '"' + str.replace(/"/g, '""') + '"';
-      }
-
-      function downloadFile(content, filename, mimeType) {
-        const blob = new Blob([content], { type: mimeType });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-      }
-
-      function loadState() {
-        try {
-          const savedTx = localStorage.getItem(STORAGE_TX_KEY);
-          transactions = savedTx ? JSON.parse(savedTx) : [];
-          if (!Array.isArray(transactions)) transactions = [];
-        } catch (e) {
-          transactions = [];
+    window.switchPortalTab = function (tabName) {
+      ["ledger", "fppc"].forEach(t => {
+        const panel = document.getElementById("tab-panel-" + t);
+        const btn = document.getElementById("tab-btn-" + t);
+        const isActive = t === tabName;
+        if (panel) panel.classList.toggle("hidden", !isActive);
+        if (btn) {
+          btn.classList.toggle("bg-navy", isActive);
+          btn.classList.toggle("text-campaignYellow", isActive);
+          btn.classList.toggle("bg-white", !isActive);
+          btn.classList.toggle("text-navy", !isActive);
         }
+      });
+    };
 
-        try {
-          const savedFilings = localStorage.getItem(STORAGE_FILINGS_KEY);
-          filings = savedFilings ? JSON.parse(savedFilings) : [];
-          if (!Array.isArray(filings)) filings = [];
-        } catch (e) {
-          filings = [];
+    function computeMetrics() {
+      let schA = 0, schACount = 0, schAItemized = 0, schAUnitemized = 0;
+      let schB = 0, schC = 0, schCCount = 0, schE = 0, schECount = 0, schF = 0;
+      const spendingByCode = {};
+      const contributorTotals = {};
+
+      transactions.forEach(tx => {
+        if (tx.schedule === "A") {
+          const key = (tx.name || "").trim().toLowerCase();
+          contributorTotals[key] = (contributorTotals[key] || 0) + (Number(tx.amount) || 0);
         }
+      });
 
-        try {
-          const savedProfile = localStorage.getItem(STORAGE_PROFILE_KEY);
-          profile = savedProfile ? Object.assign({}, DEFAULT_PROFILE, JSON.parse(savedProfile)) : Object.assign({}, DEFAULT_PROFILE);
-        } catch (e) {
-          profile = Object.assign({}, DEFAULT_PROFILE);
+      transactions.forEach(tx => {
+        const amt = Number(tx.amount) || 0;
+        if (tx.schedule === "A") {
+          schA += amt; schACount++;
+          const key = (tx.name || "").trim().toLowerCase();
+          if ((contributorTotals[key] || 0) >= 100) schAItemized += amt;
+          else schAUnitemized += amt;
+        } else if (tx.schedule === "B") {
+          schB += amt;
+        } else if (tx.schedule === "C") {
+          schC += amt; schCCount++;
+        } else if (tx.schedule === "E") {
+          schE += amt; schECount++;
+          const code = tx.expCode || "OFC";
+          spendingByCode[code] = (spendingByCode[code] || 0) + amt;
+        } else if (tx.schedule === "F") {
+          schF += amt;
         }
-      }
+      });
 
-      function persistState() {
-        try {
-          localStorage.setItem(STORAGE_TX_KEY, JSON.stringify(transactions));
-          localStorage.setItem(STORAGE_FILINGS_KEY, JSON.stringify(filings));
-          localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(profile));
-        } catch (e) {
-          window.showToast('Unable to save to browser storage. Use Export JSON to back up your data.');
-        }
-      }
-
-      // -----------------------------------------------------------------------
-      // Portal Tabs & Confirm Modal
-      // -----------------------------------------------------------------------
-      window.switchPortalTab = function (tabName) {
-        const tabs = ['ledger', 'manage', 'fppc'];
-        tabs.forEach(t => {
-          const panel = document.getElementById('tab-panel-' + t);
-          const btn = document.getElementById('tab-btn-' + t);
-          const isActive = t === tabName;
-          if (panel) panel.classList.toggle('hidden', !isActive);
-          if (btn) {
-            btn.classList.toggle('bg-navy', isActive);
-            btn.classList.toggle('text-campaignYellow', isActive);
-            btn.classList.toggle('bg-white', !isActive);
-            btn.classList.toggle('text-navy', !isActive);
-          }
-        });
+      const startingCash = Number(profile.startingCash) || 0;
+      return {
+        startingCash, schA, schACount, schAItemized, schAUnitemized,
+        schB, schC, schCCount, schE, schECount, schF,
+        totalRaised: schA + schC,
+        cashOnHand: startingCash + schA + schB - schE,
+        avgContribution: schACount > 0 ? schA / schACount : 0,
+        spendingByCode
       };
+    }
 
-      function openConfirmModal(title, message, onConfirm) {
-        const modal = document.getElementById('confirm-modal');
-        const titleEl = document.getElementById('confirm-modal-title');
-        const msgEl = document.getElementById('confirm-modal-msg');
-        const okBtn = document.getElementById('confirm-modal-ok');
-        if (!modal || !titleEl || !msgEl || !okBtn) return;
+    window.renderAll = function () {
+      const m = computeMetrics();
+      document.getElementById("stat-raised").textContent = formatCurrency(m.totalRaised);
+      document.getElementById("stat-raised-sub").textContent = (m.schACount + m.schCCount) + " monetary & in-kind entries";
+      document.getElementById("stat-spent").textContent = formatCurrency(m.schE);
+      document.getElementById("stat-spent-sub").textContent = m.schECount + (m.schECount === 1 ? " expenditure recorded" : " expenditures recorded");
+      document.getElementById("stat-cash").textContent = formatCurrency(m.cashOnHand);
+      document.getElementById("stat-cash-sub").textContent = "Starting cash: " + formatCurrency(m.startingCash);
+      document.getElementById("stat-avg").textContent = formatCurrency(m.avgContribution);
+      document.getElementById("stat-unpaid-sub").textContent = "Accrued unpaid bills: " + formatCurrency(m.schF);
 
-        titleEl.textContent = title;
-        msgEl.textContent = message;
-        pendingConfirmCallback = onConfirm;
-        okBtn.onclick = function () {
-          const cb = pendingConfirmCallback;
-          window.closeConfirmModal();
-          if (typeof cb === 'function') cb();
-        };
-        modal.classList.remove('hidden');
-      }
-
-      window.closeConfirmModal = function () {
-        const modal = document.getElementById('confirm-modal');
-        if (modal) modal.classList.add('hidden');
-        pendingConfirmCallback = null;
-      };
-
-      // -----------------------------------------------------------------------
-      // Financial Calculations (FPPC Form 460 Logic)
-      // -----------------------------------------------------------------------
-      function computeMetrics() {
-        let schA = 0;
-        let schACount = 0;
-        let schAItemized = 0;
-        let schAUnitemized = 0;
-        let schB = 0;
-        let schC = 0;
-        let schCCount = 0;
-        let schE = 0;
-        let schECount = 0;
-        let schEItemized = 0;
-        let schEUnitemized = 0;
-        let schF = 0;
-        const spendingByCode = {};
-
-        // Compute cumulative contribution totals per contributor (for $100 FPPC threshold)
-        const contributorTotals = {};
-        transactions.forEach(tx => {
-          if (tx.schedule === 'A') {
-            const key = (tx.name || '').trim().toLowerCase();
-            contributorTotals[key] = (contributorTotals[key] || 0) + (Number(tx.amount) || 0);
-          }
-        });
-
-        transactions.forEach(tx => {
-          const amt = Number(tx.amount) || 0;
-          if (tx.schedule === 'A') {
-            schA += amt;
-            schACount += 1;
-            const key = (tx.name || '').trim().toLowerCase();
-            if ((contributorTotals[key] || 0) >= 100) {
-              schAItemized += amt;
-            } else {
-              schAUnitemized += amt;
-            }
-          } else if (tx.schedule === 'B') {
-            schB += amt;
-          } else if (tx.schedule === 'C') {
-            schC += amt;
-            schCCount += 1;
-          } else if (tx.schedule === 'E') {
-            schE += amt;
-            schECount += 1;
-            if (amt >= 100) {
-              schEItemized += amt;
-            } else {
-              schEUnitemized += amt;
-            }
-            const code = tx.expCode || 'OFC';
-            spendingByCode[code] = (spendingByCode[code] || 0) + amt;
-          } else if (tx.schedule === 'F') {
-            schF += amt;
-          }
-        });
-
-        const startingCash = Number(profile.startingCash) || 0;
-        const totalRaised = schA + schC;
-        const cashOnHand = startingCash + schA + schB - schE;
-        const avgContribution = schACount > 0 ? schA / schACount : 0;
-
-        return {
-          startingCash,
-          schA,
-          schACount,
-          schAItemized,
-          schAUnitemized,
-          schB,
-          schC,
-          schCCount,
-          schE,
-          schECount,
-          schEItemized,
-          schEUnitemized,
-          schF,
-          totalRaised,
-          cashOnHand,
-          avgContribution,
-          spendingByCode
-        };
-      }
-
-      // -----------------------------------------------------------------------
-      // Render Dashboard, Breakdowns, Public Ledger, Filings & Manual Totals
-      // -----------------------------------------------------------------------
-      function renderSummaryAndBreakdowns(m) {
-        document.getElementById('stat-raised').textContent = formatCurrency(m.totalRaised);
-        document.getElementById('stat-raised-sub').textContent =
-          (m.schACount + m.schCCount) + ' monetary & in-kind entries';
-
-        document.getElementById('stat-spent').textContent = formatCurrency(m.schE);
-        document.getElementById('stat-spent-sub').textContent =
-          m.schECount + (m.schECount === 1 ? ' expenditure recorded' : ' expenditures recorded');
-
-        document.getElementById('stat-cash').textContent = formatCurrency(m.cashOnHand);
-        document.getElementById('stat-cash-sub').textContent =
-          'Starting cash: ' + formatCurrency(m.startingCash);
-
-        document.getElementById('stat-avg').textContent = formatCurrency(m.avgContribution);
-        document.getElementById('stat-unpaid-sub').textContent =
-          'Accrued unpaid bills: ' + formatCurrency(m.schF);
-
-        // Spending by FPPC Code
-        const spendContainer = document.getElementById('spending-breakdown');
-        const spendEntries = Object.entries(m.spendingByCode).sort((a, b) => b[1] - a[1]);
-        if (spendEntries.length === 0) {
-          spendContainer.innerHTML = '<p class="text-sm text-navy/60 py-4">No campaign expenditures recorded yet.</p>';
-        } else {
-          spendContainer.innerHTML = spendEntries.map(([code, total]) => {
+      // Spending Breakdown
+      const spendContainer = document.getElementById("spending-breakdown");
+      const spendEntries = Object.entries(m.spendingByCode).sort((a, b) => b[1] - a[1]);
+      spendContainer.innerHTML = spendEntries.length === 0
+        ? '<p class="text-sm text-navy/60 py-4">No campaign expenditures recorded yet.</p>'
+        : spendEntries.map(([code, total]) => {
             const pct = m.schE > 0 ? Math.round((total / m.schE) * 100) : 0;
-            const label = EXP_CODE_LABELS[code] || code;
             return `
               <div class="space-y-1">
                 <div class="flex items-center justify-between text-xs font-heading">
-                  <span class="text-navy">${escapeHtml(code)} &middot; ${escapeHtml(label)}</span>
+                  <span class="text-navy">${escapeHtml(code)} &middot; ${escapeHtml(EXP_CODE_LABELS[code] || code)}</span>
                   <span class="text-navy">${formatCurrency(total)} (${pct}%)</span>
                 </div>
                 <div class="w-full h-2.5 rounded-full bg-ivory-warm overflow-hidden border border-navy/15">
@@ -1037,584 +539,153 @@
                 </div>
               </div>
             `;
-          }).join('');
-        }
+          }).join("");
 
-        // Contributions Breakdown
-        const contribContainer = document.getElementById('contribution-breakdown');
-        const totalContribBase = m.schA + m.schC + m.schB;
-        if (totalContribBase <= 0) {
-          contribContainer.innerHTML = '<p class="text-sm text-navy/60 py-4">No contributions or loans recorded yet.</p>';
-        } else {
-          const tiers = [
-            { label: 'Grassroots Unitemized (<$100)', amount: m.schAUnitemized, barClass: 'bg-campaignYellow' },
-            { label: 'Itemized Monetary ($100+)', amount: m.schAItemized, barClass: 'bg-navy' },
-            { label: 'Non-Monetary / In-Kind (Sch. C)', amount: m.schC, barClass: 'bg-navy-light' },
-            { label: 'Loans Received (Sch. B)', amount: m.schB, barClass: 'bg-navy/50' }
-          ].filter(item => item.amount > 0);
-
-          contribContainer.innerHTML = tiers.map(item => {
-            const pct = Math.round((item.amount / totalContribBase) * 100);
-            return `
-              <div class="space-y-1">
-                <div class="flex items-center justify-between text-xs font-heading">
-                  <span class="text-navy">${escapeHtml(item.label)}</span>
-                  <span class="text-navy">${formatCurrency(item.amount)} (${pct}%)</span>
-                </div>
-                <div class="w-full h-2.5 rounded-full bg-ivory-warm overflow-hidden border border-navy/15">
-                  <div class="h-full ${item.barClass} rounded-full" style="width: ${pct}%"></div>
-                </div>
+      // Contributions Breakdown
+      const contribContainer = document.getElementById("contribution-breakdown");
+      const totalContribBase = m.schA + m.schC + m.schB;
+      if (totalContribBase <= 0) {
+        contribContainer.innerHTML = '<p class="text-sm text-navy/60 py-4">No contributions or loans recorded yet.</p>';
+      } else {
+        const tiers = [
+          { label: "Grassroots Unitemized (<$100)", amount: m.schAUnitemized, barClass: "bg-campaignYellow" },
+          { label: "Itemized Monetary ($100+)", amount: m.schAItemized, barClass: "bg-navy" },
+          { label: "Non-Monetary / In-Kind (Sch. C)", amount: m.schC, barClass: "bg-navy-light" },
+          { label: "Loans Received (Sch. B)", amount: m.schB, barClass: "bg-navy/50" }
+        ].filter(i => i.amount > 0);
+        contribContainer.innerHTML = tiers.map(item => {
+          const pct = Math.round((item.amount / totalContribBase) * 100);
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs font-heading">
+                <span class="text-navy">${escapeHtml(item.label)}</span>
+                <span class="text-navy">${formatCurrency(item.amount)} (${pct}%)</span>
               </div>
-            `;
-          }).join('');
-        }
+              <div class="w-full h-2.5 rounded-full bg-ivory-warm overflow-hidden border border-navy/15">
+                <div class="h-full ${item.barClass} rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
       }
 
-      function renderPublicLedger() {
-        const searchVal = (document.getElementById('ledger-search').value || '').trim().toLowerCase();
-        const typeFilter = document.getElementById('ledger-type-filter').value || 'ALL';
-        const sortBy = document.getElementById('ledger-sort').value || 'date-desc';
+      // Public Ledger Table
+      const searchVal = (document.getElementById("ledger-search").value || "").trim().toLowerCase();
+      const typeFilter = document.getElementById("ledger-type-filter").value || "ALL";
+      const sortBy = document.getElementById("ledger-sort").value || "date-desc";
 
-        const filtered = transactions.filter(tx => {
-          if (typeFilter !== 'ALL' && tx.schedule !== typeFilter) return false;
-          if (!searchVal) return true;
-          const haystack = [
-            tx.name, tx.city, tx.state, tx.description, tx.expCode,
-            tx.occupation, tx.employer, tx.date
-          ].join(' ').toLowerCase();
-          return haystack.includes(searchVal);
-        });
+      const filtered = transactions.filter(tx => {
+        if (typeFilter !== "ALL" && tx.schedule !== typeFilter) return false;
+        if (!searchVal) return true;
+        return [tx.name, tx.city, tx.state, tx.description, tx.expCode, tx.occupation, tx.employer, tx.date]
+          .join(" ").toLowerCase().includes(searchVal);
+      });
 
-        filtered.sort((a, b) => {
-          if (sortBy === 'date-asc') return (a.date || '').localeCompare(b.date || '');
-          if (sortBy === 'amount-desc') return (Number(b.amount) || 0) - (Number(a.amount) || 0);
-          if (sortBy === 'amount-asc') return (Number(a.amount) || 0) - (Number(b.amount) || 0);
-          return (b.date || '').localeCompare(a.date || '');
-        });
+      filtered.sort((a, b) => {
+        if (sortBy === "date-asc") return (a.date || "").localeCompare(b.date || "");
+        if (sortBy === "amount-desc") return (Number(b.amount) || 0) - (Number(a.amount) || 0);
+        if (sortBy === "amount-asc") return (Number(a.amount) || 0) - (Number(b.amount) || 0);
+        return (b.date || "").localeCompare(a.date || "");
+      });
 
-        const tbody = document.getElementById('public-ledger-body');
-        const emptyState = document.getElementById('ledger-empty-state');
-        const countBadge = document.getElementById('ledger-count-badge');
+      const tbody = document.getElementById("public-ledger-body");
+      const emptyState = document.getElementById("ledger-empty-state");
+      document.getElementById("ledger-count-badge").textContent = filtered.length + (filtered.length === 1 ? " Entry" : " Entries");
 
-        countBadge.textContent = filtered.length + (filtered.length === 1 ? ' Entry' : ' Entries');
-
-        if (filtered.length === 0) {
-          tbody.innerHTML = '';
-          emptyState.classList.remove('hidden');
-          return;
-        }
-
-        emptyState.classList.add('hidden');
+      if (filtered.length === 0) {
+        tbody.innerHTML = "";
+        emptyState.classList.remove("hidden");
+      } else {
+        emptyState.classList.add("hidden");
         tbody.innerHTML = filtered.map(tx => {
-          const isExpense = tx.schedule === 'E' || tx.schedule === 'F';
-          const badgeClass = isExpense
-            ? 'bg-ivory-warm text-navy border border-navy/30'
-            : 'bg-campaignYellow text-navy';
-          const cityLine = [tx.city, tx.state, tx.zip].filter(Boolean).join(', ');
-          const extraLine = !isExpense && (tx.occupation || tx.employer)
-            ? [tx.occupation, tx.employer].filter(Boolean).join(' / ')
-            : '';
-          const purposeText = isExpense && tx.expCode
-            ? tx.expCode + (tx.description ? ' - ' + tx.description : '')
-            : (tx.description || (tx.entityCode ? 'Entity: ' + tx.entityCode : ''));
-
+          const isExp = tx.schedule === "E" || tx.schedule === "F";
+          const badgeClass = isExp ? "bg-ivory-warm text-navy border border-navy/30" : "bg-campaignYellow text-navy";
+          const cityLine = [tx.city, tx.state, tx.zip].filter(Boolean).join(", ");
+          const extraLine = !isExp && (tx.occupation || tx.employer) ? [tx.occupation, tx.employer].filter(Boolean).join(" / ") : "";
+          const purposeText = isExp && tx.expCode ? tx.expCode + (tx.description ? " - " + tx.description : "") : (tx.description || "-");
           return `
             <tr class="hover:bg-ivory/70 transition-colors">
               <td class="py-3.5 px-4 whitespace-nowrap font-medium text-navy/80">${escapeHtml(tx.date)}</td>
-              <td class="py-3.5 px-4 whitespace-nowrap">
-                <span class="inline-block px-2.5 py-1 rounded font-heading text-[11px] uppercase tracking-wider ${badgeClass}">
-                  ${escapeHtml(SCHEDULE_LABELS[tx.schedule] || tx.schedule)}
-                </span>
-              </td>
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-block px-2.5 py-1 rounded font-heading text-[11px] uppercase tracking-wider ${badgeClass}">${escapeHtml(SCHEDULE_LABELS[tx.schedule] || tx.schedule)}</span></td>
               <td class="py-3.5 px-4 font-semibold text-navy">${escapeHtml(tx.name)}</td>
               <td class="py-3.5 px-4 text-xs text-navy/75">
-                <div>${escapeHtml(cityLine || 'Moreno Valley, CA')}</div>
-                ${extraLine ? '<div class="text-navy/60 mt-0.5">' + escapeHtml(extraLine) + '</div>' : ''}
+                <div>${escapeHtml(cityLine || "Moreno Valley, CA")}</div>
+                ${extraLine ? '<div class="text-navy/60 mt-0.5">' + escapeHtml(extraLine) + "</div>" : ""}
               </td>
-              <td class="py-3.5 px-4 text-xs text-navy/85 max-w-xs">${escapeHtml(purposeText || '-')}</td>
-              <td class="py-3.5 px-4 text-right whitespace-nowrap font-heading text-sm ${isExpense ? 'text-navy/80' : 'text-navy'}">
-                ${isExpense ? '-' : '+'}${formatCurrency(tx.amount)}
-              </td>
-              <td class="py-3.5 px-4 text-right whitespace-nowrap space-x-2">
-                <button type="button" onclick="editTransaction('${escapeHtml(tx.id)}')" class="text-xs font-heading uppercase tracking-wider text-navy hover:underline">Edit</button>
-                <button type="button" onclick="confirmDeleteTransaction('${escapeHtml(tx.id)}')" class="text-xs font-heading uppercase tracking-wider text-navy/60 hover:text-navy hover:underline">Delete</button>
-              </td>
+              <td class="py-3.5 px-4 text-xs text-navy/85 max-w-xs">${escapeHtml(purposeText)}</td>
+              <td class="py-3.5 px-4 text-right whitespace-nowrap font-heading text-sm ${isExp ? "text-navy/80" : "text-navy"}">${isExp ? "-" : "+"}${formatCurrency(tx.amount)}</td>
             </tr>
           `;
-        }).join('');
+        }).join("");
       }
 
-      function renderFilingsArchive() {
-        const grid = document.getElementById('filings-grid');
-        const empty = document.getElementById('filings-empty-state');
-        const badge = document.getElementById('filings-count-badge');
-
-        badge.textContent = filings.length + (filings.length === 1 ? ' Filing' : ' Filings');
-
-        if (filings.length === 0) {
-          grid.innerHTML = '';
-          empty.classList.remove('hidden');
-          return;
-        }
-
-        empty.classList.add('hidden');
-        const sorted = filings.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-
-        grid.innerHTML = sorted.map(f => {
-          const hasUrl = f.url && f.url.trim() !== '';
-          return `
-            <article class="bg-ivory/60 rounded-2xl border-2 border-navy p-5 flex flex-col justify-between gap-4">
-              <div class="space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <span class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-[11px] uppercase tracking-wider">${escapeHtml(f.type)}</span>
-                  <span class="text-xs text-navy/65 font-medium">${escapeHtml(f.date)}</span>
-                </div>
-                <h3 class="font-display-campaign text-2xl text-navy leading-tight">${escapeHtml(f.title)}</h3>
-                ${f.notes ? '<p class="text-xs text-navy/75 leading-relaxed">' + escapeHtml(f.notes) + '</p>' : ''}
-              </div>
-              <div class="flex items-center justify-between gap-3 pt-3 border-t border-navy/15">
-                ${hasUrl
-                  ? `<a href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer" class="btn-editorial px-4 py-2 rounded-lg bg-navy text-campaignYellow font-heading text-xs uppercase tracking-wider">View PDF &nearr;</a>`
-                  : `<span class="text-xs text-navy/60 font-medium">PDF link pending</span>`}
-                <button type="button" onclick="confirmDeleteFiling('${escapeHtml(f.id)}')" class="text-xs font-heading uppercase tracking-wider text-navy/55 hover:text-navy underline">Remove</button>
-              </div>
-            </article>
-          `;
-        }).join('');
-      }
-
-      function renderManualTotals(m) {
-        const box = document.getElementById('manual-filing-totals');
-        if (!box) return;
-
-        const rows = [
-          { label: 'Committee & FPPC ID', value: (profile.committeeName || 'Rylee Peak for Mayor 2028') + ' (ID: ' + (profile.fppcId || 'Pending') + ')' },
-          { label: 'Reporting Period', value: (profile.periodStart || '-') + ' to ' + (profile.periodEnd || '-') },
-          { label: 'Schedule A - Monetary Contributions (Itemized $100+)', value: formatCurrency(m.schAItemized) },
-          { label: 'Schedule A - Monetary Contributions (Unitemized <$100)', value: formatCurrency(m.schAUnitemized) },
-          { label: 'Schedule B - Loans Received', value: formatCurrency(m.schB) },
-          { label: 'Schedule C - Non-Monetary (In-Kind)', value: formatCurrency(m.schC) },
-          { label: 'Schedule E - Payments Made (Itemized $100+)', value: formatCurrency(m.schEItemized) },
-          { label: 'Schedule E - Payments Made (Unitemized <$100)', value: formatCurrency(m.schEUnitemized) },
-          { label: 'Schedule F - Accrued Expenses (Unpaid Bills)', value: formatCurrency(m.schF) },
-          { label: 'Ending Cash Balance (Summary Line 16)', value: formatCurrency(m.cashOnHand), highlight: true }
-        ];
-
-        box.innerHTML = rows.map(row => `
-          <div class="px-4 py-3 flex items-center justify-between gap-4 ${row.highlight ? 'bg-navy text-campaignYellow font-heading' : ''}">
-            <span class="${row.highlight ? 'text-xs uppercase tracking-wider' : 'text-xs text-navy/80'}">${escapeHtml(row.label)}</span>
-            <span class="${row.highlight ? 'text-base' : 'font-semibold text-navy'} whitespace-nowrap">${escapeHtml(row.value)}</span>
-          </div>
-        `).join('');
-      }
-
-      function populateProfileForm() {
-        document.getElementById('cfg-committee-name').value = profile.committeeName || '';
-        document.getElementById('cfg-fppc-id').value = profile.fppcId || '';
-        document.getElementById('cfg-starting-cash').value = profile.startingCash || 0;
-        document.getElementById('cfg-treasurer').value = profile.treasurer || '';
-        document.getElementById('cfg-period-start').value = profile.periodStart || '';
-        document.getElementById('cfg-period-end').value = profile.periodEnd || '';
-      }
-
-      window.renderAll = function () {
-        const metrics = computeMetrics();
-        renderSummaryAndBreakdowns(metrics);
-        renderPublicLedger();
-        renderFilingsArchive();
-        renderManualTotals(metrics);
-      };
-
-      // -----------------------------------------------------------------------
-      // Transaction Form Handlers
-      // -----------------------------------------------------------------------
-      window.toggleScheduleFields = function () {
-        const sched = document.getElementById('tx-schedule').value;
-        const isContributor = sched === 'A' || sched === 'B' || sched === 'C';
-        const isExpenditure = sched === 'E' || sched === 'F';
-        const isLoan = sched === 'B';
-
-        document.getElementById('contributor-fields').classList.toggle('hidden', !isContributor);
-        document.getElementById('expenditure-fields').classList.toggle('hidden', !isExpenditure);
-        document.getElementById('loan-fields').classList.toggle('hidden', !isLoan);
-
-        document.getElementById('tx-name-label').textContent = isExpenditure
-          ? 'Payee / Vendor Name *'
-          : (isLoan ? 'Lender Full Name *' : 'Contributor Full Name *');
-      };
-
-      window.resetTxForm = function () {
-        document.getElementById('transaction-form').reset();
-        document.getElementById('tx-id').value = '';
-        document.getElementById('tx-state').value = 'CA';
-        document.getElementById('tx-date').value = new Date().toISOString().slice(0, 10);
-        document.getElementById('tx-form-heading').textContent = 'Record a Transaction';
-        document.getElementById('tx-submit-btn').textContent = 'Save Transaction';
-        document.getElementById('tx-cancel-edit-btn').classList.add('hidden');
-        window.toggleScheduleFields();
-      };
-
-      window.saveTransaction = function (event) {
-        event.preventDefault();
-        const existingId = document.getElementById('tx-id').value;
-        const sched = document.getElementById('tx-schedule').value;
-        const amount = parseFloat(document.getElementById('tx-amount').value);
-
-        if (isNaN(amount) || amount <= 0) {
-          window.showToast('Please enter a valid dollar amount greater than $0.');
-          return;
-        }
-
-        const record = {
-          id: existingId || ('tx_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7)),
-          schedule: sched,
-          date: document.getElementById('tx-date').value,
-          name: document.getElementById('tx-name').value.trim(),
-          amount: Math.round(amount * 100) / 100,
-          entityCode: document.getElementById('tx-entity-code').value,
-          occupation: document.getElementById('tx-occupation').value.trim(),
-          employer: document.getElementById('tx-employer').value.trim(),
-          expCode: (sched === 'E' || sched === 'F') ? document.getElementById('tx-exp-code').value : '',
-          interestRate: sched === 'B' ? document.getElementById('tx-interest-rate').value.trim() : '',
-          dueDate: sched === 'B' ? document.getElementById('tx-due-date').value : '',
-          street: document.getElementById('tx-street').value.trim(),
-          city: document.getElementById('tx-city').value.trim(),
-          state: (document.getElementById('tx-state').value.trim() || 'CA').toUpperCase(),
-          zip: document.getElementById('tx-zip').value.trim(),
-          description: document.getElementById('tx-description').value.trim()
-        };
-
-        if (existingId) {
-          const idx = transactions.findIndex(t => t.id === existingId);
-          if (idx !== -1) transactions[idx] = record;
-          window.showToast('Transaction updated in the ledger.');
-        } else {
-          transactions.push(record);
-          window.showToast('Transaction saved to the ledger.');
-        }
-
-        persistState();
-        window.resetTxForm();
-        window.renderAll();
-      };
-
-      window.editTransaction = function (id) {
-        const tx = transactions.find(t => t.id === id);
-        if (!tx) return;
-
-        window.switchPortalTab('manage');
-        document.getElementById('tx-id').value = tx.id;
-        document.getElementById('tx-schedule').value = tx.schedule || 'A';
-        window.toggleScheduleFields();
-
-        document.getElementById('tx-date').value = tx.date || '';
-        document.getElementById('tx-name').value = tx.name || '';
-        document.getElementById('tx-amount').value = tx.amount || '';
-        document.getElementById('tx-entity-code').value = tx.entityCode || 'IND';
-        document.getElementById('tx-occupation').value = tx.occupation || '';
-        document.getElementById('tx-employer').value = tx.employer || '';
-        if (tx.expCode) document.getElementById('tx-exp-code').value = tx.expCode;
-        document.getElementById('tx-interest-rate').value = tx.interestRate || '';
-        document.getElementById('tx-due-date').value = tx.dueDate || '';
-        document.getElementById('tx-street').value = tx.street || '';
-        document.getElementById('tx-city').value = tx.city || '';
-        document.getElementById('tx-state').value = tx.state || 'CA';
-        document.getElementById('tx-zip').value = tx.zip || '';
-        document.getElementById('tx-description').value = tx.description || '';
-
-        document.getElementById('tx-form-heading').textContent = 'Edit Transaction';
-        document.getElementById('tx-submit-btn').textContent = 'Update Transaction';
-        document.getElementById('tx-cancel-edit-btn').classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      };
-
-      window.confirmDeleteTransaction = function (id) {
-        const tx = transactions.find(t => t.id === id);
-        if (!tx) return;
-        openConfirmModal(
-          'Delete Transaction?',
-          'Remove "' + tx.name + '" (' + formatCurrency(tx.amount) + ') from your ledger? This cannot be undone unless you have a JSON backup.',
-          function () {
-            transactions = transactions.filter(t => t.id !== id);
-            persistState();
-            window.renderAll();
-            window.showToast('Transaction removed.');
-          }
-        );
-      };
-
-      window.openClearConfirm = function () {
-        openConfirmModal(
-          'Clear All Transactions?',
-          'This will remove every transaction currently saved in this browser workspace. Export a JSON backup first if you want to keep a copy.',
-          function () {
-            transactions = [];
-            persistState();
-            window.resetTxForm();
-            window.renderAll();
-            window.showToast('All transactions cleared.');
-          }
-        );
-      };
-
-      window.saveCommitteeProfile = function (event) {
-        event.preventDefault();
-        profile = {
-          committeeName: document.getElementById('cfg-committee-name').value.trim() || 'Rylee Peak for Mayor 2028',
-          fppcId: document.getElementById('cfg-fppc-id').value.trim() || 'Pending',
-          startingCash: parseFloat(document.getElementById('cfg-starting-cash').value) || 0,
-          treasurer: document.getElementById('cfg-treasurer').value.trim(),
-          periodStart: document.getElementById('cfg-period-start').value,
-          periodEnd: document.getElementById('cfg-period-end').value
-        };
-        persistState();
-        window.renderAll();
-        window.showToast('Committee details saved.');
-      };
-
-      // -----------------------------------------------------------------------
-      // Official FPPC Filings Archive Handlers
-      // -----------------------------------------------------------------------
-      window.saveFiling = function (event) {
-        event.preventDefault();
-        const filing = {
-          id: 'fil_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-          type: document.getElementById('filing-type').value,
-          date: document.getElementById('filing-date').value,
-          title: document.getElementById('filing-title').value.trim(),
-          url: document.getElementById('filing-url').value.trim(),
-          notes: document.getElementById('filing-notes').value.trim()
-        };
-        filings.push(filing);
-        persistState();
-        document.getElementById('filing-form').reset();
-        document.getElementById('filing-date').value = new Date().toISOString().slice(0, 10);
-        window.renderAll();
-        window.showToast('Official filing added to the archive.');
-      };
-
-      window.confirmDeleteFiling = function (id) {
-        const f = filings.find(item => item.id === id);
-        if (!f) return;
-        openConfirmModal(
-          'Remove Filing?',
-          'Remove "' + f.title + '" from your Official FPPC Filings archive?',
-          function () {
-            filings = filings.filter(item => item.id !== id);
-            persistState();
-            window.renderAll();
-            window.showToast('Filing removed from archive.');
-          }
-        );
-      };
-
-      // -----------------------------------------------------------------------
-      // Demo Data, CSV Exports & JSON Backup / Import
-      // -----------------------------------------------------------------------
-      window.loadSampleTransactions = function () {
-        transactions = [
-          {
-            id: 'demo_1',
-            schedule: 'A',
-            date: '2026-10-04',
-            name: 'Jordan Alvarez',
-            amount: 28,
-            entityCode: 'IND',
-            occupation: 'Teacher',
-            employer: 'MVUSD',
-            expCode: '',
-            street: '24000 Sunnymead Blvd',
-            city: 'Moreno Valley',
-            state: 'CA',
-            zip: '92553',
-            description: 'Grassroots launch contribution'
-          },
-          {
-            id: 'demo_2',
-            schedule: 'A',
-            date: '2026-10-12',
-            name: 'Elena Ramirez',
-            amount: 150,
-            entityCode: 'IND',
-            occupation: 'Registered Nurse',
-            employer: 'Riverside University Health System',
-            expCode: '',
-            street: '26520 Cactus Ave',
-            city: 'Moreno Valley',
-            state: 'CA',
-            zip: '92555',
-            description: 'Online contribution via ActBlue'
-          },
-          {
-            id: 'demo_3',
-            schedule: 'E',
-            date: '2026-10-18',
-            name: 'Inland Valley Print & Sign',
-            amount: 320,
-            entityCode: '',
-            occupation: '',
-            employer: '',
-            expCode: 'CMP',
-            street: '14177 Frederick St',
-            city: 'Moreno Valley',
-            state: 'CA',
-            zip: '92553',
-            description: 'Initial batch of supporter yard signs'
-          },
-          {
-            id: 'demo_4',
-            schedule: 'E',
-            date: '2026-10-25',
-            name: 'ActBlue Technical Services',
-            amount: 7.03,
-            entityCode: '',
-            occupation: '',
-            employer: '',
-            expCode: 'OFC',
-            street: '366 Summer St',
-            city: 'Somerville',
-            state: 'MA',
-            zip: '02144',
-            description: 'Online contribution processing fees'
-          },
-          {
-            id: 'demo_5',
-            schedule: 'C',
-            date: '2026-11-02',
-            name: 'Marcus Chen',
-            amount: 75,
-            entityCode: 'IND',
-            occupation: 'Graphic Designer',
-            employer: 'Self-Employed',
-            expCode: '',
-            street: '12800 Heacock St',
-            city: 'Moreno Valley',
-            state: 'CA',
-            zip: '92553',
-            description: 'In-kind printing of neighborhood listening flyers'
-          }
-        ];
-        persistState();
-        window.renderAll();
-        window.showToast('Sample transactions loaded! Click Clear All in the workspace whenever you are ready to enter real data.');
-      };
-
-      window.exportPublicCSV = function () {
-        if (transactions.length === 0) {
-          window.showToast('Add at least one transaction before exporting CSV.');
-          return;
-        }
-        const headers = ['Date', 'Schedule', 'Name_Payee', 'City', 'State', 'ZIP', 'Occupation', 'Employer', 'FPPC_Code', 'Description', 'Amount'];
-        const rows = transactions.map(tx => [
-          tx.date,
-          tx.schedule,
-          tx.name,
-          tx.city,
-          tx.state,
-          tx.zip,
-          tx.occupation,
-          tx.employer,
-          tx.expCode || tx.entityCode,
-          tx.description,
-          (Number(tx.amount) || 0).toFixed(2)
-        ].map(csvCell).join(','));
-
-        downloadFile([headers.join(','), ...rows].join('\n'), 'rylee-for-mayor-public-ledger.csv', 'text/csv;charset=utf-8;');
-        window.showToast('Public ledger CSV downloaded.');
-      };
-
-      window.exportFppcCSV = function () {
-        if (transactions.length === 0) {
-          window.showToast('Add at least one transaction before exporting the FPPC CSV.');
-          return;
-        }
-        const headers = ['Date', 'Schedule', 'Entity_Code', 'Name_Payee', 'Street_Address', 'City', 'State', 'ZIP', 'Occupation', 'Employer', 'Exp_Code', 'Description', 'Amount'];
-        const rows = transactions.map(tx => [
-          tx.date,
-          tx.schedule,
-          tx.entityCode,
-          tx.name,
-          tx.street,
-          tx.city,
-          tx.state,
-          tx.zip,
-          tx.occupation,
-          tx.employer,
-          tx.expCode,
-          tx.description,
-          (Number(tx.amount) || 0).toFixed(2)
-        ].map(csvCell).join(','));
-
-        downloadFile([headers.join(','), ...rows].join('\n'), 'rylee-for-mayor-fppc-full-ledger.csv', 'text/csv;charset=utf-8;');
-        window.showToast('Full FPPC CSV (including street addresses) downloaded.');
-      };
-
-      window.exportBackupJSON = function () {
-        const payload = {
-          exportedAt: new Date().toISOString(),
-          profile: profile,
-          transactions: transactions,
-          filings: filings
-        };
-        downloadFile(JSON.stringify(payload, null, 2), 'rylee-for-mayor-transparency-backup.json', 'application/json');
-        window.showToast('JSON backup exported.');
-      };
-
-      window.importBackupJSON = function (event) {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function (e) {
-          try {
-            const data = JSON.parse(e.target.result);
-            if (Array.isArray(data.transactions)) transactions = data.transactions;
-            if (Array.isArray(data.filings)) filings = data.filings;
-            if (data.profile && typeof data.profile === 'object') {
-              profile = Object.assign({}, DEFAULT_PROFILE, data.profile);
-            }
-            persistState();
-            populateProfileForm();
-            window.renderAll();
-            window.showToast('Transparency data imported successfully.');
-          } catch (err) {
-            window.showToast('Could not read that JSON file. Please make sure it is a valid backup.');
-          }
-          event.target.value = '';
-        };
-        reader.readAsText(file);
-      };
-
-      // Close confirm modal on Escape or backdrop click
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') window.closeConfirmModal();
-      });
-
-      const confirmModal = document.getElementById('confirm-modal');
-      if (confirmModal) {
-        confirmModal.addEventListener('click', function (e) {
-          if (e.target === confirmModal) window.closeConfirmModal();
-        });
-      }
-
-      // Initialize portal on load
-      function initPortal() {
-        loadState();
-        populateProfileForm();
-        const today = new Date().toISOString().slice(0, 10);
-        const txDateEl = document.getElementById('tx-date');
-        const filingDateEl = document.getElementById('filing-date');
-        if (txDateEl && !txDateEl.value) txDateEl.value = today;
-        if (filingDateEl && !filingDateEl.value) filingDateEl.value = today;
-        window.toggleScheduleFields();
-        window.renderAll();
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initPortal);
+      // Official FPPC Filings Grid
+      const grid = document.getElementById("filings-grid");
+      const filEmpty = document.getElementById("filings-empty-state");
+      document.getElementById("filings-count-badge").textContent = filings.length + (filings.length === 1 ? " Filing" : " Filings");
+      if (filings.length === 0) {
+        grid.innerHTML = "";
+        filEmpty.classList.remove("hidden");
       } else {
-        initPortal();
+        filEmpty.classList.add("hidden");
+        const sorted = filings.slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        grid.innerHTML = sorted.map(f => `
+          <article class="bg-ivory/60 rounded-2xl border-2 border-navy p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-[11px] uppercase tracking-wider">${escapeHtml(f.type)}</span>
+                <span class="text-xs text-navy/65 font-medium">${escapeHtml(f.date)}</span>
+              </div>
+              <h3 class="font-display-campaign text-2xl text-navy leading-tight">${escapeHtml(f.title)}</h3>
+              ${f.notes ? '<p class="text-xs text-navy/75 leading-relaxed">' + escapeHtml(f.notes) + "</p>" : ""}
+            </div>
+            <div class="pt-3 border-t border-navy/15">
+              ${f.url ? `<a href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer" class="btn-editorial inline-block px-4 py-2 rounded-lg bg-navy text-campaignYellow font-heading text-xs uppercase tracking-wider">View PDF &nearr;</a>` : '<span class="text-xs text-navy/60">PDF link pending</span>'}
+            </div>
+          </article>
+        `).join("");
       }
-    })();
+    };
+
+    window.exportPublicCSV = function () {
+      if (transactions.length === 0) {
+        if (window.showToast) window.showToast("No public transactions available to download yet.");
+        return;
+      }
+      const headers = ["Date", "Schedule", "Name_Payee", "City", "State", "ZIP", "Occupation", "Employer", "FPPC_Code", "Description", "Amount"];
+      const rows = transactions.map(tx => [
+        tx.date, tx.schedule, tx.name, tx.city, tx.state, tx.zip,
+        tx.occupation, tx.employer, tx.expCode || tx.entityCode, tx.description, (Number(tx.amount) || 0).toFixed(2)
+      ].map(csvCell).join(","));
+      const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "rylee-for-mayor-public-ledger.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      if (window.showToast) window.showToast("Public ledger CSV downloaded.");
+    };
+
+    async function loadPublicFinanceData() {
+      try {
+        const [finSnap, txSnap, filSnap] = await Promise.all([
+          getDoc(doc(db, "site", "finance")),
+          getDocs(collection(db, "transactions")),
+          getDocs(collection(db, "fppc_filings"))
+        ]);
+        if (finSnap.exists()) profile = Object.assign(profile, finSnap.data());
+        transactions = txSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        filings = filSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+      } catch (e) {
+        // Render cleanly with empty state if Firestore has no data yet
+      }
+      window.renderAll();
+    }
+
+    loadPublicFinanceData();
   </script>
 
   <!-- Universal Campaign Script -->
