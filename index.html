@@ -46,20 +46,25 @@
   <!-- Dismissible Grassroots Donate Bar -->
   <div id="top-donate-bar" class="bg-navy-deep text-ivory border-b-2 border-campaignYellow">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-col md:flex-row items-center justify-between gap-2 text-center md:text-left">
-      <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs sm:text-sm font-medium">
-        <span class="inline-block bg-campaignYellow text-navy font-heading font-extrabold uppercase px-2 py-0.5 rounded text-[11px] tracking-wider">
-          2028 Campaign
-        </span>
-        <span>
-          Powered by Moreno Valley residents, not corporate special interests. Chip in to build <strong class="text-campaignYellow">A City That Works.</strong>
-        </span>
+      <div class="flex flex-col gap-0.5">
+        <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 text-xs sm:text-sm font-medium">
+          <span class="inline-block bg-campaignYellow text-navy font-heading font-extrabold uppercase px-2 py-0.5 rounded text-[11px] tracking-wider">
+            2028 Campaign
+          </span>
+          <span>
+            Powered by Moreno Valley residents, not corporate special interests. Chip in to build <strong class="text-campaignYellow">A City That Works.</strong>
+          </span>
+        </div>
+        <p class="text-[11px] text-ivory/70">
+          If you've saved your payment information with ActBlue Express, your donation will go through immediately.
+        </p>
       </div>
-      <div class="flex items-center gap-1.5 flex-wrap justify-center">
-        <a href="donate.html?amount=10" class="px-2.5 py-1 rounded bg-navy border border-campaignYellow/60 hover:bg-campaignYellow hover:text-navy font-heading font-bold text-xs transition-colors">$10</a>
-        <a href="donate.html?amount=25" class="px-2.5 py-1 rounded bg-navy border border-campaignYellow/60 hover:bg-campaignYellow hover:text-navy font-heading font-bold text-xs transition-colors">$25</a>
-        <a href="donate.html?amount=50" class="px-2.5 py-1 rounded bg-navy border border-campaignYellow/60 hover:bg-campaignYellow hover:text-navy font-heading font-bold text-xs transition-colors">$50</a>
-        <a href="donate.html?amount=100" class="px-2.5 py-1 rounded bg-navy border border-campaignYellow/60 hover:bg-campaignYellow hover:text-navy font-heading font-bold text-xs transition-colors">$100</a>
-        <a href="donate.html" class="px-3 py-1 rounded bg-campaignYellow text-navy hover:bg-campaignYellow-hover font-heading font-extrabold text-xs uppercase tracking-wider transition-colors">Other</a>
+      <div class="flex items-center gap-1.5 flex-wrap justify-center shrink-0">
+        <a href="donate.html?amount=10" data-actblue-amount="10" data-actblue-ref="top_bar_10" onclick="donateWithActBlue(event, 10, 'top_bar_10', true)" class="px-2.5 py-1 rounded bg-navy border border-campaignYellow/60 hover:bg-campaignYellow hover:text-navy font-heading font-bold text-xs transition-colors">$10</a>
+        <a href="donate.html?amount=25" data-actblue-amount="25" data-actblue-ref="top_bar_25" onclick="donateWithActBlue(event, 25, 'top_bar_25', true)" class="px-2.5 py-1 rounded bg-navy border border-campaignYellow/60 hover:bg-campaignYellow hover:text-navy font-heading font-bold text-xs transition-colors">$25</a>
+        <a href="donate.html?amount=50" data-actblue-amount="50" data-actblue-ref="top_bar_50" onclick="donateWithActBlue(event, 50, 'top_bar_50', true)" class="px-2.5 py-1 rounded bg-navy border border-campaignYellow/60 hover:bg-campaignYellow hover:text-navy font-heading font-bold text-xs transition-colors">$50</a>
+        <a href="donate.html?amount=100" data-actblue-amount="100" data-actblue-ref="top_bar_100" onclick="donateWithActBlue(event, 100, 'top_bar_100', true)" class="px-2.5 py-1 rounded bg-navy border border-campaignYellow/60 hover:bg-campaignYellow hover:text-navy font-heading font-bold text-xs transition-colors">$100</a>
+        <a href="donate.html" data-actblue-amount="other" data-actblue-ref="top_bar_other" onclick="donateWithActBlue(event, 0, 'top_bar_other', false)" class="px-3 py-1 rounded bg-campaignYellow text-navy hover:bg-campaignYellow-hover font-heading font-extrabold text-xs uppercase tracking-wider transition-colors">Other</a>
         <button type="button" onclick="document.getElementById('top-donate-bar').classList.add('hidden')" aria-label="Close donation bar" class="ml-1 p-1 text-ivory/70 hover:text-campaignYellow transition-colors">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
@@ -456,16 +461,19 @@
         <h2 class="font-display-campaign text-5xl sm:text-6xl text-ivory mb-4">
           Contribute to A City That Works.
         </h2>
-        <p class="text-base sm:text-lg text-ivory/85 max-w-2xl mx-auto mb-8 leading-relaxed">
+        <p class="text-base sm:text-lg text-ivory/85 max-w-2xl mx-auto mb-6 leading-relaxed">
           This campaign answers to Moreno Valley residents, not developers or political insiders. Pitch in whatever you can to help us build a people-powered movement for 2028.
         </p>
+        <p class="text-xs sm:text-sm text-ivory/75 max-w-xl mx-auto mb-7">
+          If you've saved your payment information with ActBlue Express, your donation will go through immediately.
+        </p>
         <div class="flex flex-wrap items-center justify-center gap-3 max-w-2xl mx-auto">
-          <a href="donate.html?amount=10" class="btn-editorial min-w-[96px] px-6 py-4 rounded-xl bg-campaignYellow text-navy border-2 border-campaignYellow font-heading font-black text-lg">$10</a>
-          <a href="donate.html?amount=25" class="btn-editorial min-w-[96px] px-6 py-4 rounded-xl bg-campaignYellow text-navy border-2 border-campaignYellow font-heading font-black text-lg">$25</a>
-          <a href="donate.html?amount=50" class="btn-editorial min-w-[96px] px-6 py-4 rounded-xl bg-campaignYellow text-navy border-2 border-campaignYellow font-heading font-black text-lg">$50</a>
-          <a href="donate.html?amount=100" class="btn-editorial min-w-[96px] px-6 py-4 rounded-xl bg-campaignYellow text-navy border-2 border-campaignYellow font-heading font-black text-lg">$100</a>
-          <a href="donate.html?amount=250" class="btn-editorial min-w-[96px] px-6 py-4 rounded-xl bg-campaignYellow text-navy border-2 border-campaignYellow font-heading font-black text-lg">$250</a>
-          <a href="donate.html" class="btn-editorial px-6 py-4 rounded-xl bg-transparent text-ivory border-2 border-ivory hover:bg-ivory hover:text-navy font-heading font-extrabold text-sm uppercase tracking-wider">Other Amount</a>
+          <a href="donate.html?amount=10" data-actblue-amount="10" data-actblue-ref="home_band_10" onclick="donateWithActBlue(event, 10, 'home_band_10', true)" class="btn-editorial min-w-[96px] px-6 py-4 rounded-xl bg-campaignYellow text-navy border-2 border-campaignYellow font-heading font-black text-lg">$10</a>
+          <a href="donate.html?amount=25" data-actblue-amount="25" data-actblue-ref="home_band_25" onclick="donateWithActBlue(event, 25, 'home_band_25', true)" class="btn-editorial min-w-[96px] px-6 py-4 rounded-xl bg-campaignYellow text-navy border-2 border-campaignYellow font-heading font-black text-lg">$25</a>
+          <a href="donate.html?amount=50" data-actblue-amount="50" data-actblue-ref="home_band_50" onclick="donateWithActBlue(event, 50, 'home_band_50', true)" class="btn-editorial min-w-[96px] px-6 py-4 rounded-xl bg-campaignYellow text-navy border-2 border-campaignYellow font-heading font-black text-lg">$50</a>
+          <a href="donate.html?amount=100" data-actblue-amount="100" data-actblue-ref="home_band_100" onclick="donateWithActBlue(event, 100, 'home_band_100', true)" class="btn-editorial min-w-[96px] px-6 py-4 rounded-xl bg-campaignYellow text-navy border-2 border-campaignYellow font-heading font-black text-lg">$100</a>
+          <a href="donate.html?amount=250" data-actblue-amount="250" data-actblue-ref="home_band_250" onclick="donateWithActBlue(event, 250, 'home_band_250', true)" class="btn-editorial min-w-[96px] px-6 py-4 rounded-xl bg-campaignYellow text-navy border-2 border-campaignYellow font-heading font-black text-lg">$250</a>
+          <a href="donate.html" data-actblue-amount="other" data-actblue-ref="home_band_other" onclick="donateWithActBlue(event, 0, 'home_band_other', false)" class="btn-editorial px-6 py-4 rounded-xl bg-transparent text-ivory border-2 border-ivory hover:bg-ivory hover:text-navy font-heading font-extrabold text-sm uppercase tracking-wider">Other Amount</a>
         </div>
       </div>
     </section>
@@ -506,8 +514,8 @@
         <div class="lg:col-span-3">
           <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Contact</h3>
           <ul class="space-y-2.5 text-sm text-ivory/80">
-            <li>General: <span data-cms="general-email" class="text-ivory">info@voterylee.com</span></li>
-            <li>Press: <span data-cms="press-email" class="text-ivory">press@voterylee.com</span></li>
+            <li>General: <a href="mailto:info@voterylee.com" data-cms="general-email" class="text-ivory hover:text-campaignYellow underline underline-offset-2 transition-colors">info@voterylee.com</a></li>
+            <li>Press: <a href="mailto:press@voterylee.com" data-cms="press-email" class="text-ivory hover:text-campaignYellow underline underline-offset-2 transition-colors">press@voterylee.com</a></li>
             <li>Moreno Valley, California</li>
             <li class="pt-2">
               <div class="flex items-center gap-2.5">

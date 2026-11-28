@@ -126,10 +126,14 @@
         <!-- Right Interactive Donation Widget -->
         <div class="lg:col-span-6">
           <div class="bg-ivory text-navy rounded-2xl border-2 border-campaignYellow shadow-editorial-yellow p-7 sm:p-9">
-            <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center justify-between mb-3">
               <h2 class="font-display-campaign text-3xl sm:text-4xl text-navy">Choose an Amount</h2>
-              <span class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-[11px] uppercase tracking-wider">Grassroots</span>
+              <span class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-[11px] uppercase tracking-wider">ActBlue Express</span>
             </div>
+
+            <p class="text-xs sm:text-sm text-navy/80 mb-5 leading-relaxed">
+              Click any amount below to donate securely through ActBlue. If you've saved your payment information with ActBlue Express, your donation will go through immediately.
+            </p>
 
             <!-- Frequency Toggle -->
             <div class="grid grid-cols-2 gap-2 p-1.5 rounded-xl bg-navy/10 mb-6">
@@ -141,10 +145,10 @@
               </button>
             </div>
 
-            <!-- Preset Amounts -->
+            <!-- Preset Amounts (Direct ActBlue Express Lane) -->
             <div class="grid grid-cols-3 gap-3 mb-4">
               <button type="button" onclick="selectDonateAmount(10)" data-amount="10" class="donate-amt-btn py-4 rounded-xl border-2 border-navy bg-white hover:bg-campaignYellow font-heading font-black text-xl transition-colors">$10</button>
-              <button type="button" onclick="selectDonateAmount(25)" data-amount="25" class="donate-amt-btn py-4 rounded-xl border-2 border-navy bg-campaignYellow font-heading font-black text-xl transition-colors">$25</button>
+              <button type="button" onclick="selectDonateAmount(25)" data-amount="25" class="donate-amt-btn py-4 rounded-xl border-2 border-navy bg-white hover:bg-campaignYellow font-heading font-black text-xl transition-colors">$25</button>
               <button type="button" onclick="selectDonateAmount(50)" data-amount="50" class="donate-amt-btn py-4 rounded-xl border-2 border-navy bg-white hover:bg-campaignYellow font-heading font-black text-xl transition-colors">$50</button>
               <button type="button" onclick="selectDonateAmount(100)" data-amount="100" class="donate-amt-btn py-4 rounded-xl border-2 border-navy bg-white hover:bg-campaignYellow font-heading font-black text-xl transition-colors">$100</button>
               <button type="button" onclick="selectDonateAmount(250)" data-amount="250" class="donate-amt-btn py-4 rounded-xl border-2 border-navy bg-white hover:bg-campaignYellow font-heading font-black text-xl transition-colors">$250</button>
@@ -174,11 +178,11 @@
               id="donate-submit-btn"
               class="btn-editorial w-full py-4 rounded-xl bg-navy text-campaignYellow border-2 border-navy shadow-editorial-sm font-heading font-extrabold text-base uppercase tracking-wider"
             >
-              Contribute $25 Now &rarr;
+              Contribute Custom Amount via ActBlue &rarr;
             </button>
 
             <p class="text-[11px] text-navy/70 mt-4 leading-relaxed">
-              Contributions to Rylee Peak for Mayor 2028 are not tax-deductible for federal income tax purposes. Connect your official ActBlue or fundraising processor URL inside <code>DONATE_CONFIG.donateUrl</code> when ready.
+              Contributions to Rylee Peak for Mayor 2028 are not tax-deductible for federal or state income tax purposes. Online contributions are processed securely through ActBlue.
             </p>
           </div>
         </div>
@@ -221,8 +225,8 @@
         <div class="lg:col-span-3">
           <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Contact</h3>
           <ul class="space-y-2.5 text-sm text-ivory/80">
-            <li>General: <span data-cms="general-email" class="text-ivory">info@voterylee.com</span></li>
-            <li>Press: <span data-cms="press-email" class="text-ivory">press@voterylee.com</span></li>
+            <li>General: <a href="mailto:info@voterylee.com" data-cms="general-email" class="text-ivory hover:text-campaignYellow underline underline-offset-2 transition-colors">info@voterylee.com</a></li>
+            <li>Press: <a href="mailto:press@voterylee.com" data-cms="press-email" class="text-ivory hover:text-campaignYellow underline underline-offset-2 transition-colors">press@voterylee.com</a></li>
             <li>Moreno Valley, California</li>
             <li class="pt-2">
               <div class="flex items-center gap-2.5">

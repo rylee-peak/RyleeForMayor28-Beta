@@ -70,7 +70,50 @@
 
   // Donation page state
   window.DONATE_CONFIG = window.DONATE_CONFIG || { donateUrl: '' };
-  const donateState = { amount: 25, frequency: 'once' };
+  const donateState = { amount: 0, frequency: 'once' };
+
+  function buildActBlueUrl(amount, frequency, refcode, useExpressLane) {
+    const base = window.DONATE_CONFIG && window.DONATE_CONFIG.donateUrl
+      ? window.DONATE_CONFIG.donateUrl.trim()
+      : '';
+    if (!base) return '';
+
+    const params = [];
+    if (amount && amount > 0) {
+      if (useExpressLane) params.push('express_lane=true');
+      params.push('amount=' + encodeURIComponent(amount));
+    }
+    if (frequency === 'monthly') {
+      params.push('recurring=true');
+    }
+    if (refcode) {
+      params.push('refcode=' + encodeURIComponent(refcode));
+    }
+
+    if (params.length === 0) return base;
+    const sep = base.includes('?') ? '&' : '?';
+    return base + sep + params.join('&');
+  }
+
+  function syncActBlueLinks() {
+    const base = window.DONATE_CONFIG && window.DONATE_CONFIG.donateUrl
+      ? window.DONATE_CONFIG.donateUrl.trim()
+      : '';
+    if (!base) return;
+
+    document.querySelectorAll('[data-actblue-amount]').forEach(el => {
+      const rawAmt = el.getAttribute('data-actblue-amount');
+      const amt = rawAmt === 'other' ? 0 : parseInt(rawAmt, 10);
+      const ref = el.getAttribute('data-actblue-ref') || 'website';
+      const isExpress = amt > 0;
+      const url = buildActBlueUrl(amt, 'once', ref, isExpress);
+      if (url && el.tagName === 'A') {
+        el.setAttribute('href', url);
+        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener noreferrer');
+      }
+    });
+  }
 
   function escapeHtml(str) {
     if (!str) return '';
@@ -83,74 +126,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 2. Navigation & Toast Notifications
-  // ---------------------------------------------------------------------------
-  window.toggleMobileMenu = function () {
-    const menu = document.getElementById('mobile-menu');
-    const btn = document.getElementById('mobile-menu-btn');
-    const openIcon = document.getElementById('menu-icon-open');
-    const closeIcon = document.getElementById('menu-icon-close');
-    if (!menu || !btn) return;
-
-    const willOpen = menu.classList.contains('hidden');
-    menu.classList.toggle('hidden', !willOpen);
-    if (openIcon) openIcon.classList.toggle('hidden', willOpen);
-    if (closeIcon) closeIcon.classList.toggle('hidden', !willOpen);
-    btn.setAttribute('aria-expanded', String(willOpen));
-  };
-
-  window.showToast = function (msg) {
-    const toast = document.getElementById('campaign-toast');
-    const textEl = document.getElementById('campaign-toast-text');
-    if (!toast || !textEl) return;
-    textEl.textContent = msg;
-    toast.classList.remove('hidden');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(window.hideToast, 5000);
-  };
-
-  window.hideToast = function () {
-    const toast = document.getElementById('campaign-toast');
-    if (toast) toast.classList.add('hidden');
-  };
-
-  // ---------------------------------------------------------------------------
-  // 3. Forms & Share Helpers
-  // ---------------------------------------------------------------------------
-  window.handleSignupForm = function (event, label) {
-    event.preventDefault();
-    event.target.reset();
-    window.showToast('Thank you! Your "' + label + '" submission has been recorded.');
-  };
-
-  window.handleIdeaForm = function (event) {
-    event.preventDefault();
-    event.target.reset();
-    window.showToast('Thank you for sharing your priority with Rylee!');
-  };
-
-  window.handleVolunteerForm = function (event) {
-    event.preventDefault();
-    event.target.reset();
-    window.showToast('Welcome to Team Rylee! Your volunteer signup has been recorded.');
-  };
-
-  window.copyCampaignLink = function () {
-    const tempInput = document.createElement('input');
-    tempInput.value = 'https://voterylee.com';
-    document.body.appendChild(tempInput);
-    tempInput.select();
-    try {
-      document.execCommand('copy');
-      window.showToast('Campaign link copied! Share it with friends and neighbors in Moreno Valley.');
-    } catch (err) {
-      window.showToast('Copy this link to share: https://voterylee.com');
-    }
-    document.body.removeChild(tempInput);
-  };
-
-  // ---------------------------------------------------------------------------
-  // 4. Donate Page Controls
+  // 4. Donate Page & ActBlue Express Lane Controls
   // ---------------------------------------------------------------------------
   function updateDonateButton() {
     const btn = document.getElementById('donate-submit-btn');
@@ -158,9 +134,30 @@
     const freqLabel = donateState.frequency === 'monthly' ? '/mo' : '';
     const amountDisplay = donateState.amount && donateState.amount > 0 ? '$' + donateState.amount + freqLabel : '';
     btn.innerHTML = amountDisplay
-      ? 'Contribute ' + amountDisplay + ' Now &rarr;'
-      : 'Continue to Contribute &rarr;';
+      ? 'Contribute ' + amountDisplay + ' via ActBlue &rarr;'
+      : 'Contribute Custom Amount via ActBlue &rarr;';
   }
+
+  window.donateWithActBlue = function (event, amount, refcode, useExpressLane) {
+    const numAmount = amount ? Number(amount) : 0;
+    const freq = document.getElementById('donate-submit-btn') ? donateState.frequency : 'once';
+    const express = useExpressLane !== false && numAmount > 0;
+    const url = buildActBlueUrl(numAmount, freq, refcode || 'website', express);
+
+    if (url) {
+      if (event) event.preventDefault();
+      window.open(url, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    // If ActBlue URL is not configured yet in Pages CMS:
+    // On the Donate page, show a helpful status toast; on other pages, let the link go to donate.html
+    if (document.getElementById('donate-submit-btn')) {
+      if (event) event.preventDefault();
+      const label = numAmount > 0 ? '$' + numAmount + (freq === 'monthly' ? '/mo' : '') : 'your contribution';
+      window.showToast('ActBlue Express ready for ' + label + '! Add your official ActBlue URL in Pages CMS under Site Settings to activate live checkout.');
+    }
+  };
 
   window.setDonateFrequency = function (freq) {
     donateState.frequency = freq === 'monthly' ? 'monthly' : 'once';
@@ -180,7 +177,8 @@
   };
 
   window.selectDonateAmount = function (amount) {
-    donateState.amount = Number(amount);
+    const num = Number(amount);
+    donateState.amount = num;
     const customInput = document.getElementById('custom-donate-input');
     if (customInput) customInput.value = '';
 
@@ -190,6 +188,10 @@
       btn.classList.toggle('bg-white', !isSelected);
     });
     updateDonateButton();
+
+    // Immediately launch ActBlue Express Lane for the clicked preset amount
+    const ref = 'donate_page_' + (donateState.frequency === 'monthly' ? 'monthly_' : '') + num;
+    window.donateWithActBlue(null, num, ref, true);
   };
 
   window.handleCustomAmountInput = function (val) {
@@ -203,21 +205,13 @@
   };
 
   window.proceedToDonation = function () {
-    if (!donateState.amount || donateState.amount <= 0) {
-      window.showToast('Please select or enter a valid contribution amount.');
-      return;
-    }
-    const liveDonateUrl = window.DONATE_CONFIG && window.DONATE_CONFIG.donateUrl
-      ? window.DONATE_CONFIG.donateUrl.trim()
-      : '';
+    const customInput = document.getElementById('custom-donate-input');
+    const customVal = customInput ? parseInt(customInput.value, 10) : 0;
+    const amountToUse = (!isNaN(customVal) && customVal > 0) ? customVal : donateState.amount;
 
-    if (liveDonateUrl !== '') {
-      const sep = liveDonateUrl.includes('?') ? '&' : '?';
-      const url = liveDonateUrl + sep + 'amount=' + encodeURIComponent(donateState.amount) + '&recurring=' + (donateState.frequency === 'monthly' ? '1' : '0');
-      window.open(url, '_blank', 'noopener,noreferrer');
-    } else {
-      window.showToast('Donation link ready for $' + donateState.amount + (donateState.frequency === 'monthly' ? '/mo' : '') + '! Add your official donation URL in Pages CMS under Site Settings to activate live checkout.');
-    }
+    const ref = 'donate_page_' + (donateState.frequency === 'monthly' ? 'monthly_' : '') + (amountToUse > 0 ? amountToUse : 'other');
+    const useExpress = amountToUse > 0 && (!customVal || customVal <= 0);
+    window.donateWithActBlue(null, amountToUse, ref, useExpress);
   };
 
   function initDonateFromUrl() {
@@ -225,17 +219,20 @@
     const params = new URLSearchParams(window.location.search);
     const amountParam = parseInt(params.get('amount'), 10);
     if (!isNaN(amountParam) && amountParam > 0) {
+      donateState.amount = amountParam;
       const presetMatch = document.querySelector('.donate-amt-btn[data-amount="' + amountParam + '"]');
       if (presetMatch) {
-        window.selectDonateAmount(amountParam);
+        document.querySelectorAll('.donate-amt-btn').forEach(btn => {
+          const isSelected = Number(btn.dataset.amount) === amountParam;
+          btn.classList.toggle('bg-campaignYellow', isSelected);
+          btn.classList.toggle('bg-white', !isSelected);
+        });
       } else {
         const customInput = document.getElementById('custom-donate-input');
         if (customInput) customInput.value = amountParam;
-        window.handleCustomAmountInput(amountParam);
       }
-    } else {
-      updateDonateButton();
     }
+    updateDonateButton();
   }
 
   // ---------------------------------------------------------------------------
@@ -387,6 +384,7 @@
 
     if (typeof settings.donateUrl === 'string' && settings.donateUrl.trim() !== '') {
       window.DONATE_CONFIG.donateUrl = settings.donateUrl.trim();
+      syncActBlueLinks();
     }
 
     if (settings.disclaimer) {
@@ -398,12 +396,14 @@
     if (settings.generalEmail) {
       document.querySelectorAll('[data-cms="general-email"]').forEach(el => {
         el.textContent = settings.generalEmail;
+        if (el.tagName === 'A') el.setAttribute('href', 'mailto:' + settings.generalEmail);
       });
     }
 
     if (settings.pressEmail) {
       document.querySelectorAll('[data-cms="press-email"]').forEach(el => {
         el.textContent = settings.pressEmail;
+        if (el.tagName === 'A') el.setAttribute('href', 'mailto:' + settings.pressEmail);
       });
       document.querySelectorAll('[data-cms="press-email-btn"]').forEach(el => {
         el.textContent = settings.pressEmail;
