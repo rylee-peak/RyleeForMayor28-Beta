@@ -124,9 +124,17 @@
               <p class="font-heading font-extrabold text-[11px] uppercase tracking-widest text-navy/75">Did you mean to visit?</p>
               <p id="smart-suggestion-title" class="font-display-campaign text-3xl text-navy mt-0.5"></p>
               <p id="smart-suggestion-desc" class="text-xs sm:text-sm text-navy/85 mt-0.5"></p>
+              <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-navy">
+                <span id="redirect-status-text">
+                  Redirecting automatically in <span id="redirect-countdown" class="font-heading font-extrabold underline">5</span> seconds...
+                </span>
+                <button type="button" id="cancel-redirect-btn" class="underline hover:text-navy-light font-heading font-extrabold uppercase tracking-wider text-[11px]">
+                  Cancel
+                </button>
+              </div>
             </div>
             <a id="smart-suggestion-link" href="/index.html" class="btn-editorial shrink-0 text-center px-5 py-3 rounded-xl bg-navy text-campaignYellow font-heading font-extrabold text-xs uppercase tracking-wider">
-              Go There &rarr;
+              Go Now &rarr;
             </a>
           </div>
         </div>
@@ -298,15 +306,53 @@
         var titleEl = document.getElementById('smart-suggestion-title');
         var descEl = document.getElementById('smart-suggestion-desc');
         var linkEl = document.getElementById('smart-suggestion-link');
+        var statusEl = document.getElementById('redirect-status-text');
+        var cancelBtn = document.getElementById('cancel-redirect-btn');
+
         if (box && titleEl && descEl && linkEl) {
           titleEl.textContent = match.title;
           descEl.textContent = match.desc;
           linkEl.href = match.url;
-          if (match.url.indexOf('http') === 0) {
-            linkEl.target = '_blank';
-            linkEl.rel = 'noopener noreferrer';
-          }
           box.classList.remove('hidden');
+
+          // 5-second countdown before automatically redirecting
+          var secondsLeft = 5;
+          var redirectTimer = setInterval(function () {
+            secondsLeft -= 1;
+            if (secondsLeft > 0) {
+              if (statusEl) {
+                statusEl.innerHTML = 'Redirecting automatically in <span id="redirect-countdown" class="font-heading font-extrabold underline">' + secondsLeft + '</span> ' + (secondsLeft === 1 ? 'second' : 'seconds') + '...';
+              }
+            } else {
+              clearInterval(redirectTimer);
+              if (statusEl) {
+                statusEl.textContent = 'Redirecting now...';
+              }
+              window.location.href = match.url;
+            }
+          }, 1000);
+
+          function stopAutoRedirect(message) {
+            if (!redirectTimer) return;
+            clearInterval(redirectTimer);
+            redirectTimer = null;
+            if (statusEl) statusEl.textContent = message || 'Auto-redirect canceled. Use the button anytime to go there.';
+            if (cancelBtn) cancelBtn.classList.add('hidden');
+          }
+
+          if (cancelBtn) {
+            cancelBtn.addEventListener('click', function () {
+              stopAutoRedirect('Auto-redirect canceled. Use the button anytime to go there.');
+            });
+          }
+
+          // Pause redirect if visitor starts typing in the broken link form
+          var brokenForm = document.getElementById('broken-link-form');
+          if (brokenForm) {
+            brokenForm.addEventListener('focusin', function () {
+              stopAutoRedirect('Auto-redirect paused while you report this link.');
+            });
+          }
         }
       }
     })();
