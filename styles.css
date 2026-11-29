@@ -1,76 +1,64 @@
-/* ==========================================================================
-Rylee for Mayor (2028) - Universal Campaign Stylesheet
-========================================================================== */
+/* ---------------------------------------------------------------------------
 
-:root {
---brand-navy: #1B285F;
---brand-navy-deep: #111A42;
---brand-navy-light: #293A82;
---brand-yellow: #F2C94C;
---brand-yellow-hover: #E4B833;
---brand-ivory: #F9F9F4;
---brand-ivory-warm: #F1F0E4;
-}
-
-/* Base Body Typography (Halyard Text Regular) */
+Base Typography & Document Defaults
+--------------------------------------------------------------------------- */
 html {
 scroll-behavior: smooth;
 }
 
 body {
+background-color: #F9F9F4;
+color: #1B285F;
 font-family: "halyard-text", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 font-weight: 400;
 font-style: normal;
-background-color: var(--brand-ivory);
-color: var(--brand-navy);
-line-height: 1.6;
 -webkit-font-smoothing: antialiased;
 -moz-osx-font-smoothing: grayscale;
 }
 
-/* Emphasized Body Copy & Form Controls */
-strong,
-b {
-font-weight: 600;
-}
-
-input,
-textarea,
-select {
-font-family: "halyard-text", system-ui, -apple-system, sans-serif;
-font-weight: 500;
-}
-
-/* Display Headlines (Kensington Compressed Black, Anton fallback) */
 .font-display-campaign {
 font-family: "kensington", "Anton", Impact, sans-serif;
 font-weight: 900;
 font-style: normal;
-letter-spacing: 0.015em;
-line-height: 1.02;
+letter-spacing: 0.01em;
 }
 
-/* Subheadings, Navigation & Buttons (Halyard Display Bold) */
 .font-heading {
 font-family: "halyard-display", system-ui, -apple-system, sans-serif;
 font-weight: 700;
 font-style: normal;
 }
 
-/* Navigation Link Underline Animation */
+input,
+select,
+textarea {
+font-family: "halyard-text", system-ui, -apple-system, sans-serif;
+font-weight: 500;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+outline: 2px solid #F2C94C;
+outline-offset: 1px;
+}
+
+/* ---------------------------------------------------------------------------
+2. Navigation Links & Editorial Helpers
+--------------------------------------------------------------------------- */
 .nav-link {
 position: relative;
-white-space: nowrap;
+transition: color 0.18s ease;
 }
 
 .nav-link::after {
-content: "";
+content: '';
 position: absolute;
 left: 0;
-bottom: -4px;
+bottom: -2px;
 width: 100%;
 height: 3px;
-background-color: var(--brand-yellow);
+background-color: #F2C94C;
 transform: scaleX(0);
 transform-origin: left center;
 transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
@@ -82,26 +70,38 @@ transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 transform: scaleX(1);
 }
 
-/* Legacy Editorial Button Lift (Used on Admin & Utility Controls) */
+/* Tactile Editorial Button (used for utility buttons like Search) */
 .btn-editorial {
-transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.18s ease, color 0.18s ease;
 }
 
 .btn-editorial:hover {
-transform: translate(-2px, -2px);
+transform: translate(-1px, -1px);
 }
 
 .btn-editorial:active {
-transform: translate(1px, 1px);
+transform: translateY(1px);
 }
 
-/* ==========================================================================
-50/50 Diagonal-Split Button Hover System (2028 Brand Kit)
-========================================================================== */
+/* Subtle Architectural Grid for Portrait & News Photo Placeholders */
+.photo-placeholder-grid {
+background-image:
+linear-gradient(to right, rgba(249, 249, 244, 0.07) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(249, 249, 244, 0.07) 1px, transparent 1px);
+background-size: 28px 28px;
+}
+
+/* ---------------------------------------------------------------------------
+3. 50/50 Diagonal-Split Button System (2028 Brand Kit)
+Note: Always wrap button label text inside a  so it sits on top
+of the sliding ::before and ::after diagonal panels.
+--------------------------------------------------------------------------- */
 .btn-split {
 position: relative;
 overflow: hidden;
 isolation: isolate;
+font-family: "halyard-display", system-ui, -apple-system, sans-serif;
+font-weight: 700;
 transition: transform 0.16s ease, box-shadow 0.16s ease, color 0.22s ease, border-color 0.22s ease;
 }
 
@@ -111,7 +111,7 @@ z-index: 2;
 }
 
 .btn-split::before {
-content: "";
+content: '';
 position: absolute;
 inset: 0;
 z-index: 1;
@@ -122,7 +122,7 @@ pointer-events: none;
 }
 
 .btn-split::after {
-content: "";
+content: '';
 position: absolute;
 inset: 0;
 z-index: 0;
@@ -195,26 +195,22 @@ border-color: #F9F9F4;
 box-shadow: 4px 4px 0 #F9F9F4;
 }
 
-/* Restore standard navy border/shadow if a light card sits inside a dark section */
+/* Restore navy border/shadow if a light card sits inside a dark section */
 .bg-ivory .btn-split-yellow,
-.bg-white .btn-split-yellow,
-.bg-campaignYellow .btn-split-yellow {
+.bg-white .btn-split-yellow {
 border-color: #1B285F;
 box-shadow: 3px 3px 0 #1B285F;
 }
 
 .bg-ivory .btn-split-yellow::before,
-.bg-white .btn-split-yellow::before,
-.bg-campaignYellow .btn-split-yellow::before {
+.bg-white .btn-split-yellow::before {
 background-color: #1B285F;
 }
 
 .bg-ivory .btn-split-yellow:hover,
 .bg-ivory .btn-split-yellow:focus-visible,
 .bg-white .btn-split-yellow:hover,
-.bg-white .btn-split-yellow:focus-visible,
-.bg-campaignYellow .btn-split-yellow:hover,
-.bg-campaignYellow .btn-split-yellow:focus-visible {
+.bg-white .btn-split-yellow:focus-visible {
 border-color: #1B285F;
 box-shadow: 4px 4px 0 #1B285F;
 }
@@ -264,6 +260,34 @@ color: #F9F9F4;
 text-shadow: 0 1px 3px rgba(27, 40, 95, 0.85);
 }
 
+/* Light Outline CTA when placed inside a dark Campaign Blue / Navy section */
+.bg-brand-blue .btn-split-outline,
+.bg-navy .btn-split-outline,
+.bg-navy-deep .btn-split-outline,
+.bg-navy-light .btn-split-outline {
+border-color: #F9F9F4;
+}
+
+.bg-brand-blue .btn-split-outline::after,
+.bg-navy .btn-split-outline::after,
+.bg-navy-deep .btn-split-outline::after,
+.bg-navy-light .btn-split-outline::after {
+background-color: #293D8C;
+}
+
+/* Restore standard navy border/panel if a light card sits inside a dark section */
+.bg-ivory .btn-split-outline,
+.bg-white .btn-split-outline,
+.bg-campaignYellow .btn-split-outline {
+border-color: #1B285F;
+}
+
+.bg-ivory .btn-split-outline::after,
+.bg-white .btn-split-outline::after,
+.bg-campaignYellow .btn-split-outline::after {
+background-color: #1B285F;
+}
+
 /* Variant 4: Outline Button on Dark Backgrounds */
 .btn-split-dark-outline {
 background-color: transparent;
@@ -286,25 +310,9 @@ color: #F9F9F4;
 text-shadow: 0 1px 3px rgba(27, 40, 95, 0.85);
 }
 
-/* Subtle Architectural Grid Pattern for Photo Placeholders */
-.photo-placeholder-grid {
-background-image:
-linear-gradient(to right, rgba(242, 201, 76, 0.08) 1px, transparent 1px),
-linear-gradient(to bottom, rgba(242, 201, 76, 0.08) 1px, transparent 1px);
-background-size: 28px 28px;
-}
-
-/* Accessible Keyboard Focus State */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-outline: 3px solid var(--brand-yellow);
-outline-offset: 2px;
-}
-
-/* Print Utilities */
+/* ---------------------------------------------------------------------------
+4. Print Helpers
+--------------------------------------------------------------------------- */
 @media print {
 .no-print {
 display: none !important;
