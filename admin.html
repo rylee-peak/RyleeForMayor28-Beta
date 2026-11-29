@@ -1498,11 +1498,48 @@
     // -------------------------------------------------------------------------
     // TAB 5: CUSTOM SHORT LINKS (voterylee.com/slug)
     // -------------------------------------------------------------------------
+    function isSlugTaken(slug, originalSlug) {
+      if (!slug) return false;
+      if (originalSlug && slug === originalSlug) return false;
+      return shortLinksList.some(item => (item.slug || item.id) === slug);
+    }
+
+    function updateSlugAvailabilityUI() {
+      const slugInput = document.getElementById("link-slug");
+      const previewEl = document.getElementById("link-slug-preview");
+      const submitBtn = document.getElementById("link-submit-btn");
+      const origSlug = document.getElementById("link-original-slug").value.trim();
+      const clean = sanitizeSlug(slugInput.value);
+
+      if (!clean) {
+        previewEl.textContent = "Letters, numbers, and hyphens only (no slashes).";
+        previewEl.className = "text-[11px] text-navy/65 mt-1";
+        submitBtn.disabled = false;
+        submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
+        return false;
+      }
+
+      if (isSlugTaken(clean, origSlug)) {
+        previewEl.textContent = 'Slug "/' + clean + '" is already taken. Delete the existing link first or choose a different slug.';
+        previewEl.className = "text-[11px] text-red-700 font-semibold mt-1";
+        submitBtn.disabled = true;
+        submitBtn.classList.add("opacity-50", "cursor-not-allowed");
+        return true;
+      }
+
+      previewEl.textContent = "Live URL: https://voterylee.com/" + clean;
+      previewEl.className = "text-[11px] text-navy/65 mt-1";
+      submitBtn.disabled = false;
+      submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
+      return false;
+    }
+
     async function loadShortLinks() {
       const snap = await getDocs(collection(db, "short_links"));
       shortLinksList = snap.docs.map(d => ({ id: d.id, ...d.data() }))
         .sort((a, b) => (a.slug || a.id).localeCompare(b.slug || b.id));
       renderShortLinks();
+      updateSlugAvailabilityUI();
     }
 
     function resetShortLinkForm() {
@@ -1511,59 +1548,15 @@
       document.getElementById("link-form-title").textContent = "Create Short Link";
       setButtonLabel(document.getElementById("link-submit-btn"), "Save Short Link");
       document.getElementById("link-cancel-btn").classList.add("hidden");
-      document.getElementById("link-slug-preview").textContent = "Letters, numbers, and hyphens only (no slashes).";
+      updateSlugAvailabilityUI();
     }
 
     document.getElementById("link-cancel-btn").addEventListener("click", resetShortLinkForm);
 
-    document.getElementById("link-slug").addEventListener("input", (e) => {
-      const clean = sanitizeSlug(e.target.value);
-      document.getElementById("link-slug-preview").textContent = clean
-        ? "Live URL: https://voterylee.com/" + clean
-        : "Letters, numbers, and hyphens only (no slashes).";
-    });
+    document.getElementById("link-slug").addEventListener("input", updateSlugAvailabilityUI);
 
     function renderShortLinks() {
-      document.getElementById("links-count-pill").textContent = String(shortLinksList.length);
-      document.getElementById("links-count-badge").textContent = shortLinksList.length + (shortLinksList.length === 1 ? " Link" : " Links");
-      const container = document.getElementById("admin-shortlinks-list");
-
-      if (shortLinksList.length === 0) {
-        container.innerHTML = '<p class="p-6 text-sm text-navy/65">No custom short links yet. Create one on the left (for example, <strong>rsvp</strong> or <strong>flyer</strong>).</p>';
-        return;
-      }
-
-      const origin = (window.location.origin && window.location.origin !== "null" && window.location.protocol !== "file:")
-        ? window.location.origin
-        : "https://voterylee.com";
-
-      container.innerHTML = shortLinksList.map(item => {
-        const slug = item.slug || item.id;
-        const fullShortUrl = origin + "/" + slug;
-        return `
-          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-ivory/50">
-            <div class="space-y-1 min-w-0">
-              <div class="flex flex-wrap items-center gap-2">
-                <a href="${escapeHtml(fullShortUrl)}" target="_blank" rel="noopener noreferrer" class="font-heading text-base text-navy hover:underline">/${escapeHtml(slug)}</a>
-                ${item.label ? `<span class="px-2 py-0.5 rounded bg-campaignYellow text-navy font-heading text-[10px] uppercase">${escapeHtml(item.label)}</span>` : ""}
-              </div>
-              <p class="text-xs text-navy/70 truncate">&rarr; <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="underline hover:text-navy">${escapeHtml(item.url)}</a></p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 shrink-0">
-              <button type="button" data-copy-link="${escapeHtml(fullShortUrl)}" class="px-3 py-1.5 rounded-lg bg-navy text-campaignYellow hover:bg-navy-light font-heading text-[11px] uppercase">Copy</button>
-              <button type="button" data-edit-link="${escapeHtml(slug)}" class="px-3 py-1.5 rounded-lg border-2 border-navy text-navy hover:bg-campaignYellow font-heading text-[11px] uppercase">Edit</button>
-              <button type="button" data-del-link="${escapeHtml(slug)}" class="px-3 py-1.5 rounded-lg border-2 border-navy/30 text-navy/70 hover:border-navy hover:text-navy font-heading text-[11px] uppercase">Delete</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      container.querySelectorAll("[data-copy-link]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          copyTextToClipboard(btn.dataset.copyLink, "Short link copied: " + btn.dataset.copyLink);
-        });
-      });
-
+// ... existing code ... -->
       container.querySelectorAll("[data-edit-link]").forEach(btn => {
         btn.addEventListener("click", () => {
           const item = shortLinksList.find(l => (l.slug || l.id) === btn.dataset.editLink);
@@ -1573,10 +1566,10 @@
           document.getElementById("link-slug").value = slug;
           document.getElementById("link-url").value = item.url || "";
           document.getElementById("link-label").value = item.label || "";
-          document.getElementById("link-slug-preview").textContent = "Live URL: https://voterylee.com/" + slug;
           document.getElementById("link-form-title").textContent = "Edit Short Link";
           setButtonLabel(document.getElementById("link-submit-btn"), "Update Short Link");
           document.getElementById("link-cancel-btn").classList.remove("hidden");
+          updateSlugAvailabilityUI();
         });
       });
 
@@ -1603,11 +1596,28 @@
         showToast("Please enter a valid slug (letters, numbers, or hyphens).");
         return;
       }
+
+      if (isSlugTaken(slug, origSlug)) {
+        updateSlugAvailabilityUI();
+        showToast('Slug "/' + slug + '" is already taken. Delete it first or pick another slug.');
+        return;
+      }
+
       if (destUrl && !/^https?:\/\//i.test(destUrl) && !destUrl.startsWith("/")) {
         destUrl = "https://" + destUrl;
       }
 
       try {
+        // Double-check directly in Firestore so an existing slug can never be overwritten
+        if (slug !== origSlug) {
+          const existingSnap = await getDoc(doc(db, "short_links", slug));
+          if (existingSnap.exists()) {
+            await loadShortLinks();
+            showToast('Slug "/' + slug + '" is already taken. Delete it first or pick another slug.');
+            return;
+          }
+        }
+
         await setDoc(doc(db, "short_links", slug), {
           slug,
           url: destUrl,
