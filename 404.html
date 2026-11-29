@@ -139,6 +139,51 @@
           </div>
         </div>
 
+        <!-- Prominent 404 Site Search Card (Exclusive to 404 Page) -->
+        <div class="max-w-2xl mx-auto pt-2">
+          <div class="bg-ivory text-navy rounded-2xl border-2 border-campaignYellow shadow-editorial-yellow p-5 sm:p-6 text-left space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="notfound-search-input" class="font-display-campaign text-2xl sm:text-3xl text-navy leading-none">
+                Search for What You Need
+              </label>
+              <span class="px-2.5 py-1 rounded bg-navy text-campaignYellow font-heading text-[10px] uppercase tracking-widest">
+                Instant Site Search
+              </span>
+            </div>
+
+            <form id="notfound-search-form" class="flex flex-col sm:flex-row gap-2.5">
+              <div class="flex items-center gap-3 flex-1 px-4 py-3 rounded-xl border-2 border-navy bg-white focus-within:ring-2 focus-within:ring-campaignYellow">
+                <svg class="w-5 h-5 text-navy shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
+                </svg>
+                <input
+                  id="notfound-search-input"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Type a topic, page, news update, or FPPC form..."
+                  class="w-full bg-transparent text-navy placeholder-navy/55 text-base font-medium focus:outline-none"
+                />
+              </div>
+              <button
+                type="submit"
+                class="btn-editorial px-7 py-3.5 rounded-xl bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading font-extrabold text-sm uppercase tracking-wider shrink-0 hover:bg-campaignYellow-hover"
+              >
+                Search &rarr;
+              </button>
+            </form>
+
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+              <span class="font-heading text-[11px] uppercase tracking-wider text-navy/65 mr-1">Try:</span>
+              <button type="button" data-quick-search="vision" class="px-2.5 py-1 rounded-lg border border-navy/25 bg-white hover:bg-campaignYellow hover:border-navy text-navy font-heading text-xs transition-colors">Our Vision</button>
+              <button type="button" data-quick-search="volunteer" class="px-2.5 py-1 rounded-lg border border-navy/25 bg-white hover:bg-campaignYellow hover:border-navy text-navy font-heading text-xs transition-colors">Volunteer</button>
+              <button type="button" data-quick-search="news" class="px-2.5 py-1 rounded-lg border border-navy/25 bg-white hover:bg-campaignYellow hover:border-navy text-navy font-heading text-xs transition-colors">News</button>
+              <button type="button" data-quick-search="fppc" class="px-2.5 py-1 rounded-lg border border-navy/25 bg-white hover:bg-campaignYellow hover:border-navy text-navy font-heading text-xs transition-colors">FPPC Filings</button>
+              <button type="button" data-quick-search="donate" class="px-2.5 py-1 rounded-lg border border-navy/25 bg-white hover:bg-campaignYellow hover:border-navy text-navy font-heading text-xs transition-colors">Donate</button>
+              <button type="button" data-quick-search="sign" class="px-2.5 py-1 rounded-lg border border-navy/25 bg-white hover:bg-campaignYellow hover:border-navy text-navy font-heading text-xs transition-colors">Lawn Signs</button>
+            </div>
+          </div>
+        </div>
+
         <!-- Primary Action Buttons -->
         <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
           <a href="/index.html" class="btn-editorial px-6 py-3.5 rounded-xl bg-campaignYellow text-navy border-2 border-campaignYellow font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider">
@@ -333,28 +378,64 @@
           }, 1000);
 
           function stopAutoRedirect(message) {
-            if (!redirectTimer) return;
-            clearInterval(redirectTimer);
-            redirectTimer = null;
-            if (statusEl) statusEl.textContent = message || 'Auto-redirect canceled. Use the button anytime to go there.';
-            if (cancelBtn) cancelBtn.classList.add('hidden');
+            if (redirectTimer) {
+              clearInterval(redirectTimer);
+              redirectTimer = null;
+            }
+            if (statusEl) {
+              statusEl.textContent = message || 'Auto-redirect canceled. Click Go Now whenever you are ready.';
+            }
+            if (cancelBtn) {
+              cancelBtn.classList.add('hidden');
+            }
           }
 
           if (cancelBtn) {
             cancelBtn.addEventListener('click', function () {
-              stopAutoRedirect('Auto-redirect canceled. Use the button anytime to go there.');
+              stopAutoRedirect();
             });
           }
 
-          // Pause redirect if visitor starts typing in the broken link form
+          // Pause redirect if visitor starts typing in the broken link form or search bar
           var brokenForm = document.getElementById('broken-link-form');
           if (brokenForm) {
             brokenForm.addEventListener('focusin', function () {
               stopAutoRedirect('Auto-redirect paused while you report this link.');
             });
           }
+
+          var searchForm = document.getElementById('notfound-search-form');
+          if (searchForm) {
+            searchForm.addEventListener('focusin', function () {
+              stopAutoRedirect('Auto-redirect paused while you search.');
+            });
+          }
         }
       }
+
+      // Wire the prominent 404 search bar to the universal site search modal
+      var notFoundSearchForm = document.getElementById('notfound-search-form');
+      var notFoundSearchInput = document.getElementById('notfound-search-input');
+      if (notFoundSearchForm && notFoundSearchInput) {
+        notFoundSearchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var query = (notFoundSearchInput.value || '').trim();
+          if (typeof window.openSiteSearch === 'function') {
+            window.openSiteSearch(query);
+          }
+        });
+      }
+
+      // Wire quick-search suggestion chips on the 404 card
+      document.querySelectorAll('[data-quick-search]').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var q = chip.getAttribute('data-quick-search') || '';
+          if (notFoundSearchInput) notFoundSearchInput.value = q;
+          if (typeof window.openSiteSearch === 'function') {
+            window.openSiteSearch(q);
+          }
+        });
+      });
     })();
   </script>
 
