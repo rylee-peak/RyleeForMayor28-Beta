@@ -1,7 +1,8 @@
 /**
  * Rylee for Mayor - Universal Campaign Script & Firebase Loader
  * Handles navigation, toast messages, forms, ActBlue Express donation controls,
- * newsroom filtering, and live Firebase Firestore integration across all pages.
+ * newsroom filtering, on-site admin photo editing, site-wide instant search,
+ * and live Firebase Firestore integration across all pages.
  */
 (function () {
   // ---------------------------------------------------------------------------
@@ -39,6 +40,108 @@
     }
   ];
 
+  const STATIC_SEARCH_INDEX = [
+    {
+      type: 'Page',
+      title: 'Home — A City That Works',
+      url: 'index.html',
+      excerpt: 'Rylee for Mayor of Moreno Valley, California. Join our grassroots movement for a city government that listens and delivers.',
+      keywords: 'home main landing moreno valley mayor 2028 movement signup'
+    },
+    {
+      type: 'Page',
+      title: 'Meet Rylee Peak',
+      url: 'meet-rylee.html',
+      excerpt: 'Community advocate, local commissioner, and Moreno Valley resident running for Mayor to show up, listen first, and deliver results.',
+      keywords: 'meet rylee peak bio story about candidate background commissioner advocate values'
+    },
+    {
+      type: 'Page',
+      title: 'Our Vision — 2028 Starting Platform',
+      url: 'our-vision.html',
+      excerpt: 'Explore our five core priorities for Moreno Valley and share your ideas for your neighborhood.',
+      keywords: 'vision platform plan issues policy priorities neighborhood ideas'
+    },
+    {
+      type: 'Priority',
+      title: '01. A City That Works',
+      url: 'our-vision.html#priority-1',
+      excerpt: 'Responsive, accessible, accountable, and effective city government that gets the basics right, from potholes and permits to transparent budgeting.',
+      keywords: 'city hall government services potholes permits budget responsive accountable red tape'
+    },
+    {
+      type: 'Priority',
+      title: '02. Opportunity for Everyone',
+      url: 'our-vision.html#priority-2',
+      excerpt: 'Backing local small businesses, attracting quality jobs, partnering with schools and trades, and helping working families get ahead.',
+      keywords: 'economy jobs small business entrepreneurs working families wages development careers'
+    },
+    {
+      type: 'Priority',
+      title: '03. Invest in Our Community',
+      url: 'our-vision.html#priority-3',
+      excerpt: 'Parks, shade, lighting, youth and senior recreation, safer streets, sidewalks, crosswalks, libraries, and public spaces across every district.',
+      keywords: 'parks recreation infrastructure roads streets sidewalks crosswalks traffic arts libraries'
+    },
+    {
+      type: 'Priority',
+      title: '04. Safe Communities',
+      url: 'our-vision.html#priority-4',
+      excerpt: 'Effective emergency response, accountability, street lighting, traffic safety, and preventative youth and mental health resources.',
+      keywords: 'public safety police fire emergency lighting mental health youth wellbeing safe'
+    },
+    {
+      type: 'Priority',
+      title: '05. A Voice for Residents',
+      url: 'our-vision.html#priority-5',
+      excerpt: 'Regular neighborhood town halls, plain-language council summaries, multilingual outreach, and real public participation before decisions are made.',
+      keywords: 'transparency town halls listening sessions multilingual council voice participation'
+    },
+    {
+      type: 'Action',
+      title: 'Share Your Priority Idea',
+      url: 'our-vision.html#resident-idea-form',
+      excerpt: 'Tell Rylee what is working, what is broken, and what you want to see prioritized on your block.',
+      keywords: 'idea form feedback suggestion concern neighborhood submit'
+    },
+    {
+      type: 'Page',
+      title: 'News & Updates',
+      url: 'news.html',
+      excerpt: 'Official campaign announcements, neighborhood listening sessions, community visits, statements, videos, and press inquiries.',
+      keywords: 'news updates blog press media events announcements statements videos'
+    },
+    {
+      type: 'Page',
+      title: 'Get Involved & Volunteer',
+      url: 'get-involved.html',
+      excerpt: 'Sign up to knock doors, phone bank, host a community conversation, request a lawn sign, or help at local events with Team Rylee.',
+      keywords: 'volunteer get involved canvass knock doors host conversation yard lawn sign phone bank events'
+    },
+    {
+      type: 'Page',
+      title: 'Donate to Rylee for Mayor',
+      url: 'donate.html',
+      excerpt: 'Fuel a people-powered campaign via ActBlue Express ($10, $28, $50, $100, monthly) or find our Donate By Mail address.',
+      keywords: 'donate contribute actblue express 28 money mail check fundraising support'
+    },
+    {
+      type: 'Page',
+      title: 'Campaign Transparency Portal',
+      url: 'transparency.html',
+      excerpt: 'Browse our live public campaign finance ledger, spending breakdowns, CSV downloads, and official filed California FPPC forms.',
+      keywords: 'transparency finance ledger fppc 460 410 501 spending contributions raised cash csv'
+    },
+    {
+      type: 'Tool',
+      title: 'Supporter Sign Studio',
+      url: 'https://brand.voterylee.com/#sign-maker',
+      external: true,
+      excerpt: 'Make your own Rylee for Mayor lawn sign for your yard or custom graphic to share on social media.',
+      keywords: 'sign studio maker lawn yard graphic social media brand'
+    }
+  ];
+
   let cmsPosts = DEFAULT_UPDATES.slice();
   let activeNewsCategory = 'All';
   let donateState = { amount: 28, frequency: 'once' };
@@ -47,10 +150,23 @@
   let currentSettings = {};
   let isAdminSignedIn = false;
   let activePhotoEditorSave = null;
+  let searchNewsLoaded = false;
+  let searchFilings = [];
+  let searchFilingsLoaded = false;
+  let searchCurrentResults = [];
+  let searchActiveIndex = -1;
+
+  function resolveSiteUrl(path) {
+    if (!path) return '#';
+    if (/^https?:\/\//i.test(path)) return path;
+    if (window.location.protocol === 'file:') return path;
+    return path.startsWith('/') ? path : '/' + path;
+  }
 
   function getFirebase() {
     if (!firebaseModulePromise) {
-      firebaseModulePromise = import('./firebase-config.js');
+      const modUrl = window.location.protocol === 'file:' ? './firebase-config.js' : '/firebase-config.js';
+      firebaseModulePromise = import(modUrl);
     }
     return firebaseModulePromise;
   }
@@ -65,23 +181,66 @@
       .replace(/'/g, '&#39;');
   }
 
+  // ---------------------------------------------------------------------------
+  // 2. Navigation, Banner & Toast Notifications
+  // ---------------------------------------------------------------------------
+  window.toggleMobileMenu = function () {
+    const menu = document.getElementById('mobile-menu');
+    const btn = document.getElementById('mobile-menu-btn');
+    const openIcon = document.getElementById('menu-icon-open');
+    const closeIcon = document.getElementById('menu-icon-close');
+    if (!menu) return;
+    const isHidden = menu.classList.toggle('hidden');
+    if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+    if (openIcon) openIcon.classList.toggle('hidden', !isHidden);
+    if (closeIcon) closeIcon.classList.toggle('hidden', isHidden);
+  };
+
+  window.dismissDonateBanner = function () {
+    const banner = document.getElementById('top-donate-banner');
+    if (banner) banner.classList.add('hidden');
+  };
+
+  window.showToast = function (msg) {
+    const toast = document.getElementById('campaign-toast');
+    const text = document.getElementById('campaign-toast-text');
+    if (!toast || !text) return;
+    text.textContent = msg;
+    toast.classList.remove('hidden');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(window.hideToast, 5500);
+  };
+
+  window.hideToast = function () {
+    const toast = document.getElementById('campaign-toast');
+    if (toast) toast.classList.add('hidden');
+  };
+
+  window.copyCampaignLink = function () {
+    const url = window.location.origin && window.location.origin !== 'null'
+      ? window.location.origin
+      : 'https://voterylee.com';
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url)
+        .then(() => window.showToast('Campaign link copied! Share it with neighbors in Moreno Valley.'))
+        .catch(() => window.showToast('Share our campaign link: ' + url));
+    } else {
+      window.showToast('Share our campaign link: ' + url);
+    }
+  };
+
+  // ---------------------------------------------------------------------------
+  // 3. ActBlue Express Lane & Donate Page Controls
+  // ---------------------------------------------------------------------------
   function buildActBlueUrl(amount, frequency, refcode, useExpressLane) {
     const base = (window.DONATE_CONFIG && window.DONATE_CONFIG.donateUrl || '').trim();
     if (!base) return '';
     try {
       const url = new URL(base);
-      if (useExpressLane && amount > 0) {
-        url.searchParams.set('express_lane', 'true');
-      }
-      if (amount > 0) {
-        url.searchParams.set('amount', String(amount));
-      }
-      if (frequency === 'monthly') {
-        url.searchParams.set('recurring', 'true');
-      }
-      if (refcode) {
-        url.searchParams.set('refcode', refcode);
-      }
+      if (useExpressLane && amount > 0) url.searchParams.set('express_lane', 'true');
+      if (amount > 0) url.searchParams.set('amount', String(amount));
+      if (frequency === 'monthly') url.searchParams.set('recurring', 'true');
+      if (refcode) url.searchParams.set('refcode', refcode);
       return url.toString();
     } catch (e) {
       return base;
@@ -104,182 +263,30 @@
     });
   }
 
-  // ---------------------------------------------------------------------------
-  // 2. Navigation, Banner & Toast Helpers
-  // ---------------------------------------------------------------------------
-  window.showToast = function (message) {
-    const toast = document.getElementById('campaign-toast');
-    const textEl = document.getElementById('campaign-toast-text');
-    if (!toast || !textEl) return;
-    textEl.textContent = message;
-    toast.classList.remove('hidden');
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
-      toast.classList.add('hidden');
-    }, 5500);
-  };
-
-  window.hideToast = function () {
-    const toast = document.getElementById('campaign-toast');
-    if (toast) toast.classList.add('hidden');
-  };
-
-  window.toggleMobileMenu = function () {
-    const menu = document.getElementById('mobile-menu');
-    const btn = document.getElementById('mobile-menu-btn');
-    const openIcon = document.getElementById('menu-icon-open');
-    const closeIcon = document.getElementById('menu-icon-close');
-    if (!menu) return;
-    const isHidden = menu.classList.toggle('hidden');
-    if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
-    if (openIcon) openIcon.classList.toggle('hidden', !isHidden);
-    if (closeIcon) closeIcon.classList.toggle('hidden', isHidden);
-  };
-
-  window.dismissDonateBanner = function () {
-    const banner = document.getElementById('top-donate-banner');
-    if (banner) banner.classList.add('hidden');
-  };
-
-  // ---------------------------------------------------------------------------
-  // 3. Grassroots Form & Share Handlers (Connected to Firebase Firestore)
-  // ---------------------------------------------------------------------------
-  async function saveSubmissionToFirestore(payload) {
-    try {
-      const fb = await getFirebase();
-      await fb.ensureVisitorAuth();
-      await fb.addDoc(fb.collection(fb.db, 'submissions'), {
-        ...payload,
-        createdAt: fb.serverTimestamp()
-      });
-      return { ok: true };
-    } catch (err) {
-      console.error('Firestore form submission error:', err);
-      return { ok: false, error: err };
-    }
-  }
-
-  window.handleQuickSignup = async function (event, source) {
-    event.preventDefault();
-    const form = event.target;
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const firstName = (form.firstName && form.firstName.value.trim()) || 'friend';
-    const payload = {
-      formType: 'Quick Signup',
-      source: source || 'Website',
-      firstName: firstName,
-      email: (form.email && form.email.value.trim()) || '',
-      zip: (form.zip && form.zip.value.trim()) || '',
-      phone: (form.phone && form.phone.value.trim()) || ''
-    };
-    if (submitBtn) submitBtn.disabled = true;
-    const result = await saveSubmissionToFirestore(payload);
-    if (submitBtn) submitBtn.disabled = false;
-
-    if (result.ok) {
-      window.showToast('Thanks for joining Rylee for Mayor, ' + firstName + '! You are officially on the list.');
-      form.reset();
-    } else {
-      window.showToast('Could not submit right now. Make sure Anonymous Auth is enabled in Firebase Authentication.');
-    }
-  };
-
-  window.handleVolunteerForm = async function (event) {
-    event.preventDefault();
-    const form = event.target;
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const firstName = (form.firstName && form.firstName.value.trim()) || 'neighbor';
-    const roles = Array.from(form.querySelectorAll('input[name="roles"]:checked')).map(cb => cb.value);
-    const payload = {
-      formType: 'Volunteer',
-      firstName: firstName,
-      lastName: (form.lastName && form.lastName.value.trim()) || '',
-      email: (form.email && form.email.value.trim()) || '',
-      phone: (form.phone && form.phone.value.trim()) || '',
-      zip: (form.zip && form.zip.value.trim()) || '',
-      roles: roles
-    };
-    if (submitBtn) submitBtn.disabled = true;
-    const result = await saveSubmissionToFirestore(payload);
-    if (submitBtn) submitBtn.disabled = false;
-
-    if (result.ok) {
-      window.showToast('Welcome to Team Rylee, ' + firstName + '! Our organizing team received your signup.');
-      form.reset();
-    } else {
-      window.showToast('Could not submit right now. Make sure Anonymous Auth is enabled in Firebase Authentication.');
-    }
-  };
-
-  window.handleIdeaForm = async function (event) {
-    event.preventDefault();
-    const form = event.target;
-    const submitBtn = form.querySelector('button[type="submit"]');
-    const name = (form.name && form.name.value.trim()) || 'neighbor';
-    const payload = {
-      formType: 'Priority Idea',
-      name: name,
-      email: (form.email && form.email.value.trim()) || '',
-      topic: (form.topic && form.topic.value) || 'Other',
-      message: (form.message && form.message.value.trim()) || ''
-    };
-    if (submitBtn) submitBtn.disabled = true;
-    const result = await saveSubmissionToFirestore(payload);
-    if (submitBtn) submitBtn.disabled = false;
-
-    if (result.ok) {
-      window.showToast('Thank you, ' + name + '! Your priority idea for Moreno Valley has been sent to Rylee\'s team.');
-      form.reset();
-    } else {
-      window.showToast('Could not submit right now. Make sure Anonymous Auth is enabled in Firebase Authentication.');
-    }
-  };
-
-  window.copyCampaignLink = function () {
-    const url = window.location.origin && window.location.origin !== 'null'
-      ? window.location.origin
-      : 'https://voterylee.com';
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url)
-        .then(() => window.showToast('Campaign link copied! Share it with your neighbors.'))
-        .catch(() => window.showToast('Share our campaign at voterylee.com!'));
-    } else {
-      window.showToast('Share our campaign at voterylee.com!');
-    }
-  };
-
-  // ---------------------------------------------------------------------------
-  // 4. Donate Page & ActBlue Express Lane Controls
-  // ---------------------------------------------------------------------------
-  function updateDonateButton() {
-    const btn = document.getElementById('donate-submit-btn');
-    if (!btn) return;
-    const freqLabel = donateState.frequency === 'monthly' ? '/mo' : '';
-    const amountDisplay = donateState.amount && donateState.amount > 0 ? '$' + donateState.amount + freqLabel : '';
-    btn.innerHTML = amountDisplay
-      ? 'Contribute ' + amountDisplay + ' via ActBlue &rarr;'
-      : 'Contribute Custom Amount via ActBlue &rarr;';
-  }
-
   window.donateWithActBlue = function (event, amount, refcode, useExpressLane) {
-    const numAmount = amount ? Number(amount) : 0;
-    const freq = document.getElementById('donate-submit-btn') ? donateState.frequency : 'once';
-    const express = useExpressLane !== false && numAmount > 0;
-    const url = buildActBlueUrl(numAmount, freq, refcode || 'website', express);
-
+    const url = buildActBlueUrl(amount, 'once', refcode, useExpressLane);
     if (url) {
       if (event) event.preventDefault();
       window.open(url, '_blank', 'noopener,noreferrer');
-      return;
-    }
-
-    // If ActBlue URL is not configured yet in the Admin Portal:
-    if (document.getElementById('donate-submit-btn')) {
-      if (event) event.preventDefault();
-      const label = numAmount > 0 ? '$' + numAmount + (freq === 'monthly' ? '/mo' : '') : 'your contribution';
-      window.showToast('ActBlue Express ready for ' + label + '! Add your official ActBlue URL in the Admin Portal under Site Settings.');
     }
   };
+
+  function updateDonateButtonLabel() {
+    const btn = document.getElementById('donate-submit-btn');
+    if (!btn) return;
+    const freqText = donateState.frequency === 'monthly' ? ' Monthly' : '';
+    btn.textContent = donateState.amount > 0
+      ? 'Contribute $' + donateState.amount + freqText + ' via ActBlue \u2192'
+      : 'Contribute Custom Amount' + freqText + ' via ActBlue \u2192';
+  }
+
+  function highlightPresetAmount(amount) {
+    document.querySelectorAll('.donate-amt-btn').forEach(btn => {
+      const active = Number(btn.dataset.amount) === Number(amount);
+      btn.classList.toggle('bg-campaignYellow', active);
+      btn.classList.toggle('bg-white', !active);
+    });
+  }
 
   window.setDonateFrequency = function (freq) {
     donateState.frequency = freq === 'monthly' ? 'monthly' : 'once';
@@ -290,251 +297,152 @@
       onceBtn.classList.toggle('bg-navy', isOnce);
       onceBtn.classList.toggle('text-campaignYellow', isOnce);
       onceBtn.classList.toggle('text-navy', !isOnce);
-
       monthlyBtn.classList.toggle('bg-navy', !isOnce);
       monthlyBtn.classList.toggle('text-campaignYellow', !isOnce);
       monthlyBtn.classList.toggle('text-navy', isOnce);
     }
-    updateDonateButton();
+    updateDonateButtonLabel();
   };
 
   window.selectDonateAmount = function (amount) {
-    const num = Number(amount);
-    donateState.amount = num;
+    donateState.amount = Number(amount) || 0;
     const customInput = document.getElementById('custom-donate-input');
     if (customInput) customInput.value = '';
+    highlightPresetAmount(donateState.amount);
+    updateDonateButtonLabel();
 
-    document.querySelectorAll('.donate-amt-btn').forEach(btn => {
-      const isSelected = Number(btn.dataset.amount) === donateState.amount;
-      btn.classList.toggle('bg-campaignYellow', isSelected);
-      btn.classList.toggle('bg-white', !isSelected);
-    });
-    updateDonateButton();
-
-    // Immediately launch ActBlue Express Lane for the clicked preset amount
-    const ref = 'donate_page_' + (donateState.frequency === 'monthly' ? 'monthly_' : '') + num;
-    window.donateWithActBlue(null, num, ref, true);
+    const url = buildActBlueUrl(donateState.amount, donateState.frequency, 'donate_page_' + donateState.amount, true);
+    if (url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } else {
+      window.showToast('Selected $' + donateState.amount + '. Add your ActBlue URL in the Admin Portal under Site Settings.');
+    }
   };
 
   window.handleCustomAmountInput = function (val) {
-    const num = parseInt(val, 10);
-    donateState.amount = isNaN(num) ? 0 : num;
-    document.querySelectorAll('.donate-amt-btn').forEach(btn => {
-      btn.classList.remove('bg-campaignYellow');
-      btn.classList.add('bg-white');
-    });
-    updateDonateButton();
+    const num = parseFloat(val);
+    donateState.amount = !isNaN(num) && num > 0 ? num : 0;
+    highlightPresetAmount(0);
+    updateDonateButtonLabel();
   };
 
   window.proceedToDonation = function () {
     const customInput = document.getElementById('custom-donate-input');
-    const customVal = customInput ? parseInt(customInput.value, 10) : 0;
-    const amountToUse = (!isNaN(customVal) && customVal > 0) ? customVal : donateState.amount;
-
-    const ref = 'donate_page_' + (donateState.frequency === 'monthly' ? 'monthly_' : '') + (amountToUse > 0 ? amountToUse : 'other');
-    const useExpress = amountToUse > 0 && (!customVal || customVal <= 0);
-    window.donateWithActBlue(null, amountToUse, ref, useExpress);
+    const customVal = customInput ? parseFloat(customInput.value) : NaN;
+    const amount = !isNaN(customVal) && customVal > 0 ? customVal : donateState.amount;
+    const url = buildActBlueUrl(amount, donateState.frequency, 'donate_page_submit', false);
+    if (url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    } else {
+      window.showToast('Online fundraising link is being finalized. Add your ActBlue URL in the Admin Portal.');
+    }
   };
 
   function initDonateFromUrl() {
     if (!document.getElementById('donate-submit-btn')) return;
     const params = new URLSearchParams(window.location.search);
-    const amountParam = parseInt(params.get('amount'), 10);
-    if (!isNaN(amountParam) && amountParam > 0) {
-      donateState.amount = amountParam;
-      const presetMatch = document.querySelector('.donate-amt-btn[data-amount="' + amountParam + '"]');
+    const amtParam = Number(params.get('amount'));
+    if (amtParam > 0) {
+      donateState.amount = amtParam;
+      const presetMatch = document.querySelector('.donate-amt-btn[data-amount="' + amtParam + '"]');
       if (presetMatch) {
-        document.querySelectorAll('.donate-amt-btn').forEach(btn => {
-          const isSelected = Number(btn.dataset.amount) === amountParam;
-          btn.classList.toggle('bg-campaignYellow', isSelected);
-          btn.classList.toggle('bg-white', !isSelected);
-        });
+        highlightPresetAmount(amtParam);
       } else {
         const customInput = document.getElementById('custom-donate-input');
-        if (customInput) customInput.value = amountParam;
+        if (customInput) customInput.value = String(amtParam);
       }
+    } else {
+      highlightPresetAmount(28);
     }
-    updateDonateButton();
+    updateDonateButtonLabel();
   }
 
   // ---------------------------------------------------------------------------
-  // 5. Newsroom Cards & Article Modal
+  // 4. Visitor Form Submissions -> Firebase Firestore (submissions collection)
   // ---------------------------------------------------------------------------
-  function ensureArticleModal() {
-    if (document.getElementById('cms-article-modal')) return;
-    const modal = document.createElement('div');
-    modal.id = 'cms-article-modal';
-    modal.className = 'fixed inset-0 z-50 hidden bg-navy-deep/80 backdrop-blur-sm flex items-center justify-center p-4';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
-    modal.innerHTML = `
-      <div class="bg-ivory text-navy rounded-2xl border-2 border-campaignYellow shadow-editorial-yellow max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-        <div id="cms-modal-image-wrap" class="hidden border-b-2 border-navy">
-          <img id="cms-modal-image" src="" alt="" class="w-full max-h-72 object-cover" />
-        </div>
-        <div class="p-6 sm:p-8 space-y-4">
-          <div class="flex items-center justify-between gap-4">
-            <span id="cms-modal-category" class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-wider"></span>
-            <button type="button" onclick="window.closeCmsArticle()" aria-label="Close update" class="p-2 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-ivory transition-colors">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-            </button>
-          </div>
-          <p id="cms-modal-date" class="font-heading font-bold text-xs uppercase tracking-wider text-navy/60"></p>
-          <h2 id="cms-modal-title" class="font-display-campaign text-3xl sm:text-4xl text-navy leading-tight"></h2>
-          <div id="cms-modal-body" class="text-base text-navy/90 leading-relaxed space-y-3"></div>
-          <div id="cms-modal-link-wrap" class="pt-2 hidden">
-            <a id="cms-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-editorial inline-flex items-center px-5 py-3 rounded-lg bg-navy text-campaignYellow font-heading font-extrabold text-xs uppercase tracking-wider">
-              Open Link &nearr;
-            </a>
-          </div>
-        </div>
-      </div>
-    `;
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) window.closeCmsArticle();
-    });
-    document.body.appendChild(modal);
-  }
-
-  window.openCmsArticle = function (index) {
-    const post = cmsPosts[index];
-    if (!post) return;
-    ensureArticleModal();
-    document.getElementById('cms-modal-category').textContent = post.category || 'Update';
-    document.getElementById('cms-modal-date').textContent = post.date || '';
-    document.getElementById('cms-modal-title').textContent = post.title || '';
-
-    const bodyText = (post.body && post.body.trim()) ? post.body : (post.excerpt || '');
-    const paragraphs = bodyText.split(/\n+/).filter(Boolean).map(p => `<p>${escapeHtml(p)}</p>`).join('');
-    document.getElementById('cms-modal-body').innerHTML = paragraphs;
-
-    const imgWrap = document.getElementById('cms-modal-image-wrap');
-    const imgEl = document.getElementById('cms-modal-image');
-    if (post.image && post.image.trim() !== '') {
-      imgEl.src = post.image;
-      imgEl.alt = post.title || 'Campaign update photo';
-      imgWrap.classList.remove('hidden');
-    } else {
-      imgWrap.classList.add('hidden');
+  async function saveSubmission(payload, form, successMsg) {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn ? submitBtn.textContent : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
     }
-
-    const linkWrap = document.getElementById('cms-modal-link-wrap');
-    const linkEl = document.getElementById('cms-modal-link');
-    if (post.linkUrl && post.linkUrl.trim() !== '') {
-      linkEl.href = post.linkUrl.trim();
-      linkWrap.classList.remove('hidden');
-    } else {
-      linkWrap.classList.add('hidden');
-    }
-
-    document.getElementById('cms-article-modal').classList.remove('hidden');
-  };
-
-  window.closeCmsArticle = function () {
-    const modal = document.getElementById('cms-article-modal');
-    if (modal) modal.classList.add('hidden');
-  };
-
-  function buildPostCard(item, index) {
-    const hasImg = item.image && item.image.trim() !== '';
-    const canEditNewsPhoto = isAdminSignedIn && Boolean(item.id);
-    const editAttrs = canEditNewsPhoto
-      ? ` data-cms-news-photo="${index}" onclick="window.openNewsPhotoEditor(${index})" role="button" tabindex="0" title="Click to edit photo"`
-      : '';
-    const editOverlay = canEditNewsPhoto
-      ? `<div class="admin-photo-overlay absolute inset-0 bg-navy/60 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
-           <span class="px-3.5 py-2 rounded-lg bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-wider shadow-md">Click to Edit Photo</span>
-         </div>`
-      : '';
-
-    const mediaHtml = hasImg
-      ? `<div${editAttrs} class="h-48 relative border-b-2 border-navy overflow-hidden bg-navy ${canEditNewsPhoto ? 'cursor-pointer' : ''}">
-           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" />
-           <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-[11px] uppercase tracking-wider shadow-sm">${escapeHtml(item.category)}</span>
-           ${editOverlay}
-         </div>`
-      : `<div${editAttrs} class="h-44 relative bg-navy photo-placeholder-grid p-5 flex flex-col justify-between border-b-2 border-navy ${canEditNewsPhoto ? 'cursor-pointer' : ''}">
-           <div class="flex items-center justify-between">
-             <span class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-[11px] uppercase tracking-wider">${escapeHtml(item.category)}</span>
-           </div>
-           <p class="text-xs text-ivory/70 font-medium">${canEditNewsPhoto ? 'Click here to add a photo URL' : 'Add a photo URL anytime in the Admin Portal'}</p>
-           ${editOverlay}
-         </div>`;
-
-    return `
-      <article class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm overflow-hidden flex flex-col justify-between">
-        <div>
-          ${mediaHtml}
-          <div class="p-6">
-            <p class="font-heading font-bold text-xs uppercase tracking-wider text-navy/60 mb-2">${escapeHtml(item.date)}</p>
-            <h3 class="font-display-campaign text-2xl sm:text-3xl text-navy mb-3 leading-tight">${escapeHtml(item.title)}</h3>
-            <p class="text-sm text-navy/85 leading-relaxed">${escapeHtml(item.excerpt)}</p>
-          </div>
-        </div>
-        <div class="px-6 pb-6 pt-2">
-          <button type="button" onclick="window.openCmsArticle(${index})" class="font-heading font-extrabold text-xs uppercase tracking-wider text-navy hover:text-navy-light inline-flex items-center gap-1">Read Update &rarr;</button>
-        </div>
-      </article>
-    `;
-  }
-
-  function renderNewsGrids() {
-    const homeGrid = document.getElementById('home-updates-grid');
-    if (homeGrid && cmsPosts.length > 0) {
-      homeGrid.innerHTML = cmsPosts.slice(0, 3).map((item, idx) => buildPostCard(item, idx)).join('');
-    }
-
-    const newsGrid = document.getElementById('news-page-grid');
-    if (newsGrid && cmsPosts.length > 0) {
-      const filtered = cmsPosts
-        .map((item, idx) => ({ item, idx }))
-        .filter(entry => activeNewsCategory === 'All' || entry.item.category === activeNewsCategory);
-
-      if (filtered.length === 0) {
-        newsGrid.innerHTML = `<p class="col-span-full text-navy/75 font-medium py-8">No updates in this category yet.</p>`;
-      } else {
-        newsGrid.innerHTML = filtered.map(entry => buildPostCard(entry.item, entry.idx)).join('');
+    try {
+      const fb = await getFirebase();
+      const user = await fb.ensureVisitorAuth();
+      if (!user) {
+        throw new Error('Enable Anonymous sign-in in Firebase Console -> Authentication -> Sign-in method.');
+      }
+      await fb.addDoc(fb.collection(fb.db, 'submissions'), {
+        ...payload,
+        createdAt: fb.serverTimestamp()
+      });
+      form.reset();
+      window.showToast(successMsg);
+    } catch (err) {
+      console.error('Form submission error:', err);
+      window.showToast('Could not submit form: ' + (err.message || 'Please try again.'));
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
       }
     }
   }
 
-  window.filterNews = function (category) {
-    activeNewsCategory = category;
-    document.querySelectorAll('.news-filter-btn').forEach(btn => {
-      const isActive = btn.dataset.newsFilter === category;
-      btn.classList.toggle('bg-navy', isActive);
-      btn.classList.toggle('text-campaignYellow', isActive);
-      btn.classList.toggle('bg-white', !isActive);
-      btn.classList.toggle('text-navy', !isActive);
-    });
-    renderNewsGrids();
+  window.handleQuickSignup = function (event, source) {
+    event.preventDefault();
+    const form = event.target;
+    const fd = new FormData(form);
+    saveSubmission({
+      formType: 'Quick Signup (' + (source || 'Website') + ')',
+      firstName: (fd.get('firstName') || '').trim(),
+      email: (fd.get('email') || '').trim(),
+      zip: (fd.get('zip') || '').trim(),
+      phone: (fd.get('phone') || '').trim()
+    }, form, 'Welcome to Team Rylee! You are signed up for campaign updates.');
+  };
+
+  window.handleVolunteerForm = function (event) {
+    event.preventDefault();
+    const form = event.target;
+    const fd = new FormData(form);
+    saveSubmission({
+      formType: 'Volunteer',
+      firstName: (fd.get('firstName') || '').trim(),
+      lastName: (fd.get('lastName') || '').trim(),
+      email: (fd.get('email') || '').trim(),
+      phone: (fd.get('phone') || '').trim(),
+      zip: (fd.get('zip') || '').trim(),
+      roles: fd.getAll('roles')
+    }, form, 'Thank you for stepping up! Team Rylee will reach out soon.');
+  };
+
+  window.handleIdeaForm = function (event) {
+    event.preventDefault();
+    const form = event.target;
+    const fd = new FormData(form);
+    saveSubmission({
+      formType: 'Priority Idea',
+      name: (fd.get('name') || '').trim(),
+      email: (fd.get('email') || '').trim(),
+      topic: (fd.get('topic') || '').trim(),
+      message: (fd.get('message') || '').trim()
+    }, form, 'Thank you for sharing your priority for Moreno Valley!');
   };
 
   // ---------------------------------------------------------------------------
-  // 6. Firebase Firestore Live Settings & News Loader
+  // 5. Apply Live Firestore Site Settings
   // ---------------------------------------------------------------------------
-  function renderCmsPhotoSlot(slotKey, url) {
-    const box = document.querySelector('[data-cms-photo="' + slotKey + '"]');
+  function renderPhotoSlot(selector, url, altText, placeholderHtml) {
+    const box = document.querySelector(selector);
     if (!box) return;
-
-    if (!box.dataset.defaultHtml) {
-      box.dataset.defaultHtml = box.innerHTML;
-    }
-
-    const cleanUrl = (url || '').trim();
-    if (cleanUrl) {
-      const altText = slotKey === 'hero'
-        ? 'Rylee Peak in Moreno Valley'
-        : 'Rylee Peak with Moreno Valley residents';
-      box.innerHTML = `<img src="${escapeHtml(cleanUrl)}" alt="${altText}" class="w-full h-full object-cover" />`;
+    if (url && url.trim() !== '') {
+      box.innerHTML = `<img src="${escapeHtml(url.trim())}" alt="${escapeHtml(altText)}" class="w-full h-full object-cover" />`;
       box.classList.remove('p-6', 'photo-placeholder-grid');
-    } else {
-      box.innerHTML = box.dataset.defaultHtml;
+    } else if (placeholderHtml) {
+      box.innerHTML = placeholderHtml;
       box.classList.add('p-6', 'photo-placeholder-grid');
-    }
-
-    if (isAdminSignedIn) {
-      attachSlotPhotoEditor(box, slotKey);
     }
   }
 
@@ -590,275 +498,676 @@
       });
     }
 
-    if ('heroPhoto' in settings) {
-      renderCmsPhotoSlot('hero', settings.heroPhoto);
+    if (settings.heroPhoto && settings.heroPhoto.trim() !== '') {
+      renderPhotoSlot('[data-cms-photo="hero"]', settings.heroPhoto, 'Rylee Peak in Moreno Valley');
     }
 
-    if ('meetRyleePhoto' in settings) {
-      renderCmsPhotoSlot('meet-rylee', settings.meetRyleePhoto);
+    if (settings.meetRyleePhoto && settings.meetRyleePhoto.trim() !== '') {
+      renderPhotoSlot('[data-cms-photo="meet-rylee"]', settings.meetRyleePhoto, 'Rylee Peak with Moreno Valley residents');
     }
+
+    if (isAdminSignedIn) enableAdminPhotoEditing();
   }
 
   // ---------------------------------------------------------------------------
-  // 7. On-Site Admin Click-to-Edit Photo Mode
+  // 6. Newsroom Rendering & Article Modal
   // ---------------------------------------------------------------------------
-  function ensurePhotoEditorModal() {
-    if (document.getElementById('admin-photo-modal')) return;
+  function ensureArticleModal() {
+    if (document.getElementById('cms-article-modal')) return;
     const modal = document.createElement('div');
-    modal.id = 'admin-photo-modal';
+    modal.id = 'cms-article-modal';
     modal.className = 'fixed inset-0 z-50 hidden bg-navy-deep/80 backdrop-blur-sm flex items-center justify-center p-4';
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
     modal.innerHTML = `
-      <div class="bg-ivory text-navy rounded-2xl border-2 border-campaignYellow shadow-editorial-yellow max-w-lg w-full p-6 sm:p-7 space-y-4">
-        <div class="flex items-start justify-between gap-4">
+      <div class="bg-ivory text-navy rounded-2xl border-2 border-campaignYellow shadow-editorial-yellow max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div id="cms-modal-image-wrap" class="hidden border-b-2 border-navy">
+          <img id="cms-modal-image" src="" alt="" class="w-full max-h-72 object-cover" />
+        </div>
+        <div class="p-6 sm:p-8 space-y-4">
+          <div class="flex items-center justify-between gap-4">
+            <span id="cms-modal-category" class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-wider"></span>
+            <button type="button" onclick="window.closeCmsArticle()" aria-label="Close update" class="p-2 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-ivory transition-colors">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <p id="cms-modal-date" class="font-heading font-bold text-xs uppercase tracking-wider text-navy/60"></p>
+          <h2 id="cms-modal-title" class="font-display-campaign text-3xl sm:text-4xl text-navy leading-tight"></h2>
+          <div id="cms-modal-body" class="text-base text-navy/90 leading-relaxed space-y-3"></div>
+          <div id="cms-modal-link-wrap" class="pt-2 hidden">
+            <a id="cms-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-editorial inline-flex items-center px-5 py-3 rounded-lg bg-navy text-campaignYellow font-heading font-extrabold text-xs uppercase tracking-wider">
+              Open Link &nearr;
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) window.closeCmsArticle();
+    });
+    document.body.appendChild(modal);
+  }
+
+  window.openCmsArticle = function (index) {
+    const post = cmsPosts[index];
+    if (!post) return;
+    ensureArticleModal();
+    document.getElementById('cms-modal-category').textContent = post.category || 'Update';
+    document.getElementById('cms-modal-date').textContent = post.date || '';
+    document.getElementById('cms-modal-title').textContent = post.title || '';
+
+    const bodyText = (post.body && post.body.trim()) ? post.body : (post.excerpt || '');
+    document.getElementById('cms-modal-body').innerHTML = bodyText
+      .split(/\n+/).filter(Boolean).map(p => `<p>${escapeHtml(p)}</p>`).join('');
+
+    const imgWrap = document.getElementById('cms-modal-image-wrap');
+    const imgEl = document.getElementById('cms-modal-image');
+    if (post.image && post.image.trim() !== '') {
+      imgEl.src = post.image;
+      imgEl.alt = post.title || 'Campaign update photo';
+      imgWrap.classList.remove('hidden');
+    } else {
+      imgWrap.classList.add('hidden');
+    }
+
+    const linkWrap = document.getElementById('cms-modal-link-wrap');
+    const linkEl = document.getElementById('cms-modal-link');
+    if (post.linkUrl && post.linkUrl.trim() !== '') {
+      linkEl.href = post.linkUrl.trim();
+      linkWrap.classList.remove('hidden');
+    } else {
+      linkWrap.classList.add('hidden');
+    }
+
+    document.getElementById('cms-article-modal').classList.remove('hidden');
+  };
+
+  window.closeCmsArticle = function () {
+    const modal = document.getElementById('cms-article-modal');
+    if (modal) modal.classList.add('hidden');
+  };
+
+  function buildPostCard(item, index) {
+    const hasImg = item.image && item.image.trim() !== '';
+    const postAttr = item.id ? `data-cms-news-photo="${escapeHtml(item.id)}" data-cms-news-idx="${index}"` : '';
+    const mediaHtml = hasImg
+      ? `<div ${postAttr} class="h-48 relative border-b-2 border-navy overflow-hidden bg-navy">
+           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" />
+           <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-[11px] uppercase tracking-wider shadow-sm">${escapeHtml(item.category)}</span>
+         </div>`
+      : `<div ${postAttr} class="h-44 relative bg-navy photo-placeholder-grid p-5 flex flex-col justify-between border-b-2 border-navy">
+           <div class="flex items-center justify-between">
+             <span class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-[11px] uppercase tracking-wider">${escapeHtml(item.category)}</span>
+           </div>
+           <p class="text-xs text-ivory/70 font-medium">Add a photo anytime in Admin Portal</p>
+         </div>`;
+
+    return `
+      <article class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm overflow-hidden flex flex-col justify-between">
+        <div>
+          ${mediaHtml}
+          <div class="p-6">
+            <p class="font-heading font-bold text-xs uppercase tracking-wider text-navy/60 mb-2">${escapeHtml(item.date)}</p>
+            <h3 class="font-display-campaign text-2xl sm:text-3xl text-navy mb-3 leading-tight">${escapeHtml(item.title)}</h3>
+            <p class="text-sm text-navy/85 leading-relaxed">${escapeHtml(item.excerpt)}</p>
+          </div>
+        </div>
+        <div class="px-6 pb-6 pt-2">
+          <button type="button" onclick="window.openCmsArticle(${index})" class="font-heading font-extrabold text-xs uppercase tracking-wider text-navy hover:text-navy-light inline-flex items-center gap-1">Read Update &rarr;</button>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderNewsGrids() {
+    const homeGrid = document.getElementById('home-updates-grid');
+    if (homeGrid && cmsPosts.length > 0) {
+      homeGrid.innerHTML = cmsPosts.slice(0, 3).map((item, idx) => buildPostCard(item, idx)).join('');
+    }
+
+    const newsGrid = document.getElementById('news-page-grid');
+    if (newsGrid && cmsPosts.length > 0) {
+      const filtered = cmsPosts
+        .map((item, idx) => ({ item, idx }))
+        .filter(entry => activeNewsCategory === 'All' || entry.item.category === activeNewsCategory);
+
+      newsGrid.innerHTML = filtered.length === 0
+        ? '<p class="col-span-full text-navy/75 font-medium py-8">No updates in this category yet.</p>'
+        : filtered.map(entry => buildPostCard(entry.item, entry.idx)).join('');
+    }
+
+    if (isAdminSignedIn) enableAdminPhotoEditing();
+  }
+
+  window.filterNews = function (category) {
+    activeNewsCategory = category;
+    document.querySelectorAll('.news-filter-btn').forEach(btn => {
+      const isActive = btn.dataset.newsFilter === category;
+      btn.classList.toggle('bg-navy', isActive);
+      btn.classList.toggle('text-campaignYellow', isActive);
+      btn.classList.toggle('bg-white', !isActive);
+      btn.classList.toggle('text-navy', !isActive);
+    });
+    renderNewsGrids();
+  };
+
+  // ---------------------------------------------------------------------------
+  // 7. On-Site Click-to-Edit Photos (Active Only When Signed In as Admin)
+  // ---------------------------------------------------------------------------
+  function ensurePhotoEditorModal() {
+    if (document.getElementById('admin-photo-editor-modal')) return;
+    const modal = document.createElement('div');
+    modal.id = 'admin-photo-editor-modal';
+    modal.className = 'fixed inset-0 z-50 hidden bg-navy-deep/80 backdrop-blur-sm flex items-center justify-center p-4';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.innerHTML = `
+      <div class="bg-ivory text-navy rounded-2xl border-2 border-campaignYellow shadow-editorial-yellow max-w-lg w-full p-6 space-y-4">
+        <div class="flex items-center justify-between gap-3">
           <div>
-            <span class="px-2.5 py-0.5 rounded bg-campaignYellow text-navy font-heading text-[11px] uppercase tracking-wider">Quick Photo Edit</span>
-            <h2 id="photo-modal-label" class="font-display-campaign text-3xl text-navy mt-1">Edit Photo</h2>
+            <span class="px-2 py-0.5 rounded bg-campaignYellow text-navy font-heading text-[10px] uppercase tracking-wider">Admin Edit</span>
+            <h3 id="photo-editor-title" class="font-display-campaign text-3xl text-navy mt-1">Edit Photo</h3>
           </div>
           <button type="button" onclick="window.closePhotoEditor()" aria-label="Close photo editor" class="p-2 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-ivory transition-colors">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
 
-        <div id="photo-modal-preview-wrap" class="rounded-xl border-2 border-navy bg-navy/10 h-52 overflow-hidden flex items-center justify-center">
-          <img id="photo-modal-preview" src="" alt="Preview" class="hidden w-full h-full object-cover" />
-          <p id="photo-modal-preview-empty" class="text-xs text-navy/65 px-4 text-center">Paste an image URL below to preview it here.</p>
+        <div id="photo-editor-preview-wrap" class="hidden rounded-xl overflow-hidden border-2 border-navy bg-navy max-h-56">
+          <img id="photo-editor-preview" src="" alt="Preview" class="w-full max-h-56 object-cover" />
         </div>
 
-        <form id="admin-photo-form" class="space-y-4">
+        <form id="photo-editor-form" class="space-y-4">
           <div>
-            <label for="photo-modal-url" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Image URL</label>
-            <input id="photo-modal-url" type="text" placeholder="https://... or assets/photo.jpg" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-white text-navy text-sm" />
-            <p class="text-[11px] text-navy/65 mt-1">Only the image URL text is saved in Firestore.</p>
+            <label for="photo-editor-url" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Image URL</label>
+            <input id="photo-editor-url" type="text" placeholder="https://... or assets/photo.jpg" class="w-full px-4 py-2.5 rounded-xl border-2 border-navy bg-white text-navy text-sm" />
+            <p class="text-[11px] text-navy/65 mt-1">Paste any hosted image URL or relative path in your repo.</p>
           </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <button type="button" id="photo-modal-remove-btn" class="px-3.5 py-2.5 rounded-lg border-2 border-navy/35 text-navy/80 hover:border-navy hover:text-navy font-heading text-xs uppercase tracking-wider transition-colors">
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button type="button" id="photo-editor-remove" class="px-4 py-2.5 rounded-xl border-2 border-navy/35 text-navy/75 hover:border-navy hover:text-navy font-heading text-xs uppercase tracking-wider">
               Remove Photo
             </button>
-            <div class="flex items-center gap-2.5">
-              <button type="button" onclick="window.closePhotoEditor()" class="px-4 py-2.5 rounded-lg border-2 border-navy text-navy font-heading text-xs uppercase tracking-wider">
-                Cancel
-              </button>
-              <button type="submit" id="photo-modal-save-btn" class="btn-editorial px-5 py-2.5 rounded-lg bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading text-xs uppercase tracking-wider">
-                Save Photo
-              </button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="window.closePhotoEditor()" class="px-4 py-2.5 rounded-xl border-2 border-navy text-navy font-heading text-xs uppercase tracking-wider">Cancel</button>
+              <button type="submit" id="photo-editor-save-btn" class="btn-editorial px-5 py-2.5 rounded-xl bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading text-xs uppercase tracking-wider">Save Photo</button>
             </div>
           </div>
         </form>
       </div>
     `;
 
-    modal.addEventListener('click', function (e) {
+    modal.addEventListener('click', e => {
       if (e.target === modal) window.closePhotoEditor();
     });
-
     document.body.appendChild(modal);
 
-    const urlInput = document.getElementById('photo-modal-url');
-    urlInput.addEventListener('input', function () {
-      updatePhotoModalPreview(urlInput.value.trim());
-    });
+    const urlInput = document.getElementById('photo-editor-url');
+    const previewWrap = document.getElementById('photo-editor-preview-wrap');
+    const previewImg = document.getElementById('photo-editor-preview');
 
-    document.getElementById('admin-photo-form').addEventListener('submit', async function (e) {
-      e.preventDefault();
-      if (!activePhotoEditorSave) return;
-      const btn = document.getElementById('photo-modal-save-btn');
-      btn.disabled = true;
-      btn.textContent = 'Saving...';
-      try {
-        await activePhotoEditorSave(urlInput.value.trim());
-        window.closePhotoEditor();
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Save Photo';
+    urlInput.addEventListener('input', () => {
+      const val = urlInput.value.trim();
+      if (val) {
+        previewImg.src = val;
+        previewWrap.classList.remove('hidden');
+      } else {
+        previewWrap.classList.add('hidden');
       }
     });
 
-    document.getElementById('photo-modal-remove-btn').addEventListener('click', async function () {
-      if (!activePhotoEditorSave) return;
-      const btn = document.getElementById('photo-modal-remove-btn');
-      btn.disabled = true;
-      try {
+    document.getElementById('photo-editor-remove').addEventListener('click', async () => {
+      if (typeof activePhotoEditorSave === 'function') {
         await activePhotoEditorSave('');
-        window.closePhotoEditor();
-      } finally {
-        btn.disabled = false;
+      }
+    });
+
+    document.getElementById('photo-editor-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      if (typeof activePhotoEditorSave === 'function') {
+        await activePhotoEditorSave(urlInput.value.trim());
       }
     });
   }
 
-  function updatePhotoModalPreview(url) {
-    const img = document.getElementById('photo-modal-preview');
-    const empty = document.getElementById('photo-modal-preview-empty');
-    if (!img || !empty) return;
-    if (!url) {
-      img.classList.add('hidden');
-      img.removeAttribute('src');
-      empty.textContent = 'Paste an image URL below to preview it here.';
-      empty.classList.remove('hidden');
-      return;
-    }
-    img.onload = function () {
-      img.classList.remove('hidden');
-      empty.classList.add('hidden');
-    };
-    img.onerror = function () {
-      img.classList.add('hidden');
-      empty.textContent = 'Could not load preview for that URL yet. Double-check the link.';
-      empty.classList.remove('hidden');
-    };
-    img.src = url;
-  }
-
-  function openPhotoEditor(label, currentUrl, onSave) {
+  window.openPhotoEditor = function (title, currentUrl, onSave) {
     ensurePhotoEditorModal();
+    document.getElementById('photo-editor-title').textContent = title;
+    const urlInput = document.getElementById('photo-editor-url');
+    const previewWrap = document.getElementById('photo-editor-preview-wrap');
+    const previewImg = document.getElementById('photo-editor-preview');
+    urlInput.value = currentUrl || '';
+    if (currentUrl) {
+      previewImg.src = currentUrl;
+      previewWrap.classList.remove('hidden');
+    } else {
+      previewWrap.classList.add('hidden');
+    }
     activePhotoEditorSave = onSave;
-    document.getElementById('photo-modal-label').textContent = label;
-    const input = document.getElementById('photo-modal-url');
-    input.value = currentUrl || '';
-    updatePhotoModalPreview(currentUrl || '');
-    document.getElementById('admin-photo-modal').classList.remove('hidden');
-    setTimeout(() => input.focus(), 50);
-  }
+    document.getElementById('admin-photo-editor-modal').classList.remove('hidden');
+    setTimeout(() => urlInput.focus(), 40);
+  };
 
   window.closePhotoEditor = function () {
-    const modal = document.getElementById('admin-photo-modal');
+    const modal = document.getElementById('admin-photo-editor-modal');
     if (modal) modal.classList.add('hidden');
     activePhotoEditorSave = null;
   };
 
-  function attachSlotPhotoEditor(box, slotKey) {
-    if (!box) return;
-    box.classList.add('relative', 'cursor-pointer', 'group');
+  function attachPhotoEditOverlay(container, label, getCurrentUrl, onSaveUrl) {
+    if (!container) return;
+    container.classList.add('relative', 'group', 'cursor-pointer');
+    const existing = container.querySelector('.admin-photo-edit-overlay');
+    if (existing) existing.remove();
 
-    let overlay = box.querySelector('.admin-photo-overlay');
-    if (!overlay) {
-      overlay = document.createElement('div');
-      overlay.className = 'admin-photo-overlay absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2 p-4 z-10';
-      overlay.innerHTML = `
-        <span class="px-4 py-2 rounded-lg bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-wider shadow-md">
-          Click to Edit Photo
-        </span>
-      `;
-      box.appendChild(overlay);
-    }
-
-    if (!box.dataset.photoEditorBound) {
-      box.dataset.photoEditorBound = '1';
-      box.setAttribute('title', 'Admin Mode: Click to edit this photo');
-      box.addEventListener('click', function (e) {
-        if (!isAdminSignedIn) return;
-        e.preventDefault();
-        const fieldName = slotKey === 'hero' ? 'heroPhoto' : 'meetRyleePhoto';
-        const label = slotKey === 'hero' ? 'Homepage Hero Portrait' : 'Meet Rylee Portrait';
-        openPhotoEditor(label, currentSettings[fieldName] || '', async function (newUrl) {
-          try {
-            const fb = await getFirebase();
-            await fb.setDoc(fb.doc(fb.db, 'site', 'settings'), {
-              [fieldName]: newUrl,
-              updatedAt: fb.serverTimestamp()
-            }, { merge: true });
-            currentSettings[fieldName] = newUrl;
-            renderCmsPhotoSlot(slotKey, newUrl);
-            window.showToast(newUrl ? label + ' updated live!' : label + ' reset to placeholder.');
-          } catch (err) {
-            console.error('Error saving photo:', err);
-            window.showToast('Could not save photo. Make sure your email is listed in Firestore rules.');
-          }
-        });
-      });
-    }
+    const overlay = document.createElement('button');
+    overlay.type = 'button';
+    overlay.className = 'admin-photo-edit-overlay absolute inset-0 z-10 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center p-4';
+    overlay.innerHTML = `<span class="px-4 py-2 rounded-xl bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading text-xs uppercase tracking-wider">Click to Edit Photo</span>`;
+    overlay.addEventListener('click', e => {
+      e.preventDefault();
+      e.stopPropagation();
+      window.openPhotoEditor(label, getCurrentUrl(), onSaveUrl);
+    });
+    container.appendChild(overlay);
   }
 
-  window.openNewsPhotoEditor = function (index) {
-    if (!isAdminSignedIn) return;
-    const post = cmsPosts[index];
-    if (!post || !post.id) return;
-    openPhotoEditor('News Photo: ' + (post.title || 'Update'), post.image || '', async function (newUrl) {
-      try {
-        const fb = await getFirebase();
-        await fb.setDoc(fb.doc(fb.db, 'news', post.id), {
-          image: newUrl,
-          updatedAt: fb.serverTimestamp()
-        }, { merge: true });
-        post.image = newUrl;
-        renderNewsGrids();
-        window.showToast(newUrl ? 'Update photo saved live!' : 'Update photo removed.');
-      } catch (err) {
-        console.error('Error saving news photo:', err);
-        window.showToast('Could not save photo. Make sure your email is listed in Firestore rules.');
-      }
-    });
-  };
-
-  function ensureAdminModePill() {
-    let pill = document.getElementById('admin-mode-pill');
+  function ensureAdminModeBadge() {
+    let badge = document.getElementById('admin-mode-badge');
     if (!isAdminSignedIn) {
-      if (pill) pill.remove();
+      if (badge) badge.remove();
       return;
     }
-    if (pill) return;
-    pill = document.createElement('div');
-    pill.id = 'admin-mode-pill';
-    pill.className = 'fixed bottom-5 left-5 z-40 bg-navy text-ivory border-2 border-campaignYellow shadow-editorial-yellow rounded-xl px-4 py-2.5 flex items-center gap-3 text-xs';
-    pill.innerHTML = `
-      <span class="w-2 h-2 rounded-full bg-campaignYellow shrink-0"></span>
-      <span class="font-heading uppercase tracking-wider">Admin Mode &middot; Click any photo to edit</span>
-      <a href="admin.html" class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading uppercase tracking-wider hover:bg-campaignYellow-hover transition-colors">Admin</a>
-    `;
-    document.body.appendChild(pill);
+    if (!badge) {
+      badge = document.createElement('a');
+      badge.id = 'admin-mode-badge';
+      badge.href = resolveSiteUrl('admin.html');
+      badge.className = 'fixed bottom-5 left-5 z-40 px-3.5 py-2 rounded-xl bg-navy text-campaignYellow border-2 border-campaignYellow shadow-editorial-sm font-heading text-[11px] uppercase tracking-wider flex items-center gap-2 hover:bg-navy-light transition-colors';
+      badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-campaignYellow"></span> Admin Mode &middot; Click Any Photo to Edit';
+      document.body.appendChild(badge);
+    }
   }
 
   function enableAdminPhotoEditing() {
-    ensureAdminModePill();
-    document.querySelectorAll('[data-cms-photo]').forEach(box => {
-      attachSlotPhotoEditor(box, box.getAttribute('data-cms-photo'));
+    ensureAdminModeBadge();
+    if (!isAdminSignedIn) {
+      document.querySelectorAll('.admin-photo-edit-overlay').forEach(el => el.remove());
+      return;
+    }
+
+    const heroBox = document.querySelector('[data-cms-photo="hero"]');
+    if (heroBox) {
+      attachPhotoEditOverlay(heroBox, 'Homepage Hero Photo', () => currentSettings.heroPhoto || '', async newUrl => {
+        try {
+          const fb = await getFirebase();
+          await fb.setDoc(fb.doc(fb.db, 'site', 'settings'), { heroPhoto: newUrl, updatedAt: fb.serverTimestamp() }, { merge: true });
+          currentSettings.heroPhoto = newUrl;
+          window.closePhotoEditor();
+          if (newUrl) {
+            renderPhotoSlot('[data-cms-photo="hero"]', newUrl, 'Rylee Peak in Moreno Valley');
+            enableAdminPhotoEditing();
+          } else {
+            window.location.reload();
+          }
+          window.showToast(newUrl ? 'Homepage Hero photo updated live!' : 'Homepage Hero photo removed.');
+        } catch (err) {
+          window.showToast('Could not save photo: ' + (err.message || 'Check permissions.'));
+        }
+      });
+    }
+
+    const meetBox = document.querySelector('[data-cms-photo="meet-rylee"]');
+    if (meetBox) {
+      attachPhotoEditOverlay(meetBox, 'Meet Rylee Portrait', () => currentSettings.meetRyleePhoto || '', async newUrl => {
+        try {
+          const fb = await getFirebase();
+          await fb.setDoc(fb.doc(fb.db, 'site', 'settings'), { meetRyleePhoto: newUrl, updatedAt: fb.serverTimestamp() }, { merge: true });
+          currentSettings.meetRyleePhoto = newUrl;
+          window.closePhotoEditor();
+          if (newUrl) {
+            renderPhotoSlot('[data-cms-photo="meet-rylee"]', newUrl, 'Rylee Peak with Moreno Valley residents');
+            enableAdminPhotoEditing();
+          } else {
+            window.location.reload();
+          }
+          window.showToast(newUrl ? 'Meet Rylee photo updated live!' : 'Meet Rylee photo removed.');
+        } catch (err) {
+          window.showToast('Could not save photo: ' + (err.message || 'Check permissions.'));
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-cms-news-photo]').forEach(box => {
+      const postId = box.getAttribute('data-cms-news-photo');
+      const idx = Number(box.getAttribute('data-cms-news-idx'));
+      const post = cmsPosts[idx];
+      if (!postId || !post) return;
+      attachPhotoEditOverlay(box, 'News Post Photo', () => post.image || '', async newUrl => {
+        try {
+          const fb = await getFirebase();
+          await fb.setDoc(fb.doc(fb.db, 'news', postId), { image: newUrl, updatedAt: fb.serverTimestamp() }, { merge: true });
+          post.image = newUrl;
+          window.closePhotoEditor();
+          renderNewsGrids();
+          window.showToast(newUrl ? 'News post photo updated live!' : 'News post photo removed.');
+        } catch (err) {
+          window.showToast('Could not save news photo: ' + (err.message || 'Check permissions.'));
+        }
+      });
     });
-    renderNewsGrids();
   }
 
+  // ---------------------------------------------------------------------------
+  // 8. Site-Wide Instant Search (Header Trigger + Command Palette Modal)
+  // ---------------------------------------------------------------------------
+  function injectSearchButtons() {
+    const header = document.querySelector('header');
+    if (!header || document.getElementById('desktop-search-btn')) return;
+
+    const desktopActions = header.querySelector('.hidden.lg\\:flex.items-center.gap-3');
+    if (desktopActions) {
+      const btn = document.createElement('button');
+      btn.id = 'desktop-search-btn';
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Search website');
+      btn.setAttribute('title', 'Search site (Ctrl+K / \u2318K)');
+      btn.className = 'p-2.5 rounded-lg border-2 border-navy/25 text-navy hover:border-navy hover:bg-campaignYellow transition-colors flex items-center gap-1.5';
+      btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" /></svg>`;
+      btn.addEventListener('click', window.openSiteSearch);
+      desktopActions.insertBefore(btn, desktopActions.firstChild);
+    }
+
+    const mobileActions = header.querySelector('.flex.lg\\:hidden.items-center.gap-2');
+    if (mobileActions) {
+      const mBtn = document.createElement('button');
+      mBtn.id = 'mobile-search-btn';
+      mBtn.type = 'button';
+      mBtn.setAttribute('aria-label', 'Search website');
+      mBtn.className = 'p-2.5 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-ivory transition-colors';
+      mBtn.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" /></svg>`;
+      mBtn.addEventListener('click', window.openSiteSearch);
+      mobileActions.insertBefore(mBtn, mobileActions.firstChild);
+    }
+  }
+
+  async function loadSearchDynamicData() {
+    try {
+      const fb = await getFirebase();
+      const tasks = [];
+
+      if (!searchNewsLoaded) {
+        tasks.push((async () => {
+          try {
+            let snap;
+            try {
+              snap = await fb.getDocs(fb.query(fb.collection(fb.db, 'news'), fb.orderBy('createdAt', 'desc')));
+            } catch (e) {
+              snap = await fb.getDocs(fb.collection(fb.db, 'news'));
+            }
+            if (snap && !snap.empty) cmsPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          } catch (e) {}
+          searchNewsLoaded = true;
+        })());
+      }
+
+      if (!searchFilingsLoaded) {
+        tasks.push((async () => {
+          try {
+            const snap = await fb.getDocs(fb.collection(fb.db, 'fppc_filings'));
+            searchFilings = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          } catch (e) {}
+          searchFilingsLoaded = true;
+        })());
+      }
+
+      if (tasks.length > 0) {
+        await Promise.all(tasks);
+        const input = document.getElementById('site-search-input');
+        const modal = document.getElementById('campaign-search-modal');
+        if (input && modal && !modal.classList.contains('hidden')) {
+          runSiteSearch(input.value);
+        }
+      }
+    } catch (e) {
+      // Static search index still works offline
+    }
+  }
+
+  function ensureSearchModal() {
+    if (document.getElementById('campaign-search-modal')) return;
+    const modal = document.createElement('div');
+    modal.id = 'campaign-search-modal';
+    modal.className = 'fixed inset-0 z-50 hidden bg-navy-deep/80 backdrop-blur-sm flex items-start justify-center p-4 pt-12 sm:pt-20';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', 'Search Rylee for Mayor');
+    modal.innerHTML = `
+      <div class="bg-ivory text-navy rounded-2xl border-2 border-campaignYellow shadow-editorial-yellow max-w-2xl w-full overflow-hidden flex flex-col max-h-[82vh]">
+        <div class="p-4 sm:p-5 bg-navy text-ivory border-b-2 border-campaignYellow flex items-center gap-3">
+          <svg class="w-5 h-5 text-campaignYellow shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
+          </svg>
+          <input id="site-search-input" type="text" autocomplete="off" placeholder="Search priorities, news, volunteer, FPPC filings..." class="flex-1 bg-transparent text-ivory placeholder-ivory/55 text-base sm:text-lg focus:outline-none" />
+          <button type="button" id="site-search-clear" class="hidden text-xs font-heading uppercase tracking-wider text-ivory/70 hover:text-campaignYellow px-2 py-1">Clear</button>
+          <button type="button" onclick="window.closeSiteSearch()" aria-label="Close search" class="p-1.5 rounded-lg border border-ivory/35 text-ivory hover:bg-campaignYellow hover:text-navy hover:border-campaignYellow transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="site-search-results" class="overflow-y-auto p-4 sm:p-5 space-y-2.5"></div>
+        <div class="px-5 py-3 bg-ivory-warm border-t border-navy/15 flex flex-wrap items-center justify-between gap-2 text-[11px] text-navy/65">
+          <span>Search pages, 2028 priorities, news updates, and FPPC filings</span>
+          <span class="hidden sm:inline font-heading uppercase tracking-wider">&uarr;&darr; Navigate &middot; Enter Open &middot; Esc Close</span>
+        </div>
+      </div>
+    `;
+
+    modal.addEventListener('click', e => {
+      if (e.target === modal) window.closeSiteSearch();
+    });
+    document.body.appendChild(modal);
+
+    const input = document.getElementById('site-search-input');
+    const clearBtn = document.getElementById('site-search-clear');
+
+    input.addEventListener('input', () => {
+      clearBtn.classList.toggle('hidden', input.value.trim() === '');
+      runSiteSearch(input.value);
+    });
+
+    input.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' && searchCurrentResults.length > 0) {
+        e.preventDefault();
+        searchActiveIndex = (searchActiveIndex + 1) % searchCurrentResults.length;
+        highlightSearchResult();
+      } else if (e.key === 'ArrowUp' && searchCurrentResults.length > 0) {
+        e.preventDefault();
+        searchActiveIndex = (searchActiveIndex - 1 + searchCurrentResults.length) % searchCurrentResults.length;
+        highlightSearchResult();
+      } else if (e.key === 'Enter' && searchActiveIndex >= 0 && searchCurrentResults[searchActiveIndex]) {
+        e.preventDefault();
+        activateSearchResult(searchActiveIndex);
+      }
+    });
+
+    clearBtn.addEventListener('click', () => {
+      input.value = '';
+      clearBtn.classList.add('hidden');
+      runSiteSearch('');
+      input.focus();
+    });
+  }
+
+  function highlightSearchResult() {
+    document.querySelectorAll('[data-search-result-idx]').forEach((el, i) => {
+      const active = i === searchActiveIndex;
+      el.classList.toggle('bg-campaignYellow/30', active);
+      el.classList.toggle('border-navy', active);
+      el.classList.toggle('bg-white', !active);
+      el.classList.toggle('border-navy/20', !active);
+      if (active) el.scrollIntoView({ block: 'nearest' });
+    });
+  }
+
+  function activateSearchResult(index) {
+    const item = searchCurrentResults[index];
+    if (!item) return;
+    window.closeSiteSearch();
+    if (typeof item.newsIndex === 'number') {
+      window.openCmsArticle(item.newsIndex);
+      return;
+    }
+    if (item.external) {
+      window.open(item.url, '_blank', 'noopener,noreferrer');
+    } else {
+      window.location.href = resolveSiteUrl(item.url);
+    }
+  }
+
+  function renderSearchResultCards(items) {
+    return items.map((item, idx) => `
+      <button type="button" data-search-result-idx="${idx}" class="w-full text-left p-3.5 rounded-xl border-2 border-navy/20 bg-white hover:bg-campaignYellow/30 hover:border-navy transition-colors flex items-start justify-between gap-3">
+        <div class="space-y-0.5 min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-campaignYellow text-navy font-heading text-[10px] uppercase tracking-wider shrink-0">${escapeHtml(item.type)}</span>
+            <span class="font-heading text-sm sm:text-base text-navy truncate">${escapeHtml(item.title)}</span>
+          </div>
+          <p class="text-xs text-navy/75 line-clamp-2">${escapeHtml(item.excerpt)}</p>
+        </div>
+        <span class="text-navy/60 font-heading text-sm shrink-0 mt-1">${item.external ? '&nearr;' : '&rarr;'}</span>
+      </button>
+    `).join('');
+  }
+
+  function bindSearchResultClicks(container) {
+    container.querySelectorAll('[data-search-result-idx]').forEach(btn => {
+      btn.addEventListener('click', () => activateSearchResult(Number(btn.dataset.searchResultIdx)));
+    });
+  }
+
+  function runSiteSearch(rawQuery) {
+    const container = document.getElementById('site-search-results');
+    if (!container) return;
+
+    const queryText = (rawQuery || '').trim().toLowerCase();
+    searchActiveIndex = -1;
+
+    if (!queryText) {
+      searchCurrentResults = STATIC_SEARCH_INDEX.slice(0, 7);
+      container.innerHTML = `<p class="font-heading text-[11px] uppercase tracking-widest text-navy/60 px-1 pb-1">Quick Links</p>${renderSearchResultCards(searchCurrentResults)}`;
+      bindSearchResultClicks(container);
+      return;
+    }
+
+    const terms = queryText.split(/\s+/).filter(Boolean);
+    const corpus = STATIC_SEARCH_INDEX.slice();
+
+    cmsPosts.forEach((post, idx) => {
+      corpus.push({
+        type: 'News',
+        title: post.title || 'Campaign Update',
+        url: 'news.html',
+        newsIndex: idx,
+        excerpt: (post.date ? post.date + ' — ' : '') + (post.excerpt || post.body || ''),
+        keywords: [post.category, post.date, post.title, post.excerpt, post.body].filter(Boolean).join(' ')
+      });
+    });
+
+    searchFilings.forEach(f => {
+      corpus.push({
+        type: 'FPPC Filing',
+        title: (f.type ? f.type + ': ' : '') + (f.title || 'Official Filing'),
+        url: f.url || 'transparency.html',
+        external: Boolean(f.url && /^https?:\/\//i.test(f.url)),
+        excerpt: (f.date ? 'Filed ' + f.date + '. ' : '') + (f.notes || 'Official California FPPC campaign finance filing.'),
+        keywords: [f.type, f.title, f.date, f.notes, 'fppc form filing pdf'].filter(Boolean).join(' ')
+      });
+    });
+
+    const scored = [];
+    corpus.forEach(entry => {
+      const titleLower = (entry.title || '').toLowerCase();
+      const excerptLower = (entry.excerpt || '').toLowerCase();
+      const keywordsLower = (entry.keywords || '').toLowerCase();
+      const haystack = titleLower + ' ' + excerptLower + ' ' + keywordsLower + ' ' + (entry.type || '').toLowerCase();
+
+      if (!terms.every(t => haystack.includes(t))) return;
+
+      let score = titleLower.includes(queryText) ? 10 : 0;
+      terms.forEach(t => {
+        if (titleLower.includes(t)) score += 5;
+        if (keywordsLower.includes(t)) score += 2;
+        if (excerptLower.includes(t)) score += 1;
+      });
+      scored.push({ entry, score });
+    });
+
+    scored.sort((a, b) => b.score - a.score);
+    searchCurrentResults = scored.slice(0, 12).map(s => s.entry);
+
+    if (searchCurrentResults.length === 0) {
+      container.innerHTML = `
+        <div class="py-10 text-center space-y-2">
+          <p class="font-display-campaign text-3xl text-navy">No Matches Found</p>
+          <p class="text-sm text-navy/75 max-w-md mx-auto">
+            We couldn't find anything matching "<strong>${escapeHtml(rawQuery)}</strong>". Try searching for <em>vision</em>, <em>parks</em>, <em>volunteer</em>, <em>donate</em>, <em>news</em>, or <em>FPPC</em>.
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = `<p class="font-heading text-[11px] uppercase tracking-widest text-navy/60 px-1 pb-1">${searchCurrentResults.length} ${searchCurrentResults.length === 1 ? 'Result' : 'Results'}</p>${renderSearchResultCards(searchCurrentResults)}`;
+    bindSearchResultClicks(container);
+  }
+
+  window.openSiteSearch = function () {
+    ensureSearchModal();
+    const modal = document.getElementById('campaign-search-modal');
+    const input = document.getElementById('site-search-input');
+    modal.classList.remove('hidden');
+    runSiteSearch(input.value);
+    setTimeout(() => input.focus(), 40);
+    loadSearchDynamicData();
+  };
+
+  window.closeSiteSearch = function () {
+    const modal = document.getElementById('campaign-search-modal');
+    if (modal) modal.classList.add('hidden');
+  };
+
+  // ---------------------------------------------------------------------------
+  // 9. Initialization & Global Keyboard Shortcuts
+  // ---------------------------------------------------------------------------
   async function initSite() {
+    injectSearchButtons();
     initDonateFromUrl();
     renderNewsGrids();
 
     try {
       const fb = await getFirebase();
 
-      // Detect if signed in as an Admin (Google or Email/Password)
       fb.onAuthStateChanged(fb.auth, function (user) {
-        const signedIn = Boolean(user && !user.isAnonymous);
-        if (signedIn !== isAdminSignedIn) {
-          isAdminSignedIn = signedIn;
-          enableAdminPhotoEditing();
-        } else if (signedIn) {
-          enableAdminPhotoEditing();
-        }
+        isAdminSignedIn = Boolean(user && !user.isAnonymous);
+        enableAdminPhotoEditing();
       });
 
-      // Load Site Settings from Firestore (site/settings)
       try {
         const settingsSnap = await fb.getDoc(fb.doc(fb.db, 'site', 'settings'));
-        if (settingsSnap.exists()) {
-          applySettings(settingsSnap.data());
-        }
+        if (settingsSnap.exists()) applySettings(settingsSnap.data());
       } catch (e) {
         console.error('Error loading site settings from Firestore:', e);
       }
 
-      // Load News Posts from Firestore (news collection)
       if (document.getElementById('home-updates-grid') || document.getElementById('news-page-grid')) {
         try {
           let newsSnap;
           try {
-            const newsQuery = fb.query(fb.collection(fb.db, 'news'), fb.orderBy('createdAt', 'desc'));
-            newsSnap = await fb.getDocs(newsQuery);
+            newsSnap = await fb.getDocs(fb.query(fb.collection(fb.db, 'news'), fb.orderBy('createdAt', 'desc')));
           } catch (orderErr) {
             newsSnap = await fb.getDocs(fb.collection(fb.db, 'news'));
           }
           if (newsSnap && !newsSnap.empty) {
             cmsPosts = newsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+            searchNewsLoaded = true;
             renderNewsGrids();
           }
         } catch (e) {
@@ -871,9 +1180,15 @@
   }
 
   document.addEventListener('keydown', function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      window.openSiteSearch();
+      return;
+    }
     if (e.key === 'Escape') {
       window.closeCmsArticle();
       window.closePhotoEditor();
+      window.closeSiteSearch();
     }
   });
 
