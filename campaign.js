@@ -44,6 +44,9 @@
   let donateState = { amount: 28, frequency: 'once' };
   let toastTimer = null;
   let firebaseModulePromise = null;
+  let currentSettings = {};
+  let isAdminSignedIn = false;
+  let activePhotoEditorSave = null;
 
   function getFirebase() {
     if (!firebaseModulePromise) {
@@ -434,16 +437,28 @@
 
   function buildPostCard(item, index) {
     const hasImg = item.image && item.image.trim() !== '';
+    const canEditNewsPhoto = isAdminSignedIn && Boolean(item.id);
+    const editAttrs = canEditNewsPhoto
+      ? ` data-cms-news-photo="${index}" onclick="window.openNewsPhotoEditor(${index})" role="button" tabindex="0" title="Click to edit photo"`
+      : '';
+    const editOverlay = canEditNewsPhoto
+      ? `<div class="admin-photo-overlay absolute inset-0 bg-navy/60 opacity-0 hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+           <span class="px-3.5 py-2 rounded-lg bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-wider shadow-md">Click to Edit Photo</span>
+         </div>`
+      : '';
+
     const mediaHtml = hasImg
-      ? `<div class="h-48 relative border-b-2 border-navy overflow-hidden bg-navy">
+      ? `<div${editAttrs} class="h-48 relative border-b-2 border-navy overflow-hidden bg-navy ${canEditNewsPhoto ? 'cursor-pointer' : ''}">
            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" />
            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-[11px] uppercase tracking-wider shadow-sm">${escapeHtml(item.category)}</span>
+           ${editOverlay}
          </div>`
-      : `<div class="h-44 bg-navy photo-placeholder-grid p-5 flex flex-col justify-between border-b-2 border-navy">
+      : `<div${editAttrs} class="h-44 relative bg-navy photo-placeholder-grid p-5 flex flex-col justify-between border-b-2 border-navy ${canEditNewsPhoto ? 'cursor-pointer' : ''}">
            <div class="flex items-center justify-between">
              <span class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-[11px] uppercase tracking-wider">${escapeHtml(item.category)}</span>
            </div>
-           <p class="text-xs text-ivory/70 font-medium">Add a photo URL anytime in the Admin Portal</p>
+           <p class="text-xs text-ivory/70 font-medium">${canEditNewsPhoto ? 'Click here to add a photo URL' : 'Add a photo URL anytime in the Admin Portal'}</p>
+           ${editOverlay}
          </div>`;
 
     return `
@@ -498,8 +513,34 @@
   // ---------------------------------------------------------------------------
   // 6. Firebase Firestore Live Settings & News Loader
   // ---------------------------------------------------------------------------
+  function renderCmsPhotoSlot(slotKey, url) {
+    const box = document.querySelector('[data-cms-photo="' + slotKey + '"]');
+    if (!box) return;
+
+    if (!box.dataset.defaultHtml) {
+      box.dataset.defaultHtml = box.innerHTML;
+    }
+
+    const cleanUrl = (url || '').trim();
+    if (cleanUrl) {
+      const altText = slotKey === 'hero'
+        ? 'Rylee Peak in Moreno Valley'
+        : 'Rylee Peak with Moreno Valley residents';
+      box.innerHTML = `<img src="${escapeHtml(cleanUrl)}" alt="${altText}" class="w-full h-full object-cover" />`;
+      box.classList.remove('p-6', 'photo-placeholder-grid');
+    } else {
+      box.innerHTML = box.dataset.defaultHtml;
+      box.classList.add('p-6', 'photo-placeholder-grid');
+    }
+
+    if (isAdminSignedIn) {
+      attachSlotPhotoEditor(box, slotKey);
+    }
+  }
+
   function applySettings(settings) {
     if (!settings) return;
+    currentSettings = Object.assign({}, currentSettings, settings);
 
     if (typeof settings.donateUrl === 'string' && settings.donateUrl.trim() !== '') {
       window.DONATE_CONFIG.donateUrl = settings.donateUrl.trim();
@@ -549,21 +590,233 @@
       });
     }
 
-    if (settings.heroPhoto && settings.heroPhoto.trim() !== '') {
-      const heroBox = document.querySelector('[data-cms-photo="hero"]');
-      if (heroBox) {
-        heroBox.innerHTML = `<img src="${escapeHtml(settings.heroPhoto)}" alt="Rylee Peak in Moreno Valley" class="w-full h-full object-cover" />`;
-        heroBox.classList.remove('p-6', 'photo-placeholder-grid');
-      }
+    if ('heroPhoto' in settings) {
+      renderCmsPhotoSlot('hero', settings.heroPhoto);
     }
 
-    if (settings.meetRyleePhoto && settings.meetRyleePhoto.trim() !== '') {
-      const meetBox = document.querySelector('[data-cms-photo="meet-rylee"]');
-      if (meetBox) {
-        meetBox.innerHTML = `<img src="${escapeHtml(settings.meetRyleePhoto)}" alt="Rylee Peak with Moreno Valley residents" class="w-full h-full object-cover" />`;
-        meetBox.classList.remove('p-6', 'photo-placeholder-grid');
-      }
+    if ('meetRyleePhoto' in settings) {
+      renderCmsPhotoSlot('meet-rylee', settings.meetRyleePhoto);
     }
+  }
+
+  // ---------------------------------------------------------------------------
+  // 7. On-Site Admin Click-to-Edit Photo Mode
+  // ---------------------------------------------------------------------------
+  function ensurePhotoEditorModal() {
+    if (document.getElementById('admin-photo-modal')) return;
+    const modal = document.createElement('div');
+    modal.id = 'admin-photo-modal';
+    modal.className = 'fixed inset-0 z-50 hidden bg-navy-deep/80 backdrop-blur-sm flex items-center justify-center p-4';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.innerHTML = `
+      <div class="bg-ivory text-navy rounded-2xl border-2 border-campaignYellow shadow-editorial-yellow max-w-lg w-full p-6 sm:p-7 space-y-4">
+        <div class="flex items-start justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-0.5 rounded bg-campaignYellow text-navy font-heading text-[11px] uppercase tracking-wider">Quick Photo Edit</span>
+            <h2 id="photo-modal-label" class="font-display-campaign text-3xl text-navy mt-1">Edit Photo</h2>
+          </div>
+          <button type="button" onclick="window.closePhotoEditor()" aria-label="Close photo editor" class="p-2 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-ivory transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <div id="photo-modal-preview-wrap" class="rounded-xl border-2 border-navy bg-navy/10 h-52 overflow-hidden flex items-center justify-center">
+          <img id="photo-modal-preview" src="" alt="Preview" class="hidden w-full h-full object-cover" />
+          <p id="photo-modal-preview-empty" class="text-xs text-navy/65 px-4 text-center">Paste an image URL below to preview it here.</p>
+        </div>
+
+        <form id="admin-photo-form" class="space-y-4">
+          <div>
+            <label for="photo-modal-url" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Image URL</label>
+            <input id="photo-modal-url" type="text" placeholder="https://... or assets/photo.jpg" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-white text-navy text-sm" />
+            <p class="text-[11px] text-navy/65 mt-1">Only the image URL text is saved in Firestore.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button type="button" id="photo-modal-remove-btn" class="px-3.5 py-2.5 rounded-lg border-2 border-navy/35 text-navy/80 hover:border-navy hover:text-navy font-heading text-xs uppercase tracking-wider transition-colors">
+              Remove Photo
+            </button>
+            <div class="flex items-center gap-2.5">
+              <button type="button" onclick="window.closePhotoEditor()" class="px-4 py-2.5 rounded-lg border-2 border-navy text-navy font-heading text-xs uppercase tracking-wider">
+                Cancel
+              </button>
+              <button type="submit" id="photo-modal-save-btn" class="btn-editorial px-5 py-2.5 rounded-lg bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading text-xs uppercase tracking-wider">
+                Save Photo
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    `;
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) window.closePhotoEditor();
+    });
+
+    document.body.appendChild(modal);
+
+    const urlInput = document.getElementById('photo-modal-url');
+    urlInput.addEventListener('input', function () {
+      updatePhotoModalPreview(urlInput.value.trim());
+    });
+
+    document.getElementById('admin-photo-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (!activePhotoEditorSave) return;
+      const btn = document.getElementById('photo-modal-save-btn');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+        await activePhotoEditorSave(urlInput.value.trim());
+        window.closePhotoEditor();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Photo';
+      }
+    });
+
+    document.getElementById('photo-modal-remove-btn').addEventListener('click', async function () {
+      if (!activePhotoEditorSave) return;
+      const btn = document.getElementById('photo-modal-remove-btn');
+      btn.disabled = true;
+      try {
+        await activePhotoEditorSave('');
+        window.closePhotoEditor();
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  function updatePhotoModalPreview(url) {
+    const img = document.getElementById('photo-modal-preview');
+    const empty = document.getElementById('photo-modal-preview-empty');
+    if (!img || !empty) return;
+    if (!url) {
+      img.classList.add('hidden');
+      img.removeAttribute('src');
+      empty.textContent = 'Paste an image URL below to preview it here.';
+      empty.classList.remove('hidden');
+      return;
+    }
+    img.onload = function () {
+      img.classList.remove('hidden');
+      empty.classList.add('hidden');
+    };
+    img.onerror = function () {
+      img.classList.add('hidden');
+      empty.textContent = 'Could not load preview for that URL yet. Double-check the link.';
+      empty.classList.remove('hidden');
+    };
+    img.src = url;
+  }
+
+  function openPhotoEditor(label, currentUrl, onSave) {
+    ensurePhotoEditorModal();
+    activePhotoEditorSave = onSave;
+    document.getElementById('photo-modal-label').textContent = label;
+    const input = document.getElementById('photo-modal-url');
+    input.value = currentUrl || '';
+    updatePhotoModalPreview(currentUrl || '');
+    document.getElementById('admin-photo-modal').classList.remove('hidden');
+    setTimeout(() => input.focus(), 50);
+  }
+
+  window.closePhotoEditor = function () {
+    const modal = document.getElementById('admin-photo-modal');
+    if (modal) modal.classList.add('hidden');
+    activePhotoEditorSave = null;
+  };
+
+  function attachSlotPhotoEditor(box, slotKey) {
+    if (!box) return;
+    box.classList.add('relative', 'cursor-pointer', 'group');
+
+    let overlay = box.querySelector('.admin-photo-overlay');
+    if (!overlay) {
+      overlay = document.createElement('div');
+      overlay.className = 'admin-photo-overlay absolute inset-0 bg-navy/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-2 p-4 z-10';
+      overlay.innerHTML = `
+        <span class="px-4 py-2 rounded-lg bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-wider shadow-md">
+          Click to Edit Photo
+        </span>
+      `;
+      box.appendChild(overlay);
+    }
+
+    if (!box.dataset.photoEditorBound) {
+      box.dataset.photoEditorBound = '1';
+      box.setAttribute('title', 'Admin Mode: Click to edit this photo');
+      box.addEventListener('click', function (e) {
+        if (!isAdminSignedIn) return;
+        e.preventDefault();
+        const fieldName = slotKey === 'hero' ? 'heroPhoto' : 'meetRyleePhoto';
+        const label = slotKey === 'hero' ? 'Homepage Hero Portrait' : 'Meet Rylee Portrait';
+        openPhotoEditor(label, currentSettings[fieldName] || '', async function (newUrl) {
+          try {
+            const fb = await getFirebase();
+            await fb.setDoc(fb.doc(fb.db, 'site', 'settings'), {
+              [fieldName]: newUrl,
+              updatedAt: fb.serverTimestamp()
+            }, { merge: true });
+            currentSettings[fieldName] = newUrl;
+            renderCmsPhotoSlot(slotKey, newUrl);
+            window.showToast(newUrl ? label + ' updated live!' : label + ' reset to placeholder.');
+          } catch (err) {
+            console.error('Error saving photo:', err);
+            window.showToast('Could not save photo. Make sure your email is listed in Firestore rules.');
+          }
+        });
+      });
+    }
+  }
+
+  window.openNewsPhotoEditor = function (index) {
+    if (!isAdminSignedIn) return;
+    const post = cmsPosts[index];
+    if (!post || !post.id) return;
+    openPhotoEditor('News Photo: ' + (post.title || 'Update'), post.image || '', async function (newUrl) {
+      try {
+        const fb = await getFirebase();
+        await fb.setDoc(fb.doc(fb.db, 'news', post.id), {
+          image: newUrl,
+          updatedAt: fb.serverTimestamp()
+        }, { merge: true });
+        post.image = newUrl;
+        renderNewsGrids();
+        window.showToast(newUrl ? 'Update photo saved live!' : 'Update photo removed.');
+      } catch (err) {
+        console.error('Error saving news photo:', err);
+        window.showToast('Could not save photo. Make sure your email is listed in Firestore rules.');
+      }
+    });
+  };
+
+  function ensureAdminModePill() {
+    let pill = document.getElementById('admin-mode-pill');
+    if (!isAdminSignedIn) {
+      if (pill) pill.remove();
+      return;
+    }
+    if (pill) return;
+    pill = document.createElement('div');
+    pill.id = 'admin-mode-pill';
+    pill.className = 'fixed bottom-5 left-5 z-40 bg-navy text-ivory border-2 border-campaignYellow shadow-editorial-yellow rounded-xl px-4 py-2.5 flex items-center gap-3 text-xs';
+    pill.innerHTML = `
+      <span class="w-2 h-2 rounded-full bg-campaignYellow shrink-0"></span>
+      <span class="font-heading uppercase tracking-wider">Admin Mode &middot; Click any photo to edit</span>
+      <a href="admin.html" class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading uppercase tracking-wider hover:bg-campaignYellow-hover transition-colors">Admin</a>
+    `;
+    document.body.appendChild(pill);
+  }
+
+  function enableAdminPhotoEditing() {
+    ensureAdminModePill();
+    document.querySelectorAll('[data-cms-photo]').forEach(box => {
+      attachSlotPhotoEditor(box, box.getAttribute('data-cms-photo'));
+    });
+    renderNewsGrids();
   }
 
   async function initSite() {
@@ -572,6 +825,17 @@
 
     try {
       const fb = await getFirebase();
+
+      // Detect if signed in as an Admin (Google or Email/Password)
+      fb.onAuthStateChanged(fb.auth, function (user) {
+        const signedIn = Boolean(user && !user.isAnonymous);
+        if (signedIn !== isAdminSignedIn) {
+          isAdminSignedIn = signedIn;
+          enableAdminPhotoEditing();
+        } else if (signedIn) {
+          enableAdminPhotoEditing();
+        }
+      });
 
       // Load Site Settings from Firestore (site/settings)
       try {
@@ -607,7 +871,10 @@
   }
 
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') window.closeCmsArticle();
+    if (e.key === 'Escape') {
+      window.closeCmsArticle();
+      window.closePhotoEditor();
+    }
   });
 
   if (document.readyState === 'loading') {
