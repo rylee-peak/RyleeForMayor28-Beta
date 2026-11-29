@@ -1119,13 +1119,21 @@
     bindSearchResultClicks(container);
   }
 
-  window.openSiteSearch = function () {
+  window.openSiteSearch = function (initialQuery) {
     ensureSearchModal();
     const modal = document.getElementById('campaign-search-modal');
     const input = document.getElementById('site-search-input');
+    const clearBtn = document.getElementById('site-search-clear');
+    if (typeof initialQuery === 'string') {
+      input.value = initialQuery;
+      if (clearBtn) clearBtn.classList.toggle('hidden', input.value.trim() === '');
+    }
     modal.classList.remove('hidden');
     runSiteSearch(input.value);
-    setTimeout(() => input.focus(), 40);
+    setTimeout(() => {
+      input.focus();
+      input.setSelectionRange(input.value.length, input.value.length);
+    }, 40);
     loadSearchDynamicData();
   };
 
