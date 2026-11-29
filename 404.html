@@ -46,6 +46,18 @@
 </head>
 <body class="antialiased selection:bg-campaignYellow selection:text-navy min-h-screen flex flex-col">
 
+  <!-- Instant Short-Link Redirect Overlay (hidden automatically if URL is not a custom short link) -->
+  <div id="shortlink-redirect-overlay" class="fixed inset-0 z-50 hidden bg-navy text-ivory flex items-center justify-center p-6">
+    <div class="text-center space-y-4 max-w-md">
+      <div class="w-12 h-12 border-4 border-ivory/25 border-t-campaignYellow rounded-full animate-spin mx-auto"></div>
+      <p id="shortlink-status-title" class="font-display-campaign text-4xl text-campaignYellow">Taking You There...</p>
+      <p id="shortlink-status-sub" class="text-sm text-ivory/80">Checking campaign short link.</p>
+      <a id="shortlink-manual-btn" href="/index.html" class="hidden btn-split btn-split-yellow inline-flex items-center px-6 py-3 rounded-xl font-heading font-extrabold text-xs uppercase tracking-wider">
+        <span>Continue Now &rarr;</span>
+      </a>
+    </div>
+  </div>
+
   <!-- Sticky Header -->
   <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b-2 border-navy">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -318,8 +330,21 @@
       if (closeIcon) closeIcon.classList.toggle('hidden', isHidden);
     };
 
-    // 404 Smart Typo Detector & Broken Link Helper
+    // Show overlay immediately if the path looks like a potential custom short link (/slug)
     (function () {
+      var rawPath = window.location.pathname || '';
+      var slug = rawPath.replace(/^\/+|\/+$/g, '').toLowerCase();
+      if (slug && slug !== '404' && slug !== '404.html' && slug.indexOf('/') === -1) {
+        var overlay = document.getElementById('shortlink-redirect-overlay');
+        if (overlay) overlay.classList.remove('hidden');
+      }
+    })();
+
+    // 404 Smart Typo Detector & Search Bar (runs only after confirming URL is not a custom short link)
+    window.init404Experience = function () {
+      if (window.__404ExperienceInitialized) return;
+      window.__404ExperienceInitialized = true;
+
       var rawPath = window.location.pathname || '';
       var lower = rawPath.toLowerCase();
 
@@ -436,12 +461,55 @@
           }
         });
       });
-    })();
+    };
   </script>
 
-  <!-- Submit Broken Link Reports directly to Firebase Firestore -->
+  <!-- Custom Short-Link Redirect Engine + Broken Link Reporter (Firebase Firestore) -->
   <script type="module">
-    import { db, ensureVisitorAuth, collection, addDoc, serverTimestamp } from "/firebase-config.js";
+    import { db, ensureVisitorAuth, collection, doc, getDoc, addDoc, serverTimestamp } from "/firebase-config.js";
+
+    const overlay = document.getElementById("shortlink-redirect-overlay");
+    const statusTitle = document.getElementById("shortlink-status-title");
+    const statusSub = document.getElementById("shortlink-status-sub");
+    const manualBtn = document.getElementById("shortlink-manual-btn");
+
+    async function checkShortLink() {
+      const rawPath = window.location.pathname || "";
+      const slug = rawPath.replace(/^\/+|\/+$/g, "").toLowerCase();
+
+      if (slug && slug !== "404" && slug !== "404.html" && slug.indexOf("/") === -1) {
+        try {
+          const snap = await getDoc(doc(db, "short_links", slug));
+          if (snap.exists()) {
+            const data = snap.data() || {};
+            let targetUrl = (data.url || "").trim();
+            if (targetUrl) {
+              if (!/^https?:\/\//i.test(targetUrl) && !targetUrl.startsWith("/")) {
+                targetUrl = "https://" + targetUrl;
+              }
+              if (statusTitle) statusTitle.textContent = data.label ? data.label : "Redirecting Now...";
+              if (statusSub) statusSub.textContent = "Sending you to " + targetUrl;
+              if (manualBtn) {
+                manualBtn.href = targetUrl;
+                manualBtn.classList.remove("hidden");
+              }
+              window.location.replace(targetUrl);
+              return;
+            }
+          }
+        } catch (err) {
+          console.error("Short link lookup error:", err);
+        }
+      }
+
+      // Not a custom short link: hide overlay and launch normal 404 experience
+      if (overlay) overlay.classList.add("hidden");
+      if (typeof window.init404Experience === "function") {
+        window.init404Experience();
+      }
+    }
+
+    checkShortLink();
 
     const form = document.getElementById("broken-link-form");
     const submitBtn = document.getElementById("broken-link-submit");

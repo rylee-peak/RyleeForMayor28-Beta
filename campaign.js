@@ -147,6 +147,7 @@
   let donateState = { amount: 28, frequency: 'once' };
   let toastTimer = null;
   let firebaseModulePromise = null;
+  let settingsLoadPromise = null;
   let currentSettings = {};
   let isAdminSignedIn = false;
   let activePhotoEditorSave = null;
@@ -233,8 +234,11 @@
   // 3. ActBlue Express Lane & Donate Page Controls
   // ---------------------------------------------------------------------------
   function buildActBlueUrl(amount, frequency, refcode, useExpressLane) {
-    const base = (window.DONATE_CONFIG && window.DONATE_CONFIG.donateUrl || '').trim();
+    let base = (window.DONATE_CONFIG && window.DONATE_CONFIG.donateUrl || '').trim();
     if (!base) return '';
+    if (!/^https?:\/\//i.test(base)) {
+      base = 'https://' + base;
+    }
     try {
       const url = new URL(base);
       if (useExpressLane && amount > 0) url.searchParams.set('express_lane', 'true');
@@ -257,17 +261,24 @@
       const url = buildActBlueUrl(numAmt, 'once', ref, numAmt > 0);
       if (url) {
         link.setAttribute('href', url);
-        link.setAttribute('target', '_blank');
-        link.setAttribute('rel', 'noopener noreferrer');
       }
     });
   }
 
-  window.donateWithActBlue = function (event, amount, refcode, useExpressLane) {
+  window.donateWithActBlue = async function (event, amount, refcode, useExpressLane) {
+    if (event) event.preventDefault();
+    if (!(window.DONATE_CONFIG && window.DONATE_CONFIG.donateUrl) && settingsLoadPromise) {
+      try {
+        await settingsLoadPromise;
+      } catch (e) {}
+    }
     const url = buildActBlueUrl(amount, 'once', refcode, useExpressLane);
     if (url) {
-      if (event) event.preventDefault();
-      window.open(url, '_blank', 'noopener,noreferrer');
+      window.location.href = url;
+    } else {
+      window.location.href = amount > 0
+        ? resolveSiteUrl('donate.html?amount=' + encodeURIComponent(amount))
+        : resolveSiteUrl('donate.html');
     }
   };
 
@@ -1190,12 +1201,15 @@
         enableAdminPhotoEditing();
       });
 
-      try {
-        const settingsSnap = await fb.getDoc(fb.doc(fb.db, 'site', 'settings'));
-        if (settingsSnap.exists()) applySettings(settingsSnap.data());
-      } catch (e) {
-        console.error('Error loading site settings from Firestore:', e);
-      }
+      settingsLoadPromise = (async () => {
+        try {
+          const settingsSnap = await fb.getDoc(fb.doc(fb.db, 'site', 'settings'));
+          if (settingsSnap.exists()) applySettings(settingsSnap.data());
+        } catch (e) {
+          console.error('Error loading site settings from Firestore:', e);
+        }
+      })();
+      await settingsLoadPromise;
 
       if (document.getElementById('home-updates-grid') || document.getElementById('news-page-grid')) {
         try {
