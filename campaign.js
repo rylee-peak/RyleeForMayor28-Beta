@@ -274,8 +274,9 @@
   function updateDonateButtonLabel() {
     const btn = document.getElementById('donate-submit-btn');
     if (!btn) return;
+    const labelEl = btn.querySelector('span') || btn;
     const freqText = donateState.frequency === 'monthly' ? ' Monthly' : '';
-    btn.textContent = donateState.amount > 0
+    labelEl.textContent = donateState.amount > 0
       ? 'Contribute $' + donateState.amount + freqText + ' via ActBlue \u2192'
       : 'Contribute Custom Amount' + freqText + ' via ActBlue \u2192';
   }
@@ -362,10 +363,11 @@
   // ---------------------------------------------------------------------------
   async function saveSubmission(payload, form, successMsg) {
     const submitBtn = form.querySelector('button[type="submit"]');
-    const originalText = submitBtn ? submitBtn.textContent : '';
+    const submitLabel = submitBtn ? (submitBtn.querySelector('span') || submitBtn) : null;
+    const originalText = submitLabel ? submitLabel.textContent : '';
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending...';
+      if (submitLabel) submitLabel.textContent = 'Sending...';
     }
     try {
       const fb = await getFirebase();
@@ -385,7 +387,7 @@
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
-        submitBtn.textContent = originalText;
+        if (submitLabel) submitLabel.textContent = originalText;
       }
     }
   }
@@ -535,8 +537,8 @@
           <h2 id="cms-modal-title" class="font-display-campaign text-3xl sm:text-4xl text-navy leading-tight"></h2>
           <div id="cms-modal-body" class="text-base text-navy/90 leading-relaxed space-y-3"></div>
           <div id="cms-modal-link-wrap" class="pt-2 hidden">
-            <a id="cms-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-editorial inline-flex items-center px-5 py-3 rounded-lg bg-navy text-campaignYellow font-heading font-extrabold text-xs uppercase tracking-wider">
-              Open Link &nearr;
+            <a id="cms-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-split btn-split-blue inline-flex items-center px-5 py-3 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider">
+              <span>Open Link &nearr;</span>
             </a>
           </div>
         </div>
@@ -863,16 +865,23 @@
     const header = document.querySelector('header');
     if (!header || document.getElementById('desktop-search-btn')) return;
 
+    const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/i.test(navigator.platform || navigator.userAgent || '');
+    const shortcutLabel = isMac ? '\u2318K' : 'Ctrl K';
+
     const desktopActions = header.querySelector('.hidden.lg\\:flex.items-center.gap-3');
     if (desktopActions) {
       const btn = document.createElement('button');
       btn.id = 'desktop-search-btn';
       btn.type = 'button';
       btn.setAttribute('aria-label', 'Search website');
-      btn.setAttribute('title', 'Search site (Ctrl+K / \u2318K)');
-      btn.className = 'p-2.5 rounded-lg border-2 border-navy/25 text-navy hover:border-navy hover:bg-campaignYellow transition-colors flex items-center gap-1.5';
-      btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" /></svg>`;
-      btn.addEventListener('click', window.openSiteSearch);
+      btn.setAttribute('title', 'Search site (' + shortcutLabel + ')');
+      btn.className = 'btn-editorial px-3.5 py-2 rounded-lg bg-white border-2 border-navy shadow-[2px_2px_0px_#1B285F] text-navy hover:bg-campaignYellow transition-colors flex items-center gap-2';
+      btn.innerHTML = `
+        <svg class="w-4 h-4 shrink-0 text-navy" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" /></svg>
+        <span class="font-heading text-xs uppercase tracking-wider">Search</span>
+        <kbd class="hidden xl:inline-block px-1.5 py-0.5 rounded bg-ivory-warm border border-navy/25 font-sans text-[10px] font-semibold text-navy/75">${shortcutLabel}</kbd>
+      `;
+      btn.addEventListener('click', () => window.openSiteSearch());
       desktopActions.insertBefore(btn, desktopActions.firstChild);
     }
 
@@ -882,10 +891,33 @@
       mBtn.id = 'mobile-search-btn';
       mBtn.type = 'button';
       mBtn.setAttribute('aria-label', 'Search website');
-      mBtn.className = 'p-2.5 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-ivory transition-colors';
-      mBtn.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" /></svg>`;
-      mBtn.addEventListener('click', window.openSiteSearch);
+      mBtn.className = 'px-3 py-2 rounded-lg bg-white border-2 border-navy text-navy hover:bg-campaignYellow transition-colors flex items-center gap-1.5';
+      mBtn.innerHTML = `
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" /></svg>
+        <span class="hidden sm:inline font-heading text-xs uppercase tracking-wider">Search</span>
+      `;
+      mBtn.addEventListener('click', () => window.openSiteSearch());
       mobileActions.insertBefore(mBtn, mobileActions.firstChild);
+    }
+
+    const mobileMenuInner = document.querySelector('#mobile-menu > div');
+    if (mobileMenuInner && !document.getElementById('mobile-menu-search-btn')) {
+      const menuSearchBtn = document.createElement('button');
+      menuSearchBtn.id = 'mobile-menu-search-btn';
+      menuSearchBtn.type = 'button';
+      menuSearchBtn.className = 'w-full mb-3 px-4 py-3 rounded-xl bg-ivory text-navy border-2 border-campaignYellow flex items-center justify-between gap-3 text-left';
+      menuSearchBtn.innerHTML = `
+        <span class="flex items-center gap-2.5 text-sm font-medium text-navy/75">
+          <svg class="w-4 h-4 text-navy shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" /></svg>
+          Search pages, vision, news...
+        </span>
+        <span class="px-2 py-0.5 rounded bg-campaignYellow text-navy font-heading text-[10px] uppercase tracking-wider">Go</span>
+      `;
+      menuSearchBtn.addEventListener('click', () => {
+        window.toggleMobileMenu();
+        window.openSiteSearch();
+      });
+      mobileMenuInner.insertBefore(menuSearchBtn, mobileMenuInner.firstChild);
     }
   }
 

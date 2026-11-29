@@ -1,76 +1,66 @@
 /* ==========================================================================
-Rylee for Mayor - Universal Campaign Stylesheet
-Colors: Navy (#1B285F), Campaign Yellow (#F2C94C), Warm Ivory (#F9F9F4)
-Fonts: Kensington Compressed Black, Halyard Display, Halyard Text
+Rylee for Mayor (2028) - Universal Campaign Stylesheet
 ========================================================================== */
 
+:root {
+--brand-navy: #1B285F;
+--brand-navy-deep: #111A42;
+--brand-navy-light: #293A82;
+--brand-yellow: #F2C94C;
+--brand-yellow-hover: #E4B833;
+--brand-ivory: #F9F9F4;
+--brand-ivory-warm: #F1F0E4;
+}
+
+/* Base Body Typography (Halyard Text Regular) */
 html {
 scroll-behavior: smooth;
-overflow-x: clip;
 }
 
 body {
-background-color: #F9F9F4;
-color: #1B285F;
-font-family: "halyard-text", system-ui, -apple-system, sans-serif;
+font-family: "halyard-text", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 font-weight: 400;
 font-style: normal;
+background-color: var(--brand-ivory);
+color: var(--brand-navy);
 line-height: 1.6;
-overflow-x: clip;
 -webkit-font-smoothing: antialiased;
 -moz-osx-font-smoothing: grayscale;
 }
 
-/* Medium body text & form controls: Halyard Text Medium (500) */
-p.font-medium,
-span.font-medium,
-li.font-medium,
-div.font-medium,
+/* Emphasized Body Copy & Form Controls */
+strong,
+b {
+font-weight: 600;
+}
+
 input,
-select,
-textarea {
+textarea,
+select {
 font-family: "halyard-text", system-ui, -apple-system, sans-serif;
 font-weight: 500;
 }
 
-/* Emphasized body copy: Halyard Text SemiBold (600) */
-strong,
-b,
-p.font-semibold,
-p.font-bold,
-span.font-semibold,
-li.font-semibold,
-div.font-semibold {
-font-weight: 600;
-}
-
-/* Primary Display Headlines: Adobe Fonts Kensington Compressed Black (Anton fallback) */
+/* Display Headlines (Kensington Compressed Black, Anton fallback) */
 .font-display-campaign {
 font-family: "kensington", "Anton", Impact, sans-serif;
 font-weight: 900;
 font-style: normal;
-line-height: 0.96;
-letter-spacing: -0.01em;
+letter-spacing: 0.015em;
+line-height: 1.02;
 }
 
-/* Subheadings, Navigation, Buttons & Labels: Halyard Display Bold (700) */
-.font-heading,
-.font-heading.font-medium,
-.font-heading.font-semibold,
-.font-heading.font-bold,
-.font-heading.font-extrabold,
-.font-heading.font-black {
+/* Subheadings, Navigation & Buttons (Halyard Display Bold) */
+.font-heading {
 font-family: "halyard-display", system-ui, -apple-system, sans-serif;
 font-weight: 700;
 font-style: normal;
-line-height: 1.2;
 }
 
-/* Desktop Navigation Links & Active Underline */
+/* Navigation Link Underline Animation */
 .nav-link {
 position: relative;
 white-space: nowrap;
-transition: color 0.2s ease;
 }
 
 .nav-link::after {
@@ -78,21 +68,23 @@ content: "";
 position: absolute;
 left: 0;
 bottom: -4px;
-width: 0;
+width: 100%;
 height: 3px;
-border-radius: 9999px;
-background-color: #F2C94C;
-transition: width 0.22s ease;
+background-color: var(--brand-yellow);
+transform: scaleX(0);
+transform-origin: left center;
+transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-link:hover::after,
+.nav-link:focus-visible::after,
 .nav-link.active-link::after {
-width: 100%;
+transform: scaleX(1);
 }
 
-/* Tactile Editorial Campaign Buttons */
+/* Legacy Editorial Button Lift (Used on Admin & Utility Controls) */
 .btn-editorial {
-transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .btn-editorial:hover {
@@ -103,20 +95,218 @@ transform: translate(-2px, -2px);
 transform: translate(1px, 1px);
 }
 
+/* ==========================================================================
+50/50 Diagonal-Split Button Hover System (2028 Brand Kit)
+========================================================================== */
+.btn-split {
+position: relative;
+overflow: hidden;
+isolation: isolate;
+transition: transform 0.16s ease, box-shadow 0.16s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.btn-split > * {
+position: relative;
+z-index: 2;
+}
+
+.btn-split::before {
+content: "";
+position: absolute;
+inset: 0;
+z-index: 1;
+clip-path: polygon(0 0, 62% 0, 38% 100%, 0 100%);
+transform: translateX(-105%);
+transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+pointer-events: none;
+}
+
+.btn-split::after {
+content: "";
+position: absolute;
+inset: 0;
+z-index: 0;
+clip-path: polygon(62% 0, 100% 0, 100% 100%, 38% 100%);
+transform: translateX(105%);
+transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+pointer-events: none;
+}
+
+.btn-split:hover::before,
+.btn-split:focus-visible::before,
+.btn-split:hover::after,
+.btn-split:focus-visible::after {
+transform: translateX(0);
+}
+
+.btn-split:active {
+transform: translateY(1px);
+}
+
+/* Variant 1: Action Yellow Primary CTA */
+.btn-split-yellow {
+background-color: #F2C94C;
+color: #1B285F;
+border: 2px solid #1B285F;
+box-shadow: 3px 3px 0 #1B285F;
+}
+
+.btn-split-yellow::before {
+background-color: #1B285F;
+}
+
+.btn-split-yellow::after {
+background-color: #F2C94C;
+}
+
+.btn-split-yellow:hover,
+.btn-split-yellow:focus-visible {
+color: #F9F9F4;
+text-shadow: 0 1px 2px rgba(27, 40, 95, 0.65);
+transform: translate(-1px, -1px);
+box-shadow: 4px 4px 0 #1B285F;
+}
+
+/* Yellow CTA when placed inside a dark Campaign Blue / Navy section */
+.bg-brand-blue .btn-split-yellow,
+.bg-navy .btn-split-yellow,
+.bg-navy-deep .btn-split-yellow,
+.bg-navy-light .btn-split-yellow {
+border-color: #F9F9F4;
+box-shadow: 3px 3px 0 rgba(249, 249, 244, 0.92);
+}
+
+.bg-brand-blue .btn-split-yellow::before,
+.bg-navy .btn-split-yellow::before,
+.bg-navy-deep .btn-split-yellow::before,
+.bg-navy-light .btn-split-yellow::before {
+background-color: #293D8C;
+}
+
+.bg-brand-blue .btn-split-yellow:hover,
+.bg-brand-blue .btn-split-yellow:focus-visible,
+.bg-navy .btn-split-yellow:hover,
+.bg-navy .btn-split-yellow:focus-visible,
+.bg-navy-deep .btn-split-yellow:hover,
+.bg-navy-deep .btn-split-yellow:focus-visible,
+.bg-navy-light .btn-split-yellow:hover,
+.bg-navy-light .btn-split-yellow:focus-visible {
+border-color: #F9F9F4;
+box-shadow: 4px 4px 0 #F9F9F4;
+}
+
+/* Restore standard navy border/shadow if a light card sits inside a dark section */
+.bg-ivory .btn-split-yellow,
+.bg-white .btn-split-yellow,
+.bg-campaignYellow .btn-split-yellow {
+border-color: #1B285F;
+box-shadow: 3px 3px 0 #1B285F;
+}
+
+.bg-ivory .btn-split-yellow::before,
+.bg-white .btn-split-yellow::before,
+.bg-campaignYellow .btn-split-yellow::before {
+background-color: #1B285F;
+}
+
+.bg-ivory .btn-split-yellow:hover,
+.bg-ivory .btn-split-yellow:focus-visible,
+.bg-white .btn-split-yellow:hover,
+.bg-white .btn-split-yellow:focus-visible,
+.bg-campaignYellow .btn-split-yellow:hover,
+.bg-campaignYellow .btn-split-yellow:focus-visible {
+border-color: #1B285F;
+box-shadow: 4px 4px 0 #1B285F;
+}
+
+/* Variant 2: Campaign Blue CTA */
+.btn-split-blue {
+background-color: #1B285F;
+color: #F9F9F4;
+border: 2px solid #1B285F;
+box-shadow: 3px 3px 0 #F2C94C;
+}
+
+.btn-split-blue::before {
+background-color: #F2C94C;
+}
+
+.btn-split-blue::after {
+background-color: #1B285F;
+}
+
+.btn-split-blue:hover,
+.btn-split-blue:focus-visible {
+color: #F9F9F4;
+text-shadow: 0 1px 3px rgba(27, 40, 95, 0.85);
+transform: translate(-1px, -1px);
+box-shadow: 4px 4px 0 #F2C94C;
+}
+
+/* Variant 3: Light Outline Button */
+.btn-split-outline {
+background-color: #FFFFFF;
+color: #1B285F;
+border: 2px solid #1B285F;
+}
+
+.btn-split-outline::before {
+background-color: #F2C94C;
+}
+
+.btn-split-outline::after {
+background-color: #1B285F;
+}
+
+.btn-split-outline:hover,
+.btn-split-outline:focus-visible {
+color: #F9F9F4;
+text-shadow: 0 1px 3px rgba(27, 40, 95, 0.85);
+}
+
+/* Variant 4: Outline Button on Dark Backgrounds */
+.btn-split-dark-outline {
+background-color: transparent;
+color: #F9F9F4;
+border: 2px solid rgba(249, 249, 244, 0.6);
+}
+
+.btn-split-dark-outline::before {
+background-color: #F2C94C;
+}
+
+.btn-split-dark-outline::after {
+background-color: #293D8C;
+}
+
+.btn-split-dark-outline:hover,
+.btn-split-dark-outline:focus-visible {
+border-color: #F9F9F4;
+color: #F9F9F4;
+text-shadow: 0 1px 3px rgba(27, 40, 95, 0.85);
+}
+
 /* Subtle Architectural Grid Pattern for Photo Placeholders */
 .photo-placeholder-grid {
 background-image:
-linear-gradient(to right, rgba(242, 201, 76, 0.1) 1px, transparent 1px),
-linear-gradient(to bottom, rgba(242, 201, 76, 0.1) 1px, transparent 1px);
+linear-gradient(to right, rgba(242, 201, 76, 0.08) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(242, 201, 76, 0.08) 1px, transparent 1px);
 background-size: 28px 28px;
 }
 
-/* Accessible Keyboard Focus Rings */
+/* Accessible Keyboard Focus State */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-outline: 3px solid #F2C94C;
+outline: 3px solid var(--brand-yellow);
 outline-offset: 2px;
+}
+
+/* Print Utilities */
+@media print {
+.no-print {
+display: none !important;
+}
 }

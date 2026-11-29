@@ -68,12 +68,12 @@
         </nav>
 
         <div class="hidden lg:flex items-center gap-3">
-          <a href="get-involved.html" class="px-4 py-2.5 rounded-lg border-2 border-navy font-heading font-extrabold text-xs uppercase tracking-wider text-navy hover:bg-navy hover:text-ivory transition-colors">Volunteer</a>
-          <a href="donate.html" class="btn-editorial px-5 py-2.5 rounded-lg bg-campaignYellow border-2 border-navy shadow-editorial-sm font-heading font-extrabold text-xs uppercase tracking-wider text-navy hover:bg-campaignYellow-hover">Donate</a>
+          <a href="get-involved.html" class="btn-split btn-split-outline px-4 py-2.5 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Volunteer</span></a>
+          <a href="donate.html" class="btn-split btn-split-yellow px-5 py-2.5 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Donate</span></a>
         </div>
 
         <div class="flex lg:hidden items-center gap-2">
-          <a href="donate.html" class="px-3.5 py-2 rounded-lg bg-campaignYellow border-2 border-navy font-heading font-extrabold text-xs uppercase tracking-wider text-navy">Donate</a>
+          <a href="donate.html" class="btn-split btn-split-yellow px-3.5 py-2 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Donate</span></a>
           <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="p-2.5 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-ivory transition-colors">
             <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
             <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
@@ -91,8 +91,8 @@
         <a href="get-involved.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Get Involved</a>
         <a href="transparency.html" class="block px-4 py-3 rounded-lg bg-campaignYellow text-navy font-heading font-extrabold text-base uppercase tracking-wider">Transparency Portal</a>
         <div class="pt-4 grid grid-cols-2 gap-3 border-t border-ivory/20">
-          <a href="get-involved.html" class="text-center px-4 py-3 rounded-lg border-2 border-ivory font-heading font-extrabold text-sm uppercase tracking-wider text-ivory">Volunteer</a>
-          <a href="donate.html" class="text-center px-4 py-3 rounded-lg bg-campaignYellow font-heading font-extrabold text-sm uppercase tracking-wider text-navy">Donate</a>
+          <a href="get-involved.html" class="btn-split btn-split-dark-outline text-center px-4 py-3 rounded-lg font-heading font-extrabold text-sm uppercase tracking-wider"><span>Volunteer</span></a>
+          <a href="donate.html" class="btn-split btn-split-yellow text-center px-4 py-3 rounded-lg font-heading font-extrabold text-sm uppercase tracking-wider"><span>Donate</span></a>
         </div>
       </div>
     </div>
@@ -116,11 +116,11 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-3">
-            <button type="button" onclick="exportPublicCSV()" class="btn-editorial px-4 py-3 rounded-xl border-2 border-ivory text-ivory hover:bg-ivory hover:text-navy font-heading font-bold text-xs uppercase tracking-wider">
-              Download Public CSV
+            <button type="button" onclick="exportPublicCSV()" class="btn-split btn-split-dark-outline px-4 py-3 rounded-xl font-heading font-bold text-xs uppercase tracking-wider">
+              <span>Download Public CSV</span>
             </button>
-            <button type="button" onclick="switchPortalTab('fppc')" class="btn-editorial px-5 py-3 rounded-xl bg-campaignYellow text-navy border-2 border-campaignYellow font-heading font-bold text-xs uppercase tracking-wider">
-              Official FPPC Filings &rarr;
+            <button type="button" onclick="switchPortalTab('fppc')" class="btn-split btn-split-yellow px-5 py-3 rounded-xl font-heading font-bold text-xs uppercase tracking-wider">
+              <span>Official FPPC Filings &rarr;</span>
             </button>
           </div>
         </div>
@@ -368,8 +368,8 @@
 
         <div class="lg:col-span-2 space-y-3">
           <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Take Action</h3>
-          <a href="donate.html" class="btn-editorial block text-center px-4 py-3 rounded-lg bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-wider">Donate Now</a>
-          <a href="get-involved.html" class="btn-editorial block text-center px-4 py-3 rounded-lg border-2 border-ivory text-ivory hover:bg-ivory hover:text-navy font-heading font-extrabold text-xs uppercase tracking-wider">Volunteer</a>
+          <a href="donate.html" class="btn-split btn-split-yellow block text-center px-4 py-3 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Donate Now</span></a>
+          <a href="get-involved.html" class="btn-split btn-split-dark-outline block text-center px-4 py-3 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Volunteer</span></a>
         </div>
       </div>
 
@@ -640,7 +640,7 @@
               ${f.notes ? '<p class="text-xs text-navy/75 leading-relaxed">' + escapeHtml(f.notes) + "</p>" : ""}
             </div>
             <div class="pt-3 border-t border-navy/15">
-              ${f.url ? `<a href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer" class="btn-editorial inline-block px-4 py-2 rounded-lg bg-navy text-campaignYellow font-heading text-xs uppercase tracking-wider">View PDF &nearr;</a>` : '<span class="text-xs text-navy/60">PDF link pending</span>'}
+              ${f.url ? `<a href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer" class="btn-split btn-split-blue inline-block px-4 py-2 rounded-lg font-heading text-xs uppercase tracking-wider"><span>View PDF &nearr;</span></a>` : '<span class="text-xs text-navy/60">PDF link pending</span>'}
             </div>
           </article>
         `).join("");
