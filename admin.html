@@ -164,73 +164,18 @@
         <form id="settings-form" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-6 sm:p-8 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-navy/15 pb-4">
             <div>
-              <h2 class="font-display-campaign text-3xl sm:text-4xl text-navy">Site-Wide Settings &amp; Links</h2>
-              <p class="text-xs text-navy/70">Changes here update live across all pages of voterylee.com immediately. Use hosted URLs for photos (no file uploads stored in Firestore).</p>
-            </div>
-            <button type="submit" class="btn-split btn-split-yellow px-6 py-3 rounded-xl font-heading text-xs uppercase tracking-wider">
-              <span>Save Settings</span>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="md:col-span-2">
-              <label for="set-donateUrl" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Official ActBlue Donation URL</label>
-              <input id="set-donateUrl" type="url" placeholder="https://secure.actblue.com/donate/ryleeformayor" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-            </div>
-
-            <div class="md:col-span-2">
-              <label for="set-disclaimer" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Footer Legal Disclaimer</label>
-              <input id="set-disclaimer" type="text" required placeholder="Paid for by Rylee Peak for Mayor 2028 | FPPC information pending" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              <label for="set-heroPhoto" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Homepage Hero Photo (4:5 vertical)</label>
+              <div class="flex gap-2">
+                <input id="set-heroPhoto" type="text" placeholder="Upload or paste https://..." class="flex-1 px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                <button type="button" data-upload-target="set-heroPhoto" class="btn-split btn-split-blue px-3.5 py-2.5 rounded-lg font-heading text-xs uppercase tracking-wider shrink-0"><span>Upload</span></button>
+              </div>
             </div>
 
             <div>
-              <label for="set-generalEmail" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">General Contact Email</label>
-              <input id="set-generalEmail" type="email" placeholder="info@voterylee.com" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-            </div>
-
-            <div>
-              <label for="set-pressEmail" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Press Contact Email</label>
-              <input id="set-pressEmail" type="email" placeholder="press@voterylee.com" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-            </div>
-
-            <div class="md:col-span-2">
-              <label for="set-mailingAddress" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Donate By Mail Address</label>
-              <textarea id="set-mailingAddress" rows="3" placeholder="Rylee Peak for Mayor 2028&#10;P.O. Box ...&#10;Moreno Valley, CA 92553" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm"></textarea>
-            </div>
-
-            <div>
-              <label for="set-heroPhoto" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Homepage Hero Photo URL (4:5 vertical)</label>
-              <input id="set-heroPhoto" type="text" placeholder="https://... or assets/hero.jpg" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-            </div>
-
-            <div>
-              <label for="set-meetRyleePhoto" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Meet Rylee Page Photo URL (4:3 horizontal)</label>
-              <input id="set-meetRyleePhoto" type="text" placeholder="https://... or assets/meet-rylee.jpg" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-            </div>
-          </div>
-
-          <div class="pt-4 border-t border-navy/15 space-y-4">
-            <h3 class="font-display-campaign text-2xl text-navy">Social Media Links</h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div>
-                <label for="set-instagram" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Instagram URL</label>
-                <input id="set-instagram" type="url" placeholder="https://instagram.com/..." class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-              <div>
-                <label for="set-facebook" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Facebook URL</label>
-                <input id="set-facebook" type="url" placeholder="https://facebook.com/..." class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-              <div>
-                <label for="set-tiktok" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">TikTok URL</label>
-                <input id="set-tiktok" type="url" placeholder="https://tiktok.com/@..." class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-              <div>
-                <label for="set-x" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">X (Twitter) URL</label>
-                <input id="set-x" type="url" placeholder="https://x.com/..." class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-              <div>
-                <label for="set-youtube" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">YouTube URL</label>
-                <input id="set-youtube" type="url" placeholder="https://youtube.com/@..." class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+              <label for="set-meetRyleePhoto" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Meet Rylee Page Photo (4:3 horizontal)</label>
+              <div class="flex gap-2">
+                <input id="set-meetRyleePhoto" type="text" placeholder="Upload or paste https://..." class="flex-1 px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                <button type="button" data-upload-target="set-meetRyleePhoto" class="btn-split btn-split-blue px-3.5 py-2.5 rounded-lg font-heading text-xs uppercase tracking-wider shrink-0"><span>Upload</span></button>
               </div>
             </div>
           </div>
@@ -251,23 +196,10 @@
             <form id="news-form" class="space-y-3.5">
               <input type="hidden" id="news-id" value="" />
               <div>
-                <label for="news-title" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Headline *</label>
-                <input id="news-title" type="text" required placeholder="Headline for your update" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label for="news-date" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Date Label *</label>
-                  <input id="news-date" type="text" required placeholder="November 28, 2026" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-                <div>
-                  <label for="news-category" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Category *</label>
-                  <select id="news-category" required class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
-                    <option value="Announcement">Announcement</option>
-                    <option value="Event">Event</option>
-                    <option value="Community">Community</option>
-                    <option value="Statement">Statement</option>
-                    <option value="Video">Video</option>
-                  </select>
+                <label for="news-image" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Photo (Optional)</label>
+                <div class="flex gap-2">
+                  <input id="news-image" type="text" placeholder="Upload or paste https://..." class="flex-1 px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
+                  <button type="button" data-upload-target="news-image" class="btn-split btn-split-blue px-3.5 py-2.5 rounded-lg font-heading text-xs uppercase tracking-wider shrink-0"><span>Upload</span></button>
                 </div>
               </div>
               <div>
@@ -646,8 +578,8 @@
         </div>
       </section>
 
-    </div>
-  </main>
+  <!-- Shared Hidden Image Upload Input (Uploads to api.voterylee.com) -->
+  <input type="file" id="admin-media-upload-input" accept="image/png,image/jpeg,image/jpg,image/webp,image/gif" class="hidden" />
 
   <!-- Custom Confirm Modal -->
   <div id="confirm-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden bg-navy-deep/80 backdrop-blur-sm flex items-center justify-center p-4">
@@ -705,6 +637,63 @@
     const selectedSubIds = new Set();
     let toastTimer = null;
     let confirmAction = null;
+
+    // Media upload server endpoint (update path if you add a dedicated /api/rylee/upload route)
+    const MEDIA_UPLOAD_ENDPOINT = "https://api.voterylee.com/api/baca/upload";
+    let activeAdminUpload = { targetInputId: null, triggerBtn: null };
+
+    const adminFileInput = document.getElementById("admin-media-upload-input");
+
+    document.querySelectorAll("[data-upload-target]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeAdminUpload = { targetInputId: btn.dataset.uploadTarget, triggerBtn: btn };
+        adminFileInput.value = "";
+        adminFileInput.click();
+      });
+    });
+
+    adminFileInput.addEventListener("change", async () => {
+      const file = adminFileInput.files && adminFileInput.files[0];
+      const { targetInputId, triggerBtn } = activeAdminUpload;
+      if (!file || !targetInputId) return;
+
+      const targetInput = document.getElementById(targetInputId);
+      if (triggerBtn) {
+        triggerBtn.disabled = true;
+        setButtonLabel(triggerBtn, "Uploading...");
+      }
+
+      const formData = new FormData();
+      formData.append("image", file);
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 20000);
+
+      try {
+        const res = await fetch(MEDIA_UPLOAD_ENDPOINT, {
+          method: "POST",
+          body: formData,
+          signal: controller.signal
+        });
+        if (!res.ok) throw new Error("Server status " + res.status);
+        const data = await res.json();
+        if (!data || !data.url) throw new Error("No URL returned from server.");
+        if (targetInput) targetInput.value = data.url;
+        showToast("Photo uploaded to api.voterylee.com! Click Save to publish.");
+      } catch (err) {
+        const msg = err && err.name === "AbortError"
+          ? "Upload timed out. Media server (api.voterylee.com) may be offline."
+          : "Media server (api.voterylee.com) is currently offline or unavailable.";
+        showToast(msg);
+      } finally {
+        clearTimeout(timeoutId);
+        if (triggerBtn) {
+          triggerBtn.disabled = false;
+          setButtonLabel(triggerBtn, "Upload");
+        }
+        adminFileInput.value = "";
+        activeAdminUpload = { targetInputId: null, triggerBtn: null };
+      }
+    });
 
     function escapeHtml(str) {
       if (str === null || str === undefined) return "";

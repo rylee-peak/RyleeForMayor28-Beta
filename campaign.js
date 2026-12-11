@@ -10,6 +10,9 @@
   // ---------------------------------------------------------------------------
   window.DONATE_CONFIG = window.DONATE_CONFIG || { donateUrl: '' };
 
+  // Media upload server endpoint (update path if you add a dedicated /api/rylee/upload route)
+  const MEDIA_UPLOAD_ENDPOINT = 'https://api.voterylee.com/api/baca/upload';
+
   const DEFAULT_UPDATES = [
     {
       category: 'Announcement',
@@ -447,11 +450,60 @@
   // ---------------------------------------------------------------------------
   // 5. Apply Live Firestore Site Settings
   // ---------------------------------------------------------------------------
+  window.handleMediaUnavailable = function (imgEl, label) {
+    if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
+    imgEl.dataset.fallbackApplied = '1';
+
+    const fallback = document.createElement('div');
+    fallback.className = 'w-full h-full min-h-[11rem] bg-navy text-ivory photo-placeholder-grid flex flex-col items-center justify-center p-5 text-center gap-2';
+    fallback.innerHTML = `
+      <div class="w-11 h-11 rounded-xl bg-navy-deep border-2 border-campaignYellow/60 text-campaignYellow flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3 3l18 18M3.75 19.5h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Z" />
+        </svg>
+      </div>
+      <p class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow">${escapeHtml(label || 'Photo Temporarily Unavailable')}</p>
+      <p class="text-xs text-ivory/80 max-w-[230px] leading-snug">This media content is currently unavailable. Please check back shortly.</p>
+    `;
+    imgEl.replaceWith(fallback);
+  };
+
+  async function uploadImageToMediaServer(file) {
+    const formData = new FormData();
+    formData.append('image', file);
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 20000);
+
+    try {
+      const response = await fetch(MEDIA_UPLOAD_ENDPOINT, {
+        method: 'POST',
+        body: formData,
+        signal: controller.signal
+      });
+      if (!response.ok) {
+        throw new Error('Server responded with status ' + response.status);
+      }
+      const data = await response.json();
+      if (!data || !data.url) {
+        throw new Error('Server did not return an image URL.');
+      }
+      return data.url;
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        throw new Error('The image server took too long to respond and may be offline.');
+      }
+      throw new Error('Image server (api.voterylee.com) is currently offline or unavailable.');
+    } finally {
+      clearTimeout(timeoutId);
+    }
+  }
+
   function renderPhotoSlot(selector, url, altText, placeholderHtml) {
     const box = document.querySelector(selector);
     if (!box) return;
     if (url && url.trim() !== '') {
-      box.innerHTML = `<img src="${escapeHtml(url.trim())}" alt="${escapeHtml(altText)}" class="w-full h-full object-cover" />`;
+      box.innerHTML = `<img src="${escapeHtml(url.trim())}" alt="${escapeHtml(altText)}" onerror="window.handleMediaUnavailable(this, 'Photo Temporarily Unavailable')" class="w-full h-full object-cover" />`;
       box.classList.remove('p-6', 'photo-placeholder-grid');
     } else if (placeholderHtml) {
       box.innerHTML = placeholderHtml;
@@ -574,10 +626,8 @@
       .split(/\n+/).filter(Boolean).map(p => `<p>${escapeHtml(p)}</p>`).join('');
 
     const imgWrap = document.getElementById('cms-modal-image-wrap');
-    const imgEl = document.getElementById('cms-modal-image');
     if (post.image && post.image.trim() !== '') {
-      imgEl.src = post.image;
-      imgEl.alt = post.title || 'Campaign update photo';
+      imgWrap.innerHTML = `<img id="cms-modal-image" src="${escapeHtml(post.image)}" alt="${escapeHtml(post.title || 'Campaign update photo')}" onerror="window.handleMediaUnavailable(this, 'Photo Temporarily Unavailable')" class="w-full max-h-72 object-cover" />`;
       imgWrap.classList.remove('hidden');
     } else {
       imgWrap.classList.add('hidden');
@@ -605,8 +655,8 @@
     const postAttr = item.id ? `data-cms-news-photo="${escapeHtml(item.id)}" data-cms-news-idx="${index}"` : '';
     const mediaHtml = hasImg
       ? `<div ${postAttr} class="h-48 relative border-b-2 border-navy overflow-hidden bg-navy">
-           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover" />
-           <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-[11px] uppercase tracking-wider shadow-sm">${escapeHtml(item.category)}</span>
+           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" onerror="window.handleMediaUnavailable(this, 'Photo Temporarily Unavailable')" class="w-full h-full object-cover" />
+           <span class="absolute top-3 left-3 z-[2] px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-[11px] uppercase tracking-wider shadow-sm">${escapeHtml(item.category)}</span>
          </div>`
       : `<div ${postAttr} class="h-44 relative bg-navy photo-placeholder-grid p-5 flex flex-col justify-between border-b-2 border-navy">
            <div class="flex items-center justify-between">
@@ -688,21 +738,35 @@
 
         <div id="photo-editor-preview-wrap" class="hidden rounded-xl overflow-hidden border-2 border-navy bg-navy max-h-56">
           <img id="photo-editor-preview" src="" alt="Preview" class="w-full max-h-56 object-cover" />
+          <div id="photo-editor-preview-error" class="hidden p-5 text-center text-ivory space-y-1">
+            <p class="font-heading text-xs uppercase tracking-wider text-campaignYellow">Preview Temporarily Unavailable</p>
+            <p class="text-xs text-ivory/80">Could not load this image right now. The media server may be offline.</p>
+          </div>
+        </div>
+
+        <!-- Direct Upload to api.voterylee.com -->
+        <div class="space-y-2">
+          <input id="photo-editor-file" type="file" accept="image/png,image/jpeg,image/jpg,image/webp,image/gif" class="hidden" />
+          <button type="button" id="photo-editor-upload-btn" class="btn-split btn-split-blue w-full py-3 px-4 rounded-xl font-heading text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" /></svg>
+            <span id="photo-editor-upload-label">Upload Photo from Device</span>
+          </button>
+          <p id="photo-editor-upload-status" class="hidden text-xs font-semibold rounded-lg px-3 py-2 border"></p>
         </div>
 
         <form id="photo-editor-form" class="space-y-4">
           <div>
-            <label for="photo-editor-url" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Image URL</label>
-            <input id="photo-editor-url" type="text" placeholder="https://... or assets/photo.jpg" class="w-full px-4 py-2.5 rounded-xl border-2 border-navy bg-white text-navy text-sm" />
-            <p class="text-[11px] text-navy/65 mt-1">Paste any hosted image URL or relative path in your repo.</p>
+            <label for="photo-editor-url" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Or Paste Image URL</label>
+            <input id="photo-editor-url" type="text" placeholder="https://api.voterylee.com/..." class="w-full px-4 py-2.5 rounded-xl border-2 border-navy bg-white text-navy text-sm" />
+            <p class="text-[11px] text-navy/65 mt-1">Uploads go straight to api.voterylee.com and fill this URL automatically.</p>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
             <button type="button" id="photo-editor-remove" class="px-4 py-2.5 rounded-xl border-2 border-navy/35 text-navy/75 hover:border-navy hover:text-navy font-heading text-xs uppercase tracking-wider">
               Remove Photo
             </button>
             <div class="flex items-center gap-2">
-              <button type="button" onclick="window.closePhotoEditor()" class="px-4 py-2.5 rounded-xl border-2 border-navy text-navy font-heading text-xs uppercase tracking-wider">Cancel</button>
-              <button type="submit" id="photo-editor-save-btn" class="btn-editorial px-5 py-2.5 rounded-xl bg-campaignYellow text-navy border-2 border-navy shadow-editorial-sm font-heading text-xs uppercase tracking-wider">Save Photo</button>
+              <button type="button" onclick="window.closePhotoEditor()" class="btn-split btn-split-outline px-4 py-2.5 rounded-xl font-heading text-xs uppercase tracking-wider"><span>Cancel</span></button>
+              <button type="submit" id="photo-editor-save-btn" class="btn-split btn-split-yellow px-5 py-2.5 rounded-xl font-heading text-xs uppercase tracking-wider"><span>Save Photo</span></button>
             </div>
           </div>
         </form>
@@ -717,14 +781,57 @@
     const urlInput = document.getElementById('photo-editor-url');
     const previewWrap = document.getElementById('photo-editor-preview-wrap');
     const previewImg = document.getElementById('photo-editor-preview');
+    const previewErr = document.getElementById('photo-editor-preview-error');
+    const fileInput = document.getElementById('photo-editor-file');
+    const uploadBtn = document.getElementById('photo-editor-upload-btn');
+    const uploadLabel = document.getElementById('photo-editor-upload-label');
+    const uploadStatus = document.getElementById('photo-editor-upload-status');
 
-    urlInput.addEventListener('input', () => {
-      const val = urlInput.value.trim();
-      if (val) {
-        previewImg.src = val;
+    function updatePreview(url) {
+      if (url) {
+        previewErr.classList.add('hidden');
+        previewImg.classList.remove('hidden');
+        previewImg.src = url;
         previewWrap.classList.remove('hidden');
       } else {
         previewWrap.classList.add('hidden');
+      }
+    }
+
+    previewImg.addEventListener('error', () => {
+      previewImg.classList.add('hidden');
+      previewErr.classList.remove('hidden');
+    });
+
+    urlInput.addEventListener('input', () => updatePreview(urlInput.value.trim()));
+
+    uploadBtn.addEventListener('click', () => {
+      fileInput.value = '';
+      fileInput.click();
+    });
+
+    fileInput.addEventListener('change', async () => {
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+
+      uploadBtn.disabled = true;
+      uploadLabel.textContent = 'Uploading to api.voterylee.com...';
+      uploadStatus.textContent = 'Uploading ' + file.name + '...';
+      uploadStatus.className = 'text-xs font-semibold rounded-lg px-3 py-2 border border-navy/25 bg-ivory-warm text-navy';
+
+      try {
+        const uploadedUrl = await uploadImageToMediaServer(file);
+        urlInput.value = uploadedUrl;
+        updatePreview(uploadedUrl);
+        uploadStatus.textContent = 'Uploaded! Click "Save Photo" below to publish it live.';
+        uploadStatus.className = 'text-xs font-semibold rounded-lg px-3 py-2 border border-navy bg-campaignYellow/40 text-navy';
+      } catch (err) {
+        uploadStatus.textContent = (err && err.message) ? err.message + ' You can try again later or paste an external URL below.' : 'Upload server unavailable.';
+        uploadStatus.className = 'text-xs font-semibold rounded-lg px-3 py-2 border border-red-300 bg-red-50 text-red-800';
+      } finally {
+        uploadBtn.disabled = false;
+        uploadLabel.textContent = 'Upload Photo from Device';
+        fileInput.value = '';
       }
     });
 
@@ -748,8 +855,13 @@
     const urlInput = document.getElementById('photo-editor-url');
     const previewWrap = document.getElementById('photo-editor-preview-wrap');
     const previewImg = document.getElementById('photo-editor-preview');
+    const previewErr = document.getElementById('photo-editor-preview-error');
+    const uploadStatus = document.getElementById('photo-editor-upload-status');
     urlInput.value = currentUrl || '';
+    if (uploadStatus) uploadStatus.classList.add('hidden');
     if (currentUrl) {
+      previewErr.classList.add('hidden');
+      previewImg.classList.remove('hidden');
       previewImg.src = currentUrl;
       previewWrap.classList.remove('hidden');
     } else {
