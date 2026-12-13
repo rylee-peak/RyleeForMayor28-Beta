@@ -2,9 +2,7 @@ name: Build Tailwind & Deploy to GitHub Pages
 
 on:
 push:
-# Change "main" below if your GitHub Pages branch has a different name
 branches: ["main"]
-
 workflow_dispatch:
 
 permissions:
@@ -20,31 +18,17 @@ jobs:
 build:
 runs-on: ubuntu-latest
 steps:
-- name: Checkout repository
-uses: actions/checkout@v4
-
-  - name: Setup Node.js
-    uses: actions/setup-node@v4
-    with:
-      node-version: "20"
-
-  - name: Install Tailwind CSS
-    run: npm install
-
-  - name: Compile minified tailwind.css
-    run: npm run build:css
-
-  - name: Remove node_modules before publishing
-    run: rm -rf node_modules
-
-  - name: Configure GitHub Pages
-    uses: actions/configure-pages@v5
-
-  - name: Upload site artifact
-    uses: actions/upload-pages-artifact@v3
-    with:
-      path: "."
-
+- uses: actions/checkout@v4
+- uses: actions/setup-node@v4
+with:
+node-version: "20"
+- run: npm install
+- run: npm run build:css
+- run: rm -rf node_modules
+- uses: actions/configure-pages@v5
+- uses: actions/upload-pages-artifact@v3
+with:
+path: "."
 
 deploy:
 environment:
@@ -53,6 +37,5 @@ url: ${{ steps.deployment.outputs.page_url }}
 runs-on: ubuntu-latest
 needs: build
 steps:
-- name: Deploy to GitHub Pages
-id: deployment
+- id: deployment
 uses: actions/deploy-pages@v4
