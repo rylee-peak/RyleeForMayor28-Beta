@@ -11,50 +11,37 @@
   <link rel="icon" type="image/png" href="https://brand.voterylee.com/Logos/W:%20Background/PNG/For%20MV%20Logo.png" />
   <link rel="apple-touch-icon" href="https://brand.voterylee.com/Logos/W:%20Background/PNG/For%20MV%20Logo.png" />
 
+  <!-- Performance Resource Hints -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin />
+  <link rel="preconnect" href="https://brand.voterylee.com" crossorigin />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link rel="modulepreload" href="/firebase-config.js" />
+
   <link rel="stylesheet" href="https://use.typekit.net/cri4jyk.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" /></noscript>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: { DEFAULT: '#1B285F', deep: '#111A42', light: '#293A82', muted: '#3A4A8C' },
-            campaignYellow: { DEFAULT: '#F2C94C', hover: '#E4B833', soft: '#F9E6A2' },
-            ivory: { DEFAULT: '#F9F9F4', warm: '#F1F0E4' }
-          },
-          fontFamily: {
-            display: ['"kensington"', 'Anton', 'Impact', 'sans-serif'],
-            heading: ['"halyard-display"', 'system-ui', '-apple-system', 'sans-serif'],
-            sans: ['"halyard-text"', 'system-ui', '-apple-system', 'sans-serif']
-          },
-          boxShadow: {
-            'editorial-navy': '6px 6px 0px #1B285F',
-            'editorial-yellow': '6px 6px 0px #F2C94C',
-            'editorial-sm': '4px 4px 0px #1B285F'
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- Root-relative stylesheet so nested invalid URLs still style properly -->
+  <!-- Static Compiled Tailwind CSS & Universal Campaign Stylesheet -->
+  <link rel="stylesheet" href="/tailwind.css" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body class="antialiased selection:bg-campaignYellow selection:text-navy min-h-screen flex flex-col">
 
-  <!-- Instant Short-Link Redirect Overlay (hidden automatically if URL is not a custom short link) -->
-  <div id="shortlink-redirect-overlay" class="fixed inset-0 z-50 hidden bg-navy text-ivory flex items-center justify-center p-6">
-    <div class="text-center space-y-4 max-w-md">
-      <div class="w-12 h-12 border-4 border-ivory/25 border-t-campaignYellow rounded-full animate-spin mx-auto"></div>
-      <p id="shortlink-status-title" class="font-display-campaign text-4xl text-campaignYellow">Taking You There...</p>
-      <p id="shortlink-status-sub" class="text-sm text-ivory/80">Checking campaign short link.</p>
-      <a id="shortlink-manual-btn" href="/index.html" class="hidden btn-split btn-split-yellow inline-flex items-center px-6 py-3 rounded-xl font-heading font-extrabold text-xs uppercase tracking-wider">
-        <span>Continue Now &rarr;</span>
-      </a>
+  <!-- Instant Short-Link Redirect Loading Screen (Hidden Automatically if No Short Link Matches) -->
+  <div id="shortlink-redirect-overlay" class="fixed inset-0 z-50 bg-navy text-ivory flex items-center justify-center p-6">
+    <div class="text-center space-y-4">
+      <img
+        src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/For%20MV%20Logo.svg"
+        onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/For%20MV%20Logo.png';}"
+        alt="Rylee for Mayor"
+        class="h-14 w-auto mx-auto brightness-0 invert"
+      />
+      <div class="w-8 h-8 border-4 border-ivory/25 border-t-campaignYellow rounded-full animate-spin mx-auto"></div>
+      <p id="shortlink-status-text" class="font-heading text-xs uppercase tracking-widest text-campaignYellow">Checking Link...</p>
     </div>
   </div>
 
@@ -109,189 +96,183 @@
     </div>
   </header>
 
-  <!-- Main 404 Content -->
-  <main class="flex-1 flex flex-col">
-    <!-- Hero 404 Pun Section -->
-    <section class="bg-navy text-ivory border-b-4 border-campaignYellow">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 text-center space-y-6">
-        <div class="flex flex-wrap items-center justify-center gap-2.5">
-          <span class="inline-block px-3.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-widest">
-            Error 404
-          </span>
-          <span id="missing-path-pill" class="hidden px-3 py-1 rounded border border-ivory/30 bg-navy-deep text-ivory/80 font-mono text-xs max-w-xs sm:max-w-md truncate"></span>
+  <main class="flex-1">
+    <!-- 404 Hero & Prominent Search Card -->
+    <section class="bg-navy text-ivory border-b-4 border-campaignYellow py-14 lg:py-20">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-widest">
+          Error 404 &middot; Wrong Turn in Moreno Valley
         </div>
 
-        <h1 class="font-display-campaign text-6xl sm:text-7xl lg:text-8xl text-ivory leading-[0.94]">
-          This Page Didn't <span class="text-campaignYellow">Make the Ballot.</span>
+        <h1 class="font-display-campaign text-6xl sm:text-7xl lg:text-8xl text-ivory leading-[0.95]">
+          We Couldn't Find <span class="text-campaignYellow">That Page.</span>
         </h1>
 
-        <p class="text-lg sm:text-xl text-ivory/85 max-w-2xl mx-auto leading-relaxed">
-          Looks like this link got lost on the campaign trail, or there might be a quick typo in the address. Let's get you back to the right place.
+        <p class="text-base sm:text-xl text-ivory/85 max-w-2xl mx-auto leading-relaxed">
+          The link you followed may have moved, been mistyped, or expired. Search our entire campaign site below or jump straight to where you want to go.
         </p>
 
-        <!-- Smart "Did You Mean?" Auto-Suggestion (shown when URL matches a known keyword) -->
-        <div id="smart-suggestion" class="hidden max-w-xl mx-auto bg-campaignYellow text-navy rounded-2xl border-2 border-campaignYellow shadow-editorial-sm p-5 text-left">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-              <p class="font-heading font-extrabold text-[11px] uppercase tracking-widest text-navy/75">Did you mean to visit?</p>
-              <p id="smart-suggestion-title" class="font-display-campaign text-3xl text-navy mt-0.5"></p>
-              <p id="smart-suggestion-desc" class="text-xs sm:text-sm text-navy/85 mt-0.5"></p>
-              <div class="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-navy">
-                <span id="redirect-status-text">
-                  Redirecting automatically in <span id="redirect-countdown" class="font-heading font-extrabold underline">5</span> seconds...
-                </span>
-                <button type="button" id="cancel-redirect-btn" class="underline hover:text-navy-light font-heading font-extrabold uppercase tracking-wider text-[11px]">
-                  Cancel
-                </button>
-              </div>
-            </div>
-            <a id="smart-suggestion-link" href="/index.html" class="btn-split btn-split-blue shrink-0 text-center px-5 py-3 rounded-xl font-heading font-extrabold text-xs uppercase tracking-wider">
-              <span>Go Now &rarr;</span>
-            </a>
+        <!-- Smart Typo Suggestion & Auto-Redirect Banner -->
+        <div id="typo-redirect-box" class="hidden max-w-2xl mx-auto bg-navy-deep rounded-2xl border-2 border-campaignYellow p-5 text-left flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <p class="font-heading text-xs uppercase tracking-wider text-campaignYellow">Did you mean this page?</p>
+            <p id="typo-redirect-msg" class="text-sm text-ivory/90"></p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <a id="typo-redirect-go" href="/index.html" class="btn-split btn-split-yellow px-4 py-2 rounded-lg font-heading text-xs uppercase tracking-wider"><span>Go Now &rarr;</span></a>
+            <button type="button" id="typo-redirect-cancel" class="px-3 py-2 rounded-lg border border-ivory/40 text-ivory/80 hover:text-ivory text-xs font-heading uppercase tracking-wider">Cancel</button>
           </div>
         </div>
 
-        <!-- Prominent 404 Site Search Card (Exclusive to 404 Page) -->
-        <div class="max-w-2xl mx-auto pt-2">
-          <div class="bg-ivory text-navy rounded-2xl border-2 border-campaignYellow shadow-editorial-yellow p-5 sm:p-6 text-left space-y-3.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label for="notfound-search-input" class="font-display-campaign text-2xl sm:text-3xl text-navy leading-none">
-                Search for What You Need
-              </label>
-              <span class="px-2.5 py-1 rounded bg-navy text-campaignYellow font-heading text-[10px] uppercase tracking-widest">
-                Instant Site Search
-              </span>
-            </div>
+        <!-- Prominent High-Contrast Search Card (404 Exclusive) -->
+        <div class="max-w-2xl mx-auto bg-ivory text-navy rounded-2xl border-2 border-campaignYellow shadow-editorial-yellow p-5 sm:p-7 text-left space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="font-display-campaign text-3xl text-navy">Search for What You Need</h2>
+            <span class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-[10px] uppercase tracking-wider">Instant Results</span>
+          </div>
 
-            <form id="notfound-search-form" class="flex flex-col sm:flex-row gap-2.5">
-              <div class="flex items-center gap-3 flex-1 px-4 py-3 rounded-xl border-2 border-navy bg-white focus-within:ring-2 focus-within:ring-campaignYellow">
-                <svg class="w-5 h-5 text-navy shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
-                </svg>
-                <input
-                  id="notfound-search-input"
-                  type="text"
-                  autocomplete="off"
-                  placeholder="Type a topic, page, news update, or FPPC form..."
-                  class="w-full bg-transparent text-navy placeholder-navy/55 text-base font-medium focus:outline-none"
-                />
-              </div>
-              <button
-                type="submit"
-                class="btn-split btn-split-yellow px-7 py-3.5 rounded-xl font-heading font-extrabold text-sm uppercase tracking-wider shrink-0"
-              >
-                <span>Search &rarr;</span>
-              </button>
-            </form>
-
-            <div class="flex flex-wrap items-center gap-2 pt-0.5">
-              <span class="font-heading text-[11px] uppercase tracking-wider text-navy/65 mr-1">Try:</span>
-              <button type="button" data-quick-search="vision" class="px-2.5 py-1 rounded-lg border border-navy/25 bg-white hover:bg-campaignYellow hover:border-navy text-navy font-heading text-xs transition-colors">Our Vision</button>
-              <button type="button" data-quick-search="volunteer" class="px-2.5 py-1 rounded-lg border border-navy/25 bg-white hover:bg-campaignYellow hover:border-navy text-navy font-heading text-xs transition-colors">Volunteer</button>
-              <button type="button" data-quick-search="news" class="px-2.5 py-1 rounded-lg border border-navy/25 bg-white hover:bg-campaignYellow hover:border-navy text-navy font-heading text-xs transition-colors">News</button>
-              <button type="button" data-quick-search="fppc" class="px-2.5 py-1 rounded-lg border border-navy/25 bg-white hover:bg-campaignYellow hover:border-navy text-navy font-heading text-xs transition-colors">FPPC Filings</button>
-              <button type="button" data-quick-search="donate" class="px-2.5 py-1 rounded-lg border border-navy/25 bg-white hover:bg-campaignYellow hover:border-navy text-navy font-heading text-xs transition-colors">Donate</button>
-              <button type="button" data-quick-search="sign" class="px-2.5 py-1 rounded-lg border border-navy/25 bg-white hover:bg-campaignYellow hover:border-navy text-navy font-heading text-xs transition-colors">Lawn Signs</button>
+          <form id="page-404-search-form" class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <svg class="w-5 h-5 text-navy/60 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
+              </svg>
+              <input
+                id="page-404-search-input"
+                type="text"
+                autocomplete="off"
+                placeholder="Search pages, priorities, news, volunteer, FPPC..."
+                class="w-full pl-12 pr-4 py-3.5 rounded-xl border-2 border-navy bg-white text-navy placeholder-navy/50 text-base font-medium"
+              />
             </div>
+            <button type="submit" class="btn-split btn-split-yellow px-6 py-3.5 rounded-xl font-heading font-extrabold text-sm uppercase tracking-wider whitespace-nowrap">
+              <span>Search &rarr;</span>
+            </button>
+          </form>
+
+          <!-- One-Click Quick Search Chips -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="text-xs font-heading uppercase tracking-wider text-navy/65 mr-1">Popular:</span>
+            <button type="button" data-quick-search="vision" class="px-3 py-1.5 rounded-lg border border-navy/30 bg-white hover:bg-campaignYellow hover:border-navy text-navy text-xs font-heading uppercase tracking-wider transition-colors">Our Vision</button>
+            <button type="button" data-quick-search="volunteer" class="px-3 py-1.5 rounded-lg border border-navy/30 bg-white hover:bg-campaignYellow hover:border-navy text-navy text-xs font-heading uppercase tracking-wider transition-colors">Volunteer</button>
+            <button type="button" data-quick-search="news" class="px-3 py-1.5 rounded-lg border border-navy/30 bg-white hover:bg-campaignYellow hover:border-navy text-navy text-xs font-heading uppercase tracking-wider transition-colors">News</button>
+            <button type="button" data-quick-search="FPPC" class="px-3 py-1.5 rounded-lg border border-navy/30 bg-white hover:bg-campaignYellow hover:border-navy text-navy text-xs font-heading uppercase tracking-wider transition-colors">FPPC Filings</button>
+            <button type="button" data-quick-search="donate" class="px-3 py-1.5 rounded-lg border border-navy/30 bg-white hover:bg-campaignYellow hover:border-navy text-navy text-xs font-heading uppercase tracking-wider transition-colors">Donate</button>
+            <button type="button" data-quick-search="lawn sign" class="px-3 py-1.5 rounded-lg border border-navy/30 bg-white hover:bg-campaignYellow hover:border-navy text-navy text-xs font-heading uppercase tracking-wider transition-colors">Lawn Signs</button>
           </div>
         </div>
 
-        <!-- Primary Action Buttons -->
-        <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
-          <a href="/index.html" class="btn-split btn-split-yellow px-6 py-3.5 rounded-xl font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider">
-            <span>Back to Home &rarr;</span>
-          </a>
-          <button type="button" onclick="if(window.history.length > 1){ window.history.back(); } else { window.location.href='/index.html'; }" class="btn-split btn-split-dark-outline px-6 py-3.5 rounded-xl font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider">
-            <span>&larr; Go Back</span>
-          </button>
-          <a href="/donate.html" class="btn-split btn-split-dark-outline px-6 py-3.5 rounded-xl font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider">
-            <span>Chip In $28</span>
-          </a>
+        <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <a href="/index.html" class="btn-split btn-split-yellow px-6 py-3.5 rounded-xl font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider"><span>Back to Home</span></a>
+          <a href="/our-vision.html" class="btn-split btn-split-dark-outline px-6 py-3.5 rounded-xl font-heading font-extrabold text-xs sm:text-sm uppercase tracking-wider"><span>Explore Our Vision</span></a>
         </div>
       </div>
     </section>
 
-    <!-- Helpful Campaign Directory -->
-    <section class="flex-1 bg-ivory py-14 lg:py-16 border-b-2 border-navy">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="text-center max-w-2xl mx-auto space-y-2">
-          <p class="font-heading font-extrabold text-xs uppercase tracking-widest text-navy/65">Popular Destinations</p>
-          <h2 class="font-display-campaign text-4xl sm:text-5xl text-navy">Find What You're Looking For</h2>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          <a href="/meet-rylee.html" class="group bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 hover:bg-campaignYellow transition-colors">
-            <h3 class="font-display-campaign text-2xl sm:text-3xl text-navy mb-1">Meet Rylee</h3>
-            <p class="text-sm text-navy/80">Read Rylee Peak's story and why we're running for Mayor of Moreno Valley.</p>
+    <!-- Helpful Destinations & Report Broken Link -->
+    <section class="py-14 lg:py-20 bg-ivory border-b-2 border-navy">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <a href="/meet-rylee.html" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 hover:bg-campaignYellow/20 transition-colors flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-display-campaign text-2xl text-navy">Meet Rylee</h3>
+              <p class="text-sm text-navy/80 mt-1">Learn about Rylee's story and commitment to Moreno Valley.</p>
+            </div>
+            <span class="font-heading text-xs uppercase tracking-wider text-navy">Read Story &rarr;</span>
           </a>
 
-          <a href="/our-vision.html" class="group bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 hover:bg-campaignYellow transition-colors">
-            <h3 class="font-display-campaign text-2xl sm:text-3xl text-navy mb-1">Our Vision</h3>
-            <p class="text-sm text-navy/80">Explore our five core priorities for building A City That Works.</p>
+          <a href="/our-vision.html" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 hover:bg-campaignYellow/20 transition-colors flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-display-campaign text-2xl text-navy">Our Vision</h3>
+              <p class="text-sm text-navy/80 mt-1">Read our five starting priorities for a city that works.</p>
+            </div>
+            <span class="font-heading text-xs uppercase tracking-wider text-navy">See Platform &rarr;</span>
           </a>
 
-          <a href="/news.html" class="group bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 hover:bg-campaignYellow transition-colors">
-            <h3 class="font-display-campaign text-2xl sm:text-3xl text-navy mb-1">News &amp; Updates</h3>
-            <p class="text-sm text-navy/80">Announcements, upcoming neighborhood events, statements, and videos.</p>
+          <a href="/get-involved.html" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 hover:bg-campaignYellow/20 transition-colors flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-display-campaign text-2xl text-navy">Get Involved</h3>
+              <p class="text-sm text-navy/80 mt-1">Volunteer, request a lawn sign, or host a conversation.</p>
+            </div>
+            <span class="font-heading text-xs uppercase tracking-wider text-navy">Join Team &rarr;</span>
           </a>
 
-          <a href="/get-involved.html" class="group bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 hover:bg-campaignYellow transition-colors">
-            <h3 class="font-display-campaign text-2xl sm:text-3xl text-navy mb-1">Get Involved</h3>
-            <p class="text-sm text-navy/80">Volunteer with Team Rylee, knock doors, or host a community conversation.</p>
-          </a>
-
-          <a href="/transparency.html" class="group bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 hover:bg-campaignYellow transition-colors">
-            <h3 class="font-display-campaign text-2xl sm:text-3xl text-navy mb-1">Transparency Portal</h3>
-            <p class="text-sm text-navy/80">Browse our live campaign finance ledger and official FPPC filings.</p>
-          </a>
-
-          <a href="https://brand.voterylee.com/#sign-maker" target="_blank" rel="noopener noreferrer" class="group bg-navy text-ivory rounded-2xl border-2 border-navy shadow-editorial-yellow p-6 hover:bg-navy-light transition-colors">
-            <h3 class="font-display-campaign text-2xl sm:text-3xl text-campaignYellow mb-1">Supporter Sign Studio &nearr;</h3>
-            <p class="text-sm text-ivory/85">Make your own Rylee for Mayor lawn sign or social media graphic.</p>
+          <a href="/transparency.html" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 hover:bg-campaignYellow/20 transition-colors flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="font-display-campaign text-2xl text-navy">Transparency</h3>
+              <p class="text-sm text-navy/80 mt-1">View our open campaign finance ledger and FPPC filings.</p>
+            </div>
+            <span class="font-heading text-xs uppercase tracking-wider text-navy">Open Ledger &rarr;</span>
           </a>
         </div>
 
-        <!-- Broken Link Reporter (Submits directly to Firebase Admin Portal) -->
-        <div class="bg-ivory-warm rounded-2xl border-2 border-navy/25 p-6 sm:p-7 space-y-4">
-          <div>
-            <p class="font-heading font-bold text-base text-navy">Clicked a broken link from a flyer, QR code, or social post?</p>
-            <p class="text-xs sm:text-sm text-navy/75 mt-0.5">Send a quick report straight to Team Rylee so we can fix it right away.</p>
+        <!-- Broken Link Reporter -->
+        <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="space-y-1 max-w-xl">
+            <h2 class="font-display-campaign text-3xl text-navy">Found a Broken Link?</h2>
+            <p class="text-sm text-navy/80">
+              Let our team know what URL brought you here (<code id="missing-path-display" class="px-1.5 py-0.5 rounded bg-ivory-warm text-navy font-semibold">/</code>) so we can fix it right away.
+            </p>
           </div>
-
-          <form id="broken-link-form" class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-            <input
-              type="text"
-              id="broken-link-where"
-              name="whereFound"
-              placeholder="Where did you find this link? (optional)"
-              class="sm:col-span-5 px-4 py-2.5 rounded-xl border-2 border-navy bg-white text-navy placeholder-navy/50 text-sm font-medium"
-            />
-            <input
-              type="email"
-              id="broken-link-email"
-              name="email"
-              placeholder="Your email (optional)"
-              class="sm:col-span-4 px-4 py-2.5 rounded-xl border-2 border-navy bg-white text-navy placeholder-navy/50 text-sm font-medium"
-            />
-            <button
-              type="submit"
-              id="broken-link-submit"
-              class="sm:col-span-3 btn-split btn-split-blue px-5 py-2.5 rounded-xl font-heading font-extrabold text-xs uppercase tracking-wider"
-            >
-              <span>Report Link &rarr;</span>
-            </button>
-          </form>
-
-          <p id="broken-link-status" class="hidden text-xs sm:text-sm font-semibold text-navy"></p>
+          <button type="button" id="report-broken-link-btn" class="btn-split btn-split-blue px-5 py-3 rounded-xl font-heading text-xs uppercase tracking-wider shrink-0">
+            <span>Report This Link</span>
+          </button>
         </div>
       </div>
     </section>
   </main>
 
   <!-- Campaign Footer -->
-  <footer class="bg-navy-deep text-ivory">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="flex flex-col items-center text-center gap-4">
+  <footer class="bg-navy-deep text-ivory border-t-4 border-campaignYellow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-ivory/15">
+        <div class="lg:col-span-4 space-y-4">
+          <a href="/index.html" class="inline-block">
+            <img
+              src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/Sideways%20Logo.svg"
+              onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/Sideways%20Logo.png';}"
+              alt="Rylee for Mayor"
+              loading="lazy"
+              decoding="async"
+              class="h-12 w-auto brightness-0 invert"
+            />
+          </a>
+          <p class="font-display-campaign text-2xl text-campaignYellow">A City That Works.</p>
+          <p class="text-sm text-ivory/75 leading-relaxed max-w-sm">
+            A grassroots movement for Mayor of Moreno Valley, California in 2028. Listening to residents, investing responsibly, and delivering results.
+          </p>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Campaign</h3>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li><a href="/index.html" class="hover:text-campaignYellow transition-colors">Home</a></li>
+            <li><a href="/meet-rylee.html" class="hover:text-campaignYellow transition-colors">Meet Rylee</a></li>
+            <li><a href="/our-vision.html" class="hover:text-campaignYellow transition-colors">Our Vision</a></li>
+            <li><a href="/news.html" class="hover:text-campaignYellow transition-colors">News &amp; Updates</a></li>
+            <li><a href="/get-involved.html" class="hover:text-campaignYellow transition-colors">Get Involved</a></li>
+            <li><a href="/transparency.html" class="hover:text-campaignYellow transition-colors">Transparency Portal</a></li>
+            <li><a href="/donate.html" class="hover:text-campaignYellow transition-colors">Donate</a></li>
+            <li><a href="https://brand.voterylee.com/#sign-maker" target="_blank" rel="noopener noreferrer" class="text-campaignYellow hover:underline transition-colors">Supporter Sign Studio &nearr;</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Contact</h3>
+          <ul class="space-y-2.5 text-sm text-ivory/80">
+            <li>General: <a href="mailto:info@voterylee.com" data-cms="general-email" class="text-ivory hover:text-campaignYellow underline underline-offset-2 transition-colors">info@voterylee.com</a></li>
+            <li>Press: <a href="mailto:press@voterylee.com" data-cms="press-email" class="text-ivory hover:text-campaignYellow underline underline-offset-2 transition-colors">press@voterylee.com</a></li>
+            <li>Moreno Valley, California</li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Take Action</h3>
+          <a href="/donate.html" class="btn-split btn-split-yellow block text-center px-4 py-3 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Donate Now</span></a>
+          <a href="/get-involved.html" class="btn-split btn-split-dark-outline block text-center px-4 py-3 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Volunteer</span></a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col items-center text-center gap-4">
         <div data-cms="disclaimer" class="inline-block border-2 border-ivory/60 px-6 py-3 rounded-lg text-xs sm:text-sm font-heading font-bold tracking-wide text-ivory">
           Paid for by Rylee Peak for Mayor 2028 | FPPC information pending
         </div>
@@ -316,245 +297,146 @@
     </div>
   </div>
 
-  <!-- Mobile menu fallback in case of nested paths -->
-  <script>
-    window.toggleMobileMenu = window.toggleMobileMenu || function () {
-      var menu = document.getElementById('mobile-menu');
-      var btn = document.getElementById('mobile-menu-btn');
-      var openIcon = document.getElementById('menu-icon-open');
-      var closeIcon = document.getElementById('menu-icon-close');
-      if (!menu) return;
-      var isHidden = menu.classList.toggle('hidden');
-      if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
-      if (openIcon) openIcon.classList.toggle('hidden', !isHidden);
-      if (closeIcon) closeIcon.classList.toggle('hidden', isHidden);
-    };
-
-    // Show overlay immediately if the path looks like a potential custom short link (/slug)
-    (function () {
-      var rawPath = window.location.pathname || '';
-      var slug = rawPath.replace(/^\/+|\/+$/g, '').toLowerCase();
-      if (slug && slug !== '404' && slug !== '404.html' && slug.indexOf('/') === -1) {
-        var overlay = document.getElementById('shortlink-redirect-overlay');
-        if (overlay) overlay.classList.remove('hidden');
-      }
-    })();
-
-    // 404 Smart Typo Detector & Search Bar (runs only after confirming URL is not a custom short link)
-    window.init404Experience = function () {
-      if (window.__404ExperienceInitialized) return;
-      window.__404ExperienceInitialized = true;
-
-      var rawPath = window.location.pathname || '';
-      var lower = rawPath.toLowerCase();
-
-      // Show the attempted URL path cleanly (skip when previewing /404.html directly)
-      var pill = document.getElementById('missing-path-pill');
-      if (pill && rawPath && rawPath !== '/' && !lower.endsWith('/404.html') && lower !== '/404') {
-        pill.textContent = rawPath;
-        pill.classList.remove('hidden');
-      }
-
-      // Match common typos or shortcut URLs to real campaign pages
-      var routes = [
-        { keys: ['donate', 'give', 'chip', 'actblue', 'contribut', 'fund'], title: 'Donate to Rylee for Mayor', desc: 'Fuel our grassroots campaign for Moreno Valley.', url: '/donate.html' },
-        { keys: ['volunteer', 'involve', 'join', 'help', 'canvass', 'host', 'team'], title: 'Get Involved', desc: 'Sign up to volunteer or host a community conversation.', url: '/get-involved.html' },
-        { keys: ['vision', 'issue', 'platform', 'plan', 'policy', 'priorit'], title: 'Our Vision', desc: 'Read our five starting priorities for A City That Works.', url: '/our-vision.html' },
-        { keys: ['meet', 'rylee', 'about', 'bio', 'story', 'candidate'], title: 'Meet Rylee Peak', desc: 'Learn about Rylee and why we are running for Mayor.', url: '/meet-rylee.html' },
-        { keys: ['news', 'update', 'blog', 'press', 'event', 'statement', 'video'], title: 'News & Updates', desc: 'Read the latest campaign announcements and events.', url: '/news.html' },
-        { keys: ['transparen', 'finance', 'fppc', 'ledger', 'money', 'budget', 'filing'], title: 'Transparency Portal', desc: 'View our live public ledger and official FPPC filings.', url: '/transparency.html' },
-        { keys: ['sign', 'yard', 'lawn', 'brand', 'logo', 'graphic'], title: 'Supporter Sign Studio', desc: 'Create your own custom lawn sign or social graphic.', url: 'https://brand.voterylee.com/#sign-maker' },
-        { keys: ['admin', 'login', 'dashboard', 'cms', 'edit'], title: 'Campaign Admin Portal', desc: 'Sign in to manage site settings, news, and filings.', url: '/admin.html' }
-      ];
-
-      var match = routes.find(function (r) {
-        return r.keys.some(function (k) { return lower.indexOf(k) !== -1; });
-      });
-
-      if (match) {
-        var box = document.getElementById('smart-suggestion');
-        var titleEl = document.getElementById('smart-suggestion-title');
-        var descEl = document.getElementById('smart-suggestion-desc');
-        var linkEl = document.getElementById('smart-suggestion-link');
-        var statusEl = document.getElementById('redirect-status-text');
-        var cancelBtn = document.getElementById('cancel-redirect-btn');
-
-        if (box && titleEl && descEl && linkEl) {
-          titleEl.textContent = match.title;
-          descEl.textContent = match.desc;
-          linkEl.href = match.url;
-          box.classList.remove('hidden');
-
-          // 5-second countdown before automatically redirecting
-          var secondsLeft = 5;
-          var redirectTimer = setInterval(function () {
-            secondsLeft -= 1;
-            if (secondsLeft > 0) {
-              if (statusEl) {
-                statusEl.innerHTML = 'Redirecting automatically in <span id="redirect-countdown" class="font-heading font-extrabold underline">' + secondsLeft + '</span> ' + (secondsLeft === 1 ? 'second' : 'seconds') + '...';
-              }
-            } else {
-              clearInterval(redirectTimer);
-              if (statusEl) {
-                statusEl.textContent = 'Redirecting now...';
-              }
-              window.location.href = match.url;
-            }
-          }, 1000);
-
-          function stopAutoRedirect(message) {
-            if (redirectTimer) {
-              clearInterval(redirectTimer);
-              redirectTimer = null;
-            }
-            if (statusEl) {
-              statusEl.textContent = message || 'Auto-redirect canceled. Click Go Now whenever you are ready.';
-            }
-            if (cancelBtn) {
-              cancelBtn.classList.add('hidden');
-            }
-          }
-
-          if (cancelBtn) {
-            cancelBtn.addEventListener('click', function () {
-              stopAutoRedirect();
-            });
-          }
-
-          // Pause redirect if visitor starts typing in the broken link form or search bar
-          var brokenForm = document.getElementById('broken-link-form');
-          if (brokenForm) {
-            brokenForm.addEventListener('focusin', function () {
-              stopAutoRedirect('Auto-redirect paused while you report this link.');
-            });
-          }
-
-          var searchForm = document.getElementById('notfound-search-form');
-          if (searchForm) {
-            searchForm.addEventListener('focusin', function () {
-              stopAutoRedirect('Auto-redirect paused while you search.');
-            });
-          }
-        }
-      }
-
-      // Wire the prominent 404 search bar to the universal site search modal
-      var notFoundSearchForm = document.getElementById('notfound-search-form');
-      var notFoundSearchInput = document.getElementById('notfound-search-input');
-      if (notFoundSearchForm && notFoundSearchInput) {
-        notFoundSearchForm.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var query = (notFoundSearchInput.value || '').trim();
-          if (typeof window.openSiteSearch === 'function') {
-            window.openSiteSearch(query);
-          }
-        });
-      }
-
-      // Wire quick-search suggestion chips on the 404 card
-      document.querySelectorAll('[data-quick-search]').forEach(function (chip) {
-        chip.addEventListener('click', function () {
-          var q = chip.getAttribute('data-quick-search') || '';
-          if (notFoundSearchInput) notFoundSearchInput.value = q;
-          if (typeof window.openSiteSearch === 'function') {
-            window.openSiteSearch(q);
-          }
-        });
-      });
-    };
-  </script>
-
-  <!-- Custom Short-Link Redirect Engine + Broken Link Reporter (Firebase Firestore) -->
+  <!-- Short-Link Redirect Engine + Smart 404 Helper -->
   <script type="module">
-    import { db, ensureVisitorAuth, collection, doc, getDoc, addDoc, serverTimestamp } from "/firebase-config.js";
+    import { db, doc, getDoc, addDoc, collection, serverTimestamp, ensureVisitorAuth } from "/firebase-config.js";
 
     const overlay = document.getElementById("shortlink-redirect-overlay");
-    const statusTitle = document.getElementById("shortlink-status-title");
-    const statusSub = document.getElementById("shortlink-status-sub");
-    const manualBtn = document.getElementById("shortlink-manual-btn");
+    const statusText = document.getElementById("shortlink-status-text");
+    const rawPath = window.location.pathname || "/";
+    const cleanSlug = rawPath.replace(/^\/+|\/+$/g, "").toLowerCase();
 
-    async function checkShortLink() {
-      const rawPath = window.location.pathname || "";
-      const slug = rawPath.replace(/^\/+|\/+$/g, "").toLowerCase();
+    const missingPathEl = document.getElementById("missing-path-display");
+    if (missingPathEl) missingPathEl.textContent = rawPath;
 
-      if (slug && slug !== "404" && slug !== "404.html" && slug.indexOf("/") === -1) {
+    let redirectTimer = null;
+
+    function stopAutoRedirect() {
+      if (redirectTimer) {
+        clearInterval(redirectTimer);
+        redirectTimer = null;
+      }
+      const box = document.getElementById("typo-redirect-box");
+      if (box) box.classList.add("hidden");
+    }
+
+    function checkSmartTypoRedirect() {
+      const slug = cleanSlug.replace(/\.html$/i, "");
+      if (!slug || slug === "404") return;
+
+      const ROUTE_MAP = [
+        { keys: ["home", "main", "start", "index"], target: "/index.html", label: "Home Page" },
+        { keys: ["meet", "about", "bio", "rylee", "candidate", "story"], target: "/meet-rylee.html", label: "Meet Rylee" },
+        { keys: ["vision", "plan", "platform", "issues", "policy", "priorities"], target: "/our-vision.html", label: "Our Vision" },
+        { keys: ["news", "updates", "press", "blog", "events", "media"], target: "/news.html", label: "News & Updates" },
+        { keys: ["volunteer", "involved", "get-involved", "join", "help", "sign", "signs", "yard-sign"], target: "/get-involved.html", label: "Get Involved" },
+        { keys: ["donate", "contribute", "give", "actblue", "support"], target: "/donate.html", label: "Donate" },
+        { keys: ["transparency", "finance", "fppc", "ledger", "money", "filings"], target: "/transparency.html", label: "Transparency Portal" }
+      ];
+
+      const match = ROUTE_MAP.find(r => r.keys.some(k => slug === k || slug.includes(k)));
+      if (!match) return;
+
+      const box = document.getElementById("typo-redirect-box");
+      const msg = document.getElementById("typo-redirect-msg");
+      const goLink = document.getElementById("typo-redirect-go");
+      const cancelBtn = document.getElementById("typo-redirect-cancel");
+      if (!box || !msg || !goLink) return;
+
+      goLink.href = match.target;
+      let seconds = 5;
+      msg.innerHTML = 'Redirecting to <strong>' + match.label + '</strong> in <span id="typo-countdown">' + seconds + '</span> seconds...';
+      box.classList.remove("hidden");
+
+      if (cancelBtn) {
+        cancelBtn.addEventListener("click", stopAutoRedirect);
+      }
+
+      redirectTimer = setInterval(() => {
+        seconds -= 1;
+        const cd = document.getElementById("typo-countdown");
+        if (cd) cd.textContent = String(Math.max(0, seconds));
+        if (seconds <= 0) {
+          clearInterval(redirectTimer);
+          redirectTimer = null;
+          window.location.href = match.target;
+        }
+      }, 1000);
+    }
+
+    async function checkCustomShortLink() {
+      // Only query Firestore for single-segment slugs (not 404.html or nested asset paths)
+      const isCandidateSlug = cleanSlug && !cleanSlug.includes("/") && !cleanSlug.includes(".") && cleanSlug !== "404";
+      if (isCandidateSlug) {
         try {
-          const snap = await getDoc(doc(db, "short_links", slug));
+          const snap = await getDoc(doc(db, "short_links", cleanSlug));
           if (snap.exists()) {
             const data = snap.data() || {};
-            let targetUrl = (data.url || "").trim();
-            if (targetUrl) {
-              if (!/^https?:\/\//i.test(targetUrl) && !targetUrl.startsWith("/")) {
-                targetUrl = "https://" + targetUrl;
-              }
-              if (statusTitle) statusTitle.textContent = data.label ? data.label : "Redirecting Now...";
-              if (statusSub) statusSub.textContent = "Sending you to " + targetUrl;
-              if (manualBtn) {
-                manualBtn.href = targetUrl;
-                manualBtn.classList.remove("hidden");
-              }
-              window.location.replace(targetUrl);
+            if (data.url) {
+              if (statusText) statusText.textContent = "Redirecting...";
+              window.location.replace(data.url);
               return;
             }
           }
-        } catch (err) {
-          console.error("Short link lookup error:", err);
+        } catch (e) {
+          // Fall through cleanly to the 404 page if offline
         }
       }
-
-      // Not a custom short link: hide overlay and launch normal 404 experience
       if (overlay) overlay.classList.add("hidden");
-      if (typeof window.init404Experience === "function") {
-        window.init404Experience();
-      }
+      checkSmartTypoRedirect();
     }
 
-    checkShortLink();
-
-    const form = document.getElementById("broken-link-form");
-    const submitBtn = document.getElementById("broken-link-submit");
-    const statusEl = document.getElementById("broken-link-status");
-
-    if (form) {
-      form.addEventListener("submit", async (e) => {
+    // Wire up Prominent 404 Search Bar & Quick Search Chips
+    const searchForm = document.getElementById("page-404-search-form");
+    const searchInput = document.getElementById("page-404-search-input");
+    if (searchInput) {
+      searchInput.addEventListener("focus", stopAutoRedirect);
+      searchInput.addEventListener("input", stopAutoRedirect);
+    }
+    if (searchForm) {
+      searchForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const whereFound = (document.getElementById("broken-link-where").value || "").trim();
-        const email = (document.getElementById("broken-link-email").value || "").trim();
-        const brokenUrl = window.location.href || window.location.pathname || "/404";
+        stopAutoRedirect();
+        const q = searchInput ? searchInput.value.trim() : "";
+        if (window.openSiteSearch) window.openSiteSearch(q);
+      });
+    }
+    document.querySelectorAll("[data-quick-search]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopAutoRedirect();
+        const term = btn.getAttribute("data-quick-search") || "";
+        if (window.openSiteSearch) window.openSiteSearch(term);
+      });
+    });
 
-        submitBtn.disabled = true;
-        const submitLabel = submitBtn.querySelector("span") || submitBtn;
-        submitLabel.textContent = "Sending...";
-        statusEl.classList.add("hidden");
-
+    // Broken Link Reporter
+    const reportBtn = document.getElementById("report-broken-link-btn");
+    if (reportBtn) {
+      reportBtn.addEventListener("click", async () => {
+        const label = reportBtn.querySelector("span") || reportBtn;
+        reportBtn.disabled = true;
+        label.textContent = "Reporting...";
         try {
           await ensureVisitorAuth();
           await addDoc(collection(db, "submissions"), {
-            formType: "Broken Link",
-            name: "404 Report",
-            email: email,
-            topic: window.location.pathname || brokenUrl,
-            message: "Broken URL: " + brokenUrl + (whereFound ? " | Found at: " + whereFound : ""),
+            formType: "Broken Link (404)",
+            message: "Missing path: " + rawPath + (document.referrer ? " (from: " + document.referrer + ")" : ""),
             createdAt: serverTimestamp()
           });
-
-          form.reset();
-          statusEl.textContent = "Thanks! We logged this broken link and Team Rylee will take a look.";
-          statusEl.classList.remove("hidden");
-          submitLabel.textContent = "Reported!";
-          if (window.showToast) {
-            window.showToast("Broken link reported to Team Rylee. Thank you!");
-          }
-        } catch (err) {
-          console.error("Broken link report error:", err);
-          statusEl.textContent = "Could not send the report right now. Please try again in a moment.";
-          statusEl.classList.remove("hidden");
-          submitBtn.disabled = false;
-          submitLabel.innerHTML = "Report Link &rarr;";
+          label.textContent = "Reported \u2713";
+          if (window.showToast) window.showToast("Thanks! Our team has been notified about this broken link.");
+        } catch (e) {
+          reportBtn.disabled = false;
+          label.textContent = "Report This Link";
+          if (window.showToast) window.showToast("Could not send report right now. Please try again.");
         }
       });
     }
+
+    checkCustomShortLink();
   </script>
-  <script src="/campaign.js"></script>
+
+  <!-- Universal Campaign Script -->
+  <script src="/campaign.js" defer></script>
 </body>
 </html>

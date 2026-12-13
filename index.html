@@ -11,38 +11,25 @@
   <link rel="icon" type="image/png" href="https://brand.voterylee.com/Logos/W:%20Background/PNG/For%20MV%20Logo.png" />
   <link rel="apple-touch-icon" href="https://brand.voterylee.com/Logos/W:%20Background/PNG/For%20MV%20Logo.png" />
 
+  <!-- Performance Resource Hints -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin />
+  <link rel="preconnect" href="https://brand.voterylee.com" crossorigin />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link rel="dns-prefetch" href="https://api.voterylee.com" />
+  <link rel="modulepreload" href="firebase-config.js" />
+
   <link rel="stylesheet" href="https://use.typekit.net/cri4jyk.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" /></noscript>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: { DEFAULT: '#1B285F', deep: '#111A42', light: '#293A82', muted: '#3A4A8C' },
-            campaignYellow: { DEFAULT: '#F2C94C', hover: '#E4B833', soft: '#F9E6A2' },
-            ivory: { DEFAULT: '#F9F9F4', warm: '#F1F0E4' }
-          },
-          fontFamily: {
-            display: ['"kensington"', 'Anton', 'Impact', 'sans-serif'],
-            heading: ['"halyard-display"', 'system-ui', '-apple-system', 'sans-serif'],
-            sans: ['"halyard-text"', 'system-ui', '-apple-system', 'sans-serif']
-          },
-          boxShadow: {
-            'editorial-navy': '6px 6px 0px #1B285F',
-            'editorial-yellow': '6px 6px 0px #F2C94C',
-            'editorial-sm': '4px 4px 0px #1B285F'
-          }
-        }
-      }
-    };
-  </script>
-
-  <!-- Universal Campaign Stylesheet -->
+  <!-- Static Compiled Tailwind CSS & Universal Campaign Stylesheet -->
+  <link rel="stylesheet" href="tailwind.css" />
   <link rel="stylesheet" href="styles.css" />
+
   <!-- Home-Only Styles: Flowing Hover Gradient on Featured $28 Banner Button -->
   <style>
     .donate-btn-featured {
@@ -103,6 +90,8 @@
             src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/Sideways%20Logo.svg"
             onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/Sideways%20Logo.png';}"
             alt="Rylee for Mayor"
+            fetchpriority="high"
+            decoding="async"
             class="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]"
           />
         </a>
@@ -226,6 +215,8 @@
               src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/For%20MV%20Logo.svg"
               onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/For%20MV%20Logo.png';}"
               alt="For Moreno Valley"
+              loading="lazy"
+              decoding="async"
               class="h-14 w-auto brightness-0 invert"
             />
             <blockquote class="font-display-campaign text-3xl sm:text-4xl text-campaignYellow leading-tight">
@@ -463,6 +454,8 @@
               src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/Sideways%20Logo.svg"
               onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/Sideways%20Logo.png';}"
               alt="Rylee for Mayor"
+              loading="lazy"
+              decoding="async"
               class="h-12 w-auto brightness-0 invert"
             />
           </a>
@@ -546,6 +539,6 @@
   </div>
 
   <!-- Universal Campaign Script -->
-  <script src="campaign.js"></script>
+  <script src="campaign.js" defer></script>
 </body>
 </html>

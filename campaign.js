@@ -224,12 +224,27 @@
     const url = window.location.origin && window.location.origin !== 'null'
       ? window.location.origin
       : 'https://voterylee.com';
+    const fallbackCopy = () => {
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        window.showToast('Campaign link copied! Share it with neighbors in Moreno Valley.');
+      } catch (e) {
+        window.showToast('Share our campaign link: ' + url);
+      }
+      document.body.removeChild(ta);
+    };
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url)
         .then(() => window.showToast('Campaign link copied! Share it with neighbors in Moreno Valley.'))
-        .catch(() => window.showToast('Share our campaign link: ' + url));
+        .catch(fallbackCopy);
     } else {
-      window.showToast('Share our campaign link: ' + url);
+      fallbackCopy();
     }
   };
 
@@ -448,7 +463,7 @@
   };
 
   // ---------------------------------------------------------------------------
-  // 5. Apply Live Firestore Site Settings
+  // 5. Apply Live Firestore Site Settings & Media Server Upload
   // ---------------------------------------------------------------------------
   window.handleMediaUnavailable = function (imgEl, label) {
     if (!imgEl || imgEl.dataset.fallbackApplied === '1') return;
@@ -503,7 +518,8 @@
     const box = document.querySelector(selector);
     if (!box) return;
     if (url && url.trim() !== '') {
-      box.innerHTML = `<img src="${escapeHtml(url.trim())}" alt="${escapeHtml(altText)}" onerror="window.handleMediaUnavailable(this, 'Photo Temporarily Unavailable')" class="w-full h-full object-cover" />`;
+      const priorityAttr = selector.indexOf('hero') !== -1 ? 'fetchpriority="high"' : 'loading="lazy"';
+      box.innerHTML = `<img src="${escapeHtml(url.trim())}" alt="${escapeHtml(altText)}" ${priorityAttr} decoding="async" onerror="window.handleMediaUnavailable(this, 'Photo Temporarily Unavailable')" class="w-full h-full object-cover" />`;
       box.classList.remove('p-6', 'photo-placeholder-grid');
     } else if (placeholderHtml) {
       box.innerHTML = placeholderHtml;
@@ -539,7 +555,9 @@
         if (el.tagName === 'A') el.setAttribute('href', 'mailto:' + settings.pressEmail);
       });
       document.querySelectorAll('[data-cms="press-email-btn"]').forEach(el => {
-        el.textContent = settings.pressEmail;
+        const span = el.querySelector('span');
+        if (span) span.textContent = settings.pressEmail;
+        else el.textContent = settings.pressEmail;
         el.setAttribute('href', 'mailto:' + settings.pressEmail);
       });
     }
@@ -575,7 +593,7 @@
   }
 
   // ---------------------------------------------------------------------------
-  // 6. Newsroom Rendering & Article Modal
+  // 6. Newsroom Rendering, Skeletons & Article Modal
   // ---------------------------------------------------------------------------
   function ensureArticleModal() {
     if (document.getElementById('cms-article-modal')) return;
@@ -655,14 +673,14 @@
     const postAttr = item.id ? `data-cms-news-photo="${escapeHtml(item.id)}" data-cms-news-idx="${index}"` : '';
     const mediaHtml = hasImg
       ? `<div ${postAttr} class="h-48 relative border-b-2 border-navy overflow-hidden bg-navy">
-           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" onerror="window.handleMediaUnavailable(this, 'Photo Temporarily Unavailable')" class="w-full h-full object-cover" />
+           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onerror="window.handleMediaUnavailable(this, 'Photo Temporarily Unavailable')" class="w-full h-full object-cover" />
            <span class="absolute top-3 left-3 z-[2] px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-[11px] uppercase tracking-wider shadow-sm">${escapeHtml(item.category)}</span>
          </div>`
       : `<div ${postAttr} class="h-44 relative bg-navy photo-placeholder-grid p-5 flex flex-col justify-between border-b-2 border-navy">
            <div class="flex items-center justify-between">
              <span class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading font-extrabold text-[11px] uppercase tracking-wider">${escapeHtml(item.category)}</span>
            </div>
-           <p class="text-xs text-ivory/70 font-medium">Add a photo anytime in Admin Portal</p>
+           <p class="text-xs text-ivory/70 font-medium">Add a photo anytime in the Admin Portal</p>
          </div>`;
 
     return `
@@ -680,6 +698,32 @@
         </div>
       </article>
     `;
+  }
+
+  function renderNewsSkeletons() {
+    const skeletonCard = `
+      <div class="bg-white rounded-2xl border-2 border-navy/25 overflow-hidden animate-pulse">
+        <div class="h-44 bg-navy/15"></div>
+        <div class="p-6 space-y-3">
+          <div class="h-3 w-24 rounded bg-navy/15"></div>
+          <div class="h-6 w-3/4 rounded bg-navy/20"></div>
+          <div class="h-3 w-full rounded bg-navy/10"></div>
+          <div class="h-3 w-5/6 rounded bg-navy/10"></div>
+        </div>
+      </div>
+    `;
+    const homeGrid = document.getElementById('home-updates-grid');
+    if (homeGrid) homeGrid.innerHTML = skeletonCard.repeat(3);
+    const newsGrid = document.getElementById('news-page-grid');
+    if (newsGrid) newsGrid.innerHTML = skeletonCard.repeat(3);
+  }
+
+  function sortPostsNewestFirst(posts) {
+    return posts.sort((a, b) => {
+      const aSec = (a.createdAt && typeof a.createdAt.seconds === 'number') ? a.createdAt.seconds : 0;
+      const bSec = (b.createdAt && typeof b.createdAt.seconds === 'number') ? b.createdAt.seconds : 0;
+      return bSec - aSec;
+    });
   }
 
   function renderNewsGrids() {
@@ -998,12 +1042,8 @@
       btn.type = 'button';
       btn.setAttribute('aria-label', 'Search website');
       btn.setAttribute('title', 'Search site (' + shortcutLabel + ')');
-      btn.className = 'btn-editorial px-3.5 py-2 rounded-lg bg-white border-2 border-navy shadow-[2px_2px_0px_#1B285F] text-navy hover:bg-campaignYellow transition-colors flex items-center gap-2';
-      btn.innerHTML = `
-        <svg class="w-4 h-4 shrink-0 text-navy" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" /></svg>
-        <span class="font-heading text-xs uppercase tracking-wider">Search</span>
-        <kbd class="hidden xl:inline-block px-1.5 py-0.5 rounded bg-ivory-warm border border-navy/25 font-sans text-[10px] font-semibold text-navy/75">${shortcutLabel}</kbd>
-      `;
+      btn.className = 'p-2.5 rounded-lg border-2 border-navy/25 text-navy hover:border-navy hover:bg-campaignYellow transition-colors flex items-center justify-center';
+      btn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" /></svg>`;
       btn.addEventListener('click', () => window.openSiteSearch());
       desktopActions.insertBefore(btn, desktopActions.firstChild);
     }
@@ -1014,33 +1054,10 @@
       mBtn.id = 'mobile-search-btn';
       mBtn.type = 'button';
       mBtn.setAttribute('aria-label', 'Search website');
-      mBtn.className = 'px-3 py-2 rounded-lg bg-white border-2 border-navy text-navy hover:bg-campaignYellow transition-colors flex items-center gap-1.5';
-      mBtn.innerHTML = `
-        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" /></svg>
-        <span class="hidden sm:inline font-heading text-xs uppercase tracking-wider">Search</span>
-      `;
+      mBtn.className = 'p-2.5 rounded-lg border-2 border-navy/25 text-navy hover:border-navy hover:bg-campaignYellow transition-colors flex items-center justify-center';
+      mBtn.innerHTML = `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" /></svg>`;
       mBtn.addEventListener('click', () => window.openSiteSearch());
       mobileActions.insertBefore(mBtn, mobileActions.firstChild);
-    }
-
-    const mobileMenuInner = document.querySelector('#mobile-menu > div');
-    if (mobileMenuInner && !document.getElementById('mobile-menu-search-btn')) {
-      const menuSearchBtn = document.createElement('button');
-      menuSearchBtn.id = 'mobile-menu-search-btn';
-      menuSearchBtn.type = 'button';
-      menuSearchBtn.className = 'w-full mb-3 px-4 py-3 rounded-xl bg-ivory text-navy border-2 border-campaignYellow flex items-center justify-between gap-3 text-left';
-      menuSearchBtn.innerHTML = `
-        <span class="flex items-center gap-2.5 text-sm font-medium text-navy/75">
-          <svg class="w-4 h-4 text-navy shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" /></svg>
-          Search pages, vision, news...
-        </span>
-        <span class="px-2 py-0.5 rounded bg-campaignYellow text-navy font-heading text-[10px] uppercase tracking-wider">Go</span>
-      `;
-      menuSearchBtn.addEventListener('click', () => {
-        window.toggleMobileMenu();
-        window.openSiteSearch();
-      });
-      mobileMenuInner.insertBefore(menuSearchBtn, mobileMenuInner.firstChild);
     }
   }
 
@@ -1052,13 +1069,10 @@
       if (!searchNewsLoaded) {
         tasks.push((async () => {
           try {
-            let snap;
-            try {
-              snap = await fb.getDocs(fb.query(fb.collection(fb.db, 'news'), fb.orderBy('createdAt', 'desc')));
-            } catch (e) {
-              snap = await fb.getDocs(fb.collection(fb.db, 'news'));
+            const snap = await fb.getDocs(fb.collection(fb.db, 'news'));
+            if (snap && !snap.empty) {
+              cmsPosts = sortPostsNewestFirst(snap.docs.map(d => ({ id: d.id, ...d.data() })));
             }
-            if (snap && !snap.empty) cmsPosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
           } catch (e) {}
           searchNewsLoaded = true;
         })());
@@ -1303,7 +1317,9 @@
   async function initSite() {
     injectSearchButtons();
     initDonateFromUrl();
-    renderNewsGrids();
+
+    const needsNews = Boolean(document.getElementById('home-updates-grid') || document.getElementById('news-page-grid'));
+    if (needsNews) renderNewsSkeletons();
 
     try {
       const fb = await getFirebase();
@@ -1321,27 +1337,29 @@
           console.error('Error loading site settings from Firestore:', e);
         }
       })();
-      await settingsLoadPromise;
 
-      if (document.getElementById('home-updates-grid') || document.getElementById('news-page-grid')) {
-        try {
-          let newsSnap;
+      const tasks = [settingsLoadPromise];
+
+      if (needsNews) {
+        tasks.push((async () => {
           try {
-            newsSnap = await fb.getDocs(fb.query(fb.collection(fb.db, 'news'), fb.orderBy('createdAt', 'desc')));
-          } catch (orderErr) {
-            newsSnap = await fb.getDocs(fb.collection(fb.db, 'news'));
-          }
-          if (newsSnap && !newsSnap.empty) {
-            cmsPosts = newsSnap.docs.map(d => ({ id: d.id, ...d.data() }));
-            searchNewsLoaded = true;
+            const newsSnap = await fb.getDocs(fb.collection(fb.db, 'news'));
+            if (newsSnap && !newsSnap.empty) {
+              cmsPosts = sortPostsNewestFirst(newsSnap.docs.map(d => ({ id: d.id, ...d.data() })));
+              searchNewsLoaded = true;
+            }
+          } catch (e) {
+            console.error('Error loading news posts from Firestore:', e);
+          } finally {
             renderNewsGrids();
           }
-        } catch (e) {
-          console.error('Error loading news posts from Firestore:', e);
-        }
+        })());
       }
+
+      await Promise.all(tasks);
     } catch (e) {
       console.error('Firebase module load error:', e);
+      if (needsNews) renderNewsGrids();
     }
   }
 
