@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin Portal | Rylee for Mayor</title>
-  <meta name="robots" content="noindex, nofollow" />
+  <title>Transparency Portal | Rylee for Mayor | Moreno Valley, CA</title>
+  <meta name="description" content="Open campaign finance ledger and FPPC transparency portal for Rylee for Mayor of Moreno Valley." />
 
   <!-- Favicon (For/MV Logo) -->
   <link rel="icon" type="image/svg+xml" href="https://brand.voterylee.com/Logos/W:%20Background/SVG/For%20MV%20Logo.svg" />
@@ -17,7 +17,6 @@
   <link rel="preconnect" href="https://brand.voterylee.com" crossorigin />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
-  <link rel="dns-prefetch" href="https://api.voterylee.com" />
   <link rel="modulepreload" href="firebase-config.js" />
 
   <link rel="stylesheet" href="https://use.typekit.net/cri4jyk.css" />
@@ -30,747 +29,406 @@
   <link rel="stylesheet" href="tailwind.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="antialiased selection:bg-campaignYellow selection:text-navy min-h-screen flex flex-col">
+<body class="antialiased selection:bg-campaignYellow selection:text-navy">
 
-  <!-- Top Admin Header -->
-  <header class="sticky top-0 z-40 bg-navy text-ivory border-b-4 border-campaignYellow">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-4">
-        <a href="index.html" class="flex items-center gap-3">
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b-2 border-navy no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3 group focus:outline-none" aria-label="Rylee for Mayor Home">
           <img
             src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/Sideways%20Logo.svg"
             onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/Sideways%20Logo.png';}"
             alt="Rylee for Mayor"
             fetchpriority="high"
             decoding="async"
-            class="h-10 w-auto brightness-0 invert"
+            class="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]"
           />
         </a>
-        <span class="hidden sm:inline-block px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-xs uppercase tracking-wider">Admin</span>
-      </div>
 
-      <div class="flex items-center gap-3">
-        <a href="index.html" class="btn-split btn-split-dark-outline px-3.5 py-2 rounded-lg font-heading text-xs uppercase tracking-wider">
-          <span>View Site &nearr;</span>
-        </a>
-        <div id="admin-user-bar" class="hidden items-center gap-3">
-          <span id="admin-user-email" class="hidden md:inline text-xs text-ivory/80 font-medium"></span>
-          <button type="button" id="logout-btn" class="btn-split btn-split-yellow px-4 py-2 rounded-lg font-heading text-xs uppercase tracking-wider">
-            <span>Sign Out</span>
+        <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Home</a>
+          <a href="meet-rylee.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Meet Rylee</a>
+          <a href="our-vision.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Our Vision</a>
+          <a href="news.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">News &amp; Updates</a>
+          <a href="get-involved.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Get Involved</a>
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="get-involved.html" class="btn-split btn-split-outline px-4 py-2.5 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Volunteer</span></a>
+          <a href="donate.html" class="btn-split btn-split-yellow px-5 py-2.5 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Donate</span></a>
+        </div>
+
+        <div class="flex lg:hidden items-center gap-2">
+          <a href="donate.html" class="btn-split btn-split-yellow px-3.5 py-2 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Donate</span></a>
+          <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="p-2.5 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-ivory transition-colors">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
           </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy text-ivory border-t-2 border-campaignYellow">
+      <div class="px-5 py-6 space-y-2">
+        <a href="index.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Home</a>
+        <a href="meet-rylee.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Meet Rylee</a>
+        <a href="our-vision.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Our Vision</a>
+        <a href="news.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">News &amp; Updates</a>
+        <a href="get-involved.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Get Involved</a>
+        <a href="transparency.html" class="block px-4 py-3 rounded-lg bg-campaignYellow text-navy font-heading font-extrabold text-base uppercase tracking-wider">Transparency Portal</a>
+        <div class="pt-4 grid grid-cols-2 gap-3 border-t border-ivory/20">
+          <a href="get-involved.html" class="btn-split btn-split-dark-outline text-center px-4 py-3 rounded-lg font-heading font-extrabold text-sm uppercase tracking-wider"><span>Volunteer</span></a>
+          <a href="donate.html" class="btn-split btn-split-yellow text-center px-4 py-3 rounded-lg font-heading font-extrabold text-sm uppercase tracking-wider"><span>Donate</span></a>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Loading Screen -->
-  <div id="auth-loading" class="flex-1 flex items-center justify-center p-8">
-    <div class="text-center space-y-3">
-      <div class="w-10 h-10 border-4 border-navy border-t-campaignYellow rounded-full animate-spin mx-auto"></div>
-      <p class="font-heading text-xs uppercase tracking-widest text-navy/70">Connecting to Firebase...</p>
-    </div>
-  </div>
+  <main>
+    <!-- Hero Banner -->
+    <section class="bg-navy text-ivory border-b-4 border-campaignYellow py-14 lg:py-16 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-3xl space-y-4">
+            <p class="inline-block bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-widest px-3 py-1 rounded">
+              Open Campaign Finance
+            </p>
+            <h1 class="font-display-campaign text-6xl sm:text-7xl text-ivory">
+              Campaign <span class="text-campaignYellow">Transparency Portal</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-ivory/90 leading-relaxed">
+              Accountability starts before Election Day. Every dollar we raise and spend is tracked openly here so Moreno Valley residents can see exactly who funds our campaign and how resources are used.
+            </p>
+          </div>
 
-  <!-- Login Screen -->
-  <section id="login-view" class="hidden flex-1 flex items-center justify-center px-4 py-12 bg-ivory">
-    <div class="w-full max-w-md bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-8 space-y-6">
-      <div class="text-center space-y-2">
-        <div class="w-12 h-12 rounded-xl bg-navy text-campaignYellow flex items-center justify-center mx-auto">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
-          </svg>
+          <div class="flex flex-wrap items-center gap-3">
+            <button type="button" onclick="exportPublicCSV()" class="btn-split btn-split-dark-outline px-4 py-3 rounded-xl font-heading font-bold text-xs uppercase tracking-wider">
+              <span>Download Public CSV</span>
+            </button>
+            <button type="button" onclick="switchPortalTab('fppc')" class="btn-split btn-split-yellow px-5 py-3 rounded-xl font-heading font-bold text-xs uppercase tracking-wider">
+              <span>Official FPPC Filings &rarr;</span>
+            </button>
+          </div>
         </div>
-        <h1 class="font-display-campaign text-4xl text-navy">Campaign Admin</h1>
-        <p class="text-sm text-navy/75">Sign in with your authorized campaign account to manage site settings, news, transparency data, short links, and signups.</p>
       </div>
+    </section>
 
-      <div id="login-error" class="hidden p-3.5 rounded-xl bg-ivory-warm border-2 border-navy text-xs text-navy font-semibold"></div>
+    <!-- Live Financial Summary Strip -->
+    <section class="bg-ivory-warm border-b-2 border-navy py-8 no-print">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6">
+            <p class="font-heading text-xs uppercase tracking-widest text-navy/65">Total Raised</p>
+            <p id="stat-raised" class="font-display-campaign text-4xl sm:text-5xl text-navy mt-1">$0.00</p>
+            <p id="stat-raised-sub" class="text-xs text-navy/70 mt-1.5">0 monetary &amp; in-kind entries</p>
+          </div>
 
-      <!-- Google Login -->
-      <button type="button" id="google-login-btn" class="btn-split btn-split-blue w-full py-3.5 px-4 rounded-xl font-heading text-xs uppercase tracking-wider flex items-center justify-center gap-3">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M21.35 11.1h-9.18v2.98h5.27c-.23 1.45-1.69 4.25-5.27 4.25-3.17 0-5.76-2.62-5.76-5.83s2.59-5.83 5.76-5.83c1.81 0 3.02.77 3.71 1.43l2.53-2.44C16.79 4.16 14.69 3.25 12.17 3.25 7.21 3.25 3.2 7.26 3.2 12.22s4.01 8.97 8.97 8.97c5.18 0 8.61-3.64 8.61-8.77 0-.59-.06-1.04-.15-1.32z"/>
-        </svg>
-        <span>Continue with Google</span>
-      </button>
+          <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6">
+            <p class="font-heading text-xs uppercase tracking-widest text-navy/65">Total Spent</p>
+            <p id="stat-spent" class="font-display-campaign text-4xl sm:text-5xl text-navy mt-1">$0.00</p>
+            <p id="stat-spent-sub" class="text-xs text-navy/70 mt-1.5">0 expenditures recorded</p>
+          </div>
 
-      <div class="relative flex items-center">
-        <div class="flex-grow border-t border-navy/20"></div>
-        <span class="px-3 text-xs font-heading uppercase tracking-wider text-navy/50">or email</span>
-        <div class="flex-grow border-t border-navy/20"></div>
+          <div class="bg-navy text-ivory rounded-2xl border-2 border-navy shadow-editorial-yellow p-6">
+            <p class="font-heading text-xs uppercase tracking-widest text-campaignYellow">Cash on Hand</p>
+            <p id="stat-cash" class="font-display-campaign text-4xl sm:text-5xl text-campaignYellow mt-1">$0.00</p>
+            <p id="stat-cash-sub" class="text-xs text-ivory/75 mt-1.5">Includes starting cash balance</p>
+          </div>
+
+          <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6">
+            <p class="font-heading text-xs uppercase tracking-widest text-navy/65">Avg. Contribution</p>
+            <p id="stat-avg" class="font-display-campaign text-4xl sm:text-5xl text-navy mt-1">$0.00</p>
+            <p id="stat-unpaid-sub" class="text-xs text-navy/70 mt-1.5">Accrued unpaid bills: $0.00</p>
+          </div>
+        </div>
       </div>
+    </section>
 
-      <!-- Email / Password Login -->
-      <form id="email-login-form" class="space-y-4">
-        <div>
-          <label for="login-email" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Email Address</label>
-          <input id="login-email" type="email" required placeholder="rylee@voterylee.com" class="w-full px-4 py-3 rounded-xl border-2 border-navy bg-ivory/40 text-navy text-sm" />
-        </div>
-        <div>
-          <label for="login-password" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Password</label>
-          <input id="login-password" type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border-2 border-navy bg-ivory/40 text-navy text-sm" />
-        </div>
-        <button type="submit" class="btn-split btn-split-yellow w-full py-3.5 rounded-xl font-heading text-xs uppercase tracking-wider">
-          <span>Sign In with Email</span>
-        </button>
-      </form>
-    </div>
-  </section>
+    <!-- Portal Navigation Tabs -->
+    <section class="bg-ivory py-10 lg:py-14 border-b-2 border-navy">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-  <!-- Main Authenticated Dashboard -->
-  <main id="dashboard-view" class="hidden flex-1 bg-ivory py-8 lg:py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-
-      <!-- Admin Tab Bar -->
-      <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b-2 border-navy/15">
-        <div class="flex flex-wrap gap-2.5" role="tablist">
-          <button type="button" data-admin-tab="settings" class="admin-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-navy text-campaignYellow font-heading text-xs uppercase tracking-wider transition-colors">
-            Site Settings
-          </button>
-          <button type="button" data-admin-tab="news" class="admin-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-white text-navy hover:bg-campaignYellow font-heading text-xs uppercase tracking-wider transition-colors">
-            News &amp; Updates
-          </button>
-          <button type="button" data-admin-tab="finance" class="admin-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-white text-navy hover:bg-campaignYellow font-heading text-xs uppercase tracking-wider transition-colors">
-            Transparency &amp; FPPC
-          </button>
-          <button type="button" data-admin-tab="submissions" class="admin-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-white text-navy hover:bg-campaignYellow font-heading text-xs uppercase tracking-wider transition-colors">
-            Form Submissions <span id="sub-count-pill" class="ml-1 px-1.5 py-0.5 rounded bg-campaignYellow text-navy text-[10px]">0</span>
-          </button>
-          <button type="button" data-admin-tab="shortlinks" class="admin-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-white text-navy hover:bg-campaignYellow font-heading text-xs uppercase tracking-wider transition-colors">
-            Short Links <span id="links-count-pill" class="ml-1 px-1.5 py-0.5 rounded bg-campaignYellow text-navy text-[10px]">0</span>
-          </button>
-        </div>
-
-        <button type="button" id="refresh-all-btn" class="btn-split btn-split-outline px-4 py-2.5 rounded-lg font-heading text-xs uppercase tracking-wider">
-          <span>Refresh Data</span>
-        </button>
-      </div>
-
-      <!-- =================================================================
-           TAB 1: SITE SETTINGS
-           ================================================================= -->
-      <section id="panel-settings" class="admin-panel">
-        <form id="settings-form" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-6 sm:p-8 space-y-6">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-navy/15 pb-4">
-            <div>
-              <h2 class="font-display-campaign text-3xl text-navy">Site Settings &amp; Links</h2>
-              <p class="text-xs text-navy/70">Changes here push live across every page on voterylee.com.</p>
-            </div>
-            <button type="submit" class="btn-split btn-split-yellow px-6 py-3 rounded-xl font-heading text-xs uppercase tracking-wider shrink-0">
-              <span>Save Site Settings</span>
+        <!-- Tab Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-8 border-b-2 border-navy/15 mb-8 no-print">
+          <div class="flex flex-wrap gap-2.5" role="tablist" aria-label="Transparency Portal Views">
+            <button type="button" id="tab-btn-ledger" onclick="switchPortalTab('ledger')" class="portal-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-navy text-campaignYellow font-heading text-xs sm:text-sm uppercase tracking-wider transition-colors">
+              Public Ledger
+            </button>
+            <button type="button" id="tab-btn-fppc" onclick="switchPortalTab('fppc')" class="portal-tab-btn px-5 py-3 rounded-xl border-2 border-navy bg-white text-navy hover:bg-campaignYellow font-heading text-xs sm:text-sm uppercase tracking-wider transition-colors">
+              Official FPPC Filings
             </button>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="md:col-span-2">
-              <label for="set-donateUrl" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Official Donation URL (ActBlue)</label>
-              <input id="set-donateUrl" type="url" placeholder="https://secure.actblue.com/donate/..." class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-            </div>
-
-            <div class="md:col-span-2">
-              <label for="set-disclaimer" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Footer FPPC Disclaimer</label>
-              <input id="set-disclaimer" type="text" placeholder="Paid for by Rylee Peak for Mayor 2028 | FPPC ID #..." class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-            </div>
-
-            <div>
-              <label for="set-generalEmail" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">General Contact Email</label>
-              <input id="set-generalEmail" type="email" placeholder="info@voterylee.com" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-            </div>
-
-            <div>
-              <label for="set-pressEmail" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Press Contact Email</label>
-              <input id="set-pressEmail" type="email" placeholder="press@voterylee.com" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-            </div>
-
-            <div class="md:col-span-2">
-              <label for="set-mailingAddress" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Donate By Mail Address</label>
-              <textarea id="set-mailingAddress" rows="3" placeholder="Rylee Peak for Mayor 2028&#10;P.O. Box ...&#10;Moreno Valley, CA 92553" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm"></textarea>
-            </div>
-
-            <div>
-              <label for="set-heroPhoto" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Homepage Hero Photo (4:5 vertical)</label>
-              <div class="flex gap-2">
-                <input id="set-heroPhoto" type="text" placeholder="Upload or paste https://..." class="flex-1 px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                <button type="button" data-upload-target="set-heroPhoto" class="btn-split btn-split-blue px-3.5 py-2.5 rounded-lg font-heading text-xs uppercase tracking-wider shrink-0"><span>Upload</span></button>
-              </div>
-            </div>
-
-            <div>
-              <label for="set-meetRyleePhoto" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Meet Rylee Page Photo (4:3 horizontal)</label>
-              <div class="flex gap-2">
-                <input id="set-meetRyleePhoto" type="text" placeholder="Upload or paste https://..." class="flex-1 px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                <button type="button" data-upload-target="set-meetRyleePhoto" class="btn-split btn-split-blue px-3.5 py-2.5 rounded-lg font-heading text-xs uppercase tracking-wider shrink-0"><span>Upload</span></button>
-              </div>
-            </div>
-          </div>
-
-          <div class="pt-4 border-t border-navy/15 space-y-4">
-            <h3 class="font-display-campaign text-2xl text-navy">Social Media Links</h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              <div>
-                <label for="set-instagram" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Instagram</label>
-                <input id="set-instagram" type="url" placeholder="https://instagram.com/..." class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-              <div>
-                <label for="set-facebook" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Facebook</label>
-                <input id="set-facebook" type="url" placeholder="https://facebook.com/..." class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-              <div>
-                <label for="set-tiktok" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">TikTok</label>
-                <input id="set-tiktok" type="url" placeholder="https://tiktok.com/@..." class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-              <div>
-                <label for="set-x" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">X (Twitter)</label>
-                <input id="set-x" type="url" placeholder="https://x.com/..." class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-              <div>
-                <label for="set-youtube" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">YouTube</label>
-                <input id="set-youtube" type="url" placeholder="https://youtube.com/@..." class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-            </div>
-          </div>
-        </form>
-      </section>
-
-      <!-- =================================================================
-           TAB 2: NEWS & UPDATES
-           ================================================================= -->
-      <section id="panel-news" class="admin-panel hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-5 bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 id="news-form-title" class="font-display-campaign text-3xl text-navy">New Campaign Update</h2>
-              <button type="button" id="news-cancel-btn" class="hidden btn-split btn-split-outline px-3 py-1.5 rounded-lg text-xs font-heading uppercase"><span>Cancel</span></button>
-            </div>
-
-            <form id="news-form" class="space-y-3.5">
-              <input type="hidden" id="news-id" value="" />
-              <div>
-                <label for="news-title" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Headline *</label>
-                <input id="news-title" type="text" required placeholder="e.g., Listening Session in District 3" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label for="news-date" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Date / Label *</label>
-                  <input id="news-date" type="text" required placeholder="March 15, 2028" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-                <div>
-                  <label for="news-category" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Category *</label>
-                  <select id="news-category" required class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
-                    <option value="Announcement">Announcement</option>
-                    <option value="Event">Event</option>
-                    <option value="Community">Community</option>
-                    <option value="Statement">Statement</option>
-                    <option value="Video">Video</option>
-                  </select>
-                </div>
-              </div>
-              <div>
-                <label for="news-image" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Photo (Optional)</label>
-                <div class="flex gap-2">
-                  <input id="news-image" type="text" placeholder="Upload or paste https://..." class="flex-1 px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                  <button type="button" data-upload-target="news-image" class="btn-split btn-split-blue px-3.5 py-2.5 rounded-lg font-heading text-xs uppercase tracking-wider shrink-0"><span>Upload</span></button>
-                </div>
-              </div>
-              <div>
-                <label for="news-excerpt" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Short Summary *</label>
-                <textarea id="news-excerpt" rows="2" required placeholder="1-2 sentence preview shown on the card" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm"></textarea>
-              </div>
-              <div>
-                <label for="news-body" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Full Story</label>
-                <textarea id="news-body" rows="5" placeholder="Full post text (opens when someone clicks Read Update)" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm"></textarea>
-              </div>
-              <div>
-                <label for="news-linkUrl" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">External Link or Video URL (Optional)</label>
-                <input id="news-linkUrl" type="url" placeholder="https://youtube.com/..." class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-              <button type="submit" id="news-submit-btn" class="btn-split btn-split-yellow w-full py-3.5 rounded-xl font-heading text-xs uppercase tracking-wider">
-                <span>Publish Update</span>
-              </button>
-            </form>
-          </div>
-
-          <div class="lg:col-span-7 bg-white rounded-2xl border-2 border-navy shadow-editorial-sm overflow-hidden">
-            <div class="px-6 py-4 bg-navy text-ivory flex items-center justify-between">
-              <h3 class="font-display-campaign text-2xl text-campaignYellow">Published Updates</h3>
-              <span id="news-count-badge" class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-xs uppercase">0 Posts</span>
-            </div>
-            <div id="admin-news-list" class="divide-y divide-navy/15"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           TAB 3: TRANSPARENCY & FPPC FINANCE MANAGER
-           ================================================================= -->
-      <section id="panel-finance" class="admin-panel hidden space-y-8">
-
-        <!-- Finance Summary + Exports -->
-        <div class="bg-navy text-ivory rounded-2xl border-2 border-navy shadow-editorial-yellow p-6 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex flex-wrap gap-6">
-            <div>
-              <p class="font-heading text-[11px] uppercase tracking-widest text-campaignYellow">Total Raised</p>
-              <p id="fin-stat-raised" class="font-display-campaign text-3xl text-ivory">$0.00</p>
-            </div>
-            <div>
-              <p class="font-heading text-[11px] uppercase tracking-widest text-campaignYellow">Total Spent</p>
-              <p id="fin-stat-spent" class="font-display-campaign text-3xl text-ivory">$0.00</p>
-            </div>
-            <div>
-              <p class="font-heading text-[11px] uppercase tracking-widest text-campaignYellow">Cash on Hand</p>
-              <p id="fin-stat-cash" class="font-display-campaign text-3xl text-campaignYellow">$0.00</p>
-            </div>
-          </div>
-          <div class="flex flex-wrap gap-2.5">
-            <button type="button" id="export-full-csv-btn" class="btn-split btn-split-yellow px-4 py-2.5 rounded-lg font-heading text-xs uppercase tracking-wider">
-              <span>Export Full FPPC CSV</span>
-            </button>
-            <a href="transparency.html" target="_blank" rel="noopener noreferrer" class="btn-split btn-split-dark-outline px-4 py-2.5 rounded-lg font-heading text-xs uppercase tracking-wider">
-              <span>View Public Portal &nearr;</span>
-            </a>
-          </div>
+          <a href="admin.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border-2 border-navy/25 bg-white hover:border-navy text-navy font-heading text-xs uppercase tracking-wider transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+            Treasurer Admin
+          </a>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <!-- Add / Edit Transaction -->
-          <div class="lg:col-span-7 bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 id="tx-form-heading" class="font-display-campaign text-3xl text-navy">Record a Transaction</h2>
-              <button type="button" id="tx-cancel-btn" class="hidden btn-split btn-split-outline px-3 py-1.5 rounded-lg text-xs font-heading uppercase"><span>Cancel</span></button>
+        <!-- ===============================================================
+             TAB 1: PUBLIC LEDGER & SPENDING BREAKDOWN
+             =============================================================== -->
+        <div id="tab-panel-ledger" class="portal-tab-panel space-y-8 no-print">
+
+          <!-- Visual Breakdown Bars -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="bg-white rounded-2xl border-2 border-navy p-6 shadow-editorial-sm">
+              <h2 class="font-display-campaign text-2xl sm:text-3xl text-navy mb-1">Spending by FPPC Category</h2>
+              <p class="text-xs text-navy/65 mb-4">Grouped automatically using official California FPPC expenditure codes.</p>
+              <div id="spending-breakdown" class="space-y-3"></div>
             </div>
 
-            <form id="tx-form" class="space-y-3.5">
-              <input type="hidden" id="tx-id" value="" />
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label for="tx-schedule" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">FPPC Schedule *</label>
-                  <select id="tx-schedule" required class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
-                    <option value="A">Schedule A - Monetary Contribution</option>
-                    <option value="E">Schedule E - Payment / Expenditure</option>
-                    <option value="C">Schedule C - Non-Monetary (In-Kind)</option>
-                    <option value="B">Schedule B - Loan Received</option>
-                    <option value="F">Schedule F - Accrued Expense (Unpaid)</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="tx-date" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Date *</label>
-                  <input id="tx-date" type="date" required class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
+            <div class="bg-white rounded-2xl border-2 border-navy p-6 shadow-editorial-sm">
+              <h2 class="font-display-campaign text-2xl sm:text-3xl text-navy mb-1">Contributions Breakdown</h2>
+              <p class="text-xs text-navy/65 mb-4">Itemized ($100+ cumulative) vs. grassroots unitemized (&lt;$100) and non-monetary.</p>
+              <div id="contribution-breakdown" class="space-y-3"></div>
+            </div>
+          </div>
+
+          <!-- Search & Filter Controls -->
+          <div class="bg-white rounded-2xl border-2 border-navy p-5 shadow-editorial-sm">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+              <div class="md:col-span-5">
+                <label for="ledger-search" class="sr-only">Search transactions</label>
+                <input
+                  id="ledger-search"
+                  type="text"
+                  oninput="renderAll()"
+                  placeholder="Search by name, vendor, city, or description..."
+                  class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/50 text-navy text-sm"
+                />
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                <div class="sm:col-span-2">
-                  <label for="tx-name" id="tx-name-label" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Contributor / Payee Name *</label>
-                  <input id="tx-name" type="text" required placeholder="Full name or vendor" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-                <div>
-                  <label for="tx-amount" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Amount ($) *</label>
-                  <input id="tx-amount" type="number" min="0.01" step="0.01" required placeholder="28.00" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-              </div>
-
-              <div id="tx-contrib-fields" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div>
-                  <label for="tx-entityCode" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Entity Code</label>
-                  <select id="tx-entityCode" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
-                    <option value="IND">IND - Individual</option>
-                    <option value="COM">COM - Committee</option>
-                    <option value="OTH">OTH - Other</option>
-                    <option value="PTY">PTY - Party</option>
-                    <option value="SCC">SCC - Small Contrib.</option>
-                  </select>
-                </div>
-                <div>
-                  <label for="tx-occupation" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Occupation</label>
-                  <input id="tx-occupation" type="text" placeholder="Req. $100+" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-                <div>
-                  <label for="tx-employer" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Employer</label>
-                  <input id="tx-employer" type="text" placeholder="Req. $100+" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-              </div>
-
-              <div id="tx-exp-fields" class="hidden">
-                <label for="tx-expCode" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">FPPC Expenditure Code</label>
-                <select id="tx-expCode" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
-                  <option value="CMP">CMP - Campaign Paraphernalia / Signs</option>
-                  <option value="CNS">CNS - Campaign Consultants</option>
-                  <option value="FIL">FIL - Candidate Filing / Ballot Fees</option>
-                  <option value="FND">FND - Fundraising Events</option>
-                  <option value="LIT">LIT - Campaign Literature &amp; Mailings</option>
-                  <option value="MTG">MTG - Meetings &amp; Appearances</option>
-                  <option value="OFC">OFC - Office Expenses / Processing Fees</option>
-                  <option value="PHO">PHO - Phone Banks</option>
-                  <option value="POL">POL - Polling &amp; Research</option>
-                  <option value="POS">POS - Postage &amp; Delivery</option>
-                  <option value="PRO">PRO - Professional Services</option>
-                  <option value="PRT">PRT - Print Ads</option>
-                  <option value="RAD">RAD - Radio Airtime</option>
-                  <option value="RFD">RFD - Returned Contributions</option>
-                  <option value="SAL">SAL - Campaign Workers' Salaries</option>
-                  <option value="TEL">TEL - TV / Cable Airtime</option>
-                  <option value="TRC">TRC - Candidate Travel &amp; Meals</option>
-                  <option value="TRS">TRS - Staff Travel &amp; Meals</option>
-                  <option value="VOT">VOT - Voter Registration</option>
-                  <option value="WEB">WEB - Website &amp; Digital Tech</option>
+              <div class="md:col-span-4">
+                <label for="ledger-type-filter" class="sr-only">Filter by schedule</label>
+                <select id="ledger-type-filter" onchange="renderAll()" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/50 text-navy text-sm">
+                  <option value="ALL">All Schedules &amp; Types</option>
+                  <option value="A">Schedule A: Monetary Contributions</option>
+                  <option value="B">Schedule B: Loans Received</option>
+                  <option value="C">Schedule C: Non-Monetary (In-Kind)</option>
+                  <option value="E">Schedule E: Expenditures / Payments</option>
+                  <option value="F">Schedule F: Accrued Expenses (Unpaid)</option>
                 </select>
               </div>
 
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
-                <div class="sm:col-span-5">
-                  <label for="tx-street" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Street (Private FPPC Only)</label>
-                  <input id="tx-street" type="text" placeholder="Stored privately in Firestore" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-                <div class="sm:col-span-4">
-                  <label for="tx-city" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">City</label>
-                  <input id="tx-city" type="text" placeholder="Moreno Valley" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-                <div class="sm:col-span-1">
-                  <label for="tx-state" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">ST</label>
-                  <input id="tx-state" type="text" maxlength="2" value="CA" class="w-full px-1.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm text-center uppercase" />
-                </div>
-                <div class="sm:col-span-2">
-                  <label for="tx-zip" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">ZIP</label>
-                  <input id="tx-zip" type="text" maxlength="10" placeholder="92553" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-              </div>
-
-              <div>
-                <label for="tx-description" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Description / Purpose</label>
-                <input id="tx-description" type="text" placeholder="e.g., Lawn signs or ActBlue contribution" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-
-              <button type="submit" id="tx-submit-btn" class="btn-split btn-split-yellow w-full py-3.5 rounded-xl font-heading text-xs uppercase tracking-wider">
-                <span>Save Transaction to Firestore</span>
-              </button>
-            </form>
-          </div>
-
-          <!-- Right: Committee Profile + Official FPPC Filings -->
-          <div class="lg:col-span-5 space-y-6">
-            <form id="finance-profile-form" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 space-y-3.5">
-              <h3 class="font-display-campaign text-2xl text-navy">Committee &amp; Filing Period</h3>
-              <div>
-                <label for="fp-committeeName" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Committee Name</label>
-                <input id="fp-committeeName" type="text" placeholder="Rylee Peak for Mayor 2028" class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label for="fp-fppcId" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">FPPC ID</label>
-                  <input id="fp-fppcId" type="text" placeholder="Pending" class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-                <div>
-                  <label for="fp-startingCash" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Starting Cash ($)</label>
-                  <input id="fp-startingCash" type="number" step="0.01" min="0" value="0" class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label for="fp-periodStart" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Period Start</label>
-                  <input id="fp-periodStart" type="date" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-                <div>
-                  <label for="fp-periodEnd" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Period End</label>
-                  <input id="fp-periodEnd" type="date" class="w-full px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-                </div>
-              </div>
-              <button type="submit" class="btn-split btn-split-blue w-full py-2.5 rounded-xl font-heading text-xs uppercase tracking-wider">
-                <span>Save Committee Info</span>
-              </button>
-            </form>
-
-            <!-- Post Official FPPC PDF Link -->
-            <form id="filing-form" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-sm p-6 space-y-3.5">
-              <h3 class="font-display-campaign text-2xl text-navy">Post Finished FPPC Form</h3>
-              <p class="text-xs text-navy/70">Link a completed PDF hosted on your site or Google Drive (text link only).</p>
-              <div class="grid grid-cols-2 gap-3">
-                <select id="fil-type" required class="px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm">
-                  <option value="Form 501">Form 501</option>
-                  <option value="Form 410">Form 410</option>
-                  <option value="Form 460">Form 460</option>
-                  <option value="Form 470">Form 470</option>
-                  <option value="Form 497">Form 497</option>
-                  <option value="Amendment">Amendment</option>
+              <div class="md:col-span-3">
+                <label for="ledger-sort" class="sr-only">Sort transactions</label>
+                <select id="ledger-sort" onchange="renderAll()" class="w-full px-4 py-2.5 rounded-lg border-2 border-navy bg-ivory/50 text-navy text-sm">
+                  <option value="date-desc">Newest First</option>
+                  <option value="date-asc">Oldest First</option>
+                  <option value="amount-desc">Largest Amount First</option>
+                  <option value="amount-asc">Smallest Amount First</option>
                 </select>
-                <input id="fil-date" type="date" required class="px-3 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
               </div>
-              <input id="fil-title" type="text" required placeholder="e.g., Semi-Annual Form 460 (Jul - Dec 2026)" class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              <input id="fil-url" type="text" required placeholder="https://... or assets/fppc/Form-460.pdf" class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              <input id="fil-notes" type="text" placeholder="Optional notes" class="w-full px-3.5 py-2 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              <button type="submit" class="btn-split btn-split-yellow w-full py-2.5 rounded-xl font-heading text-xs uppercase tracking-wider">
-                <span>Publish Official Filing</span>
-              </button>
-            </form>
-          </div>
-        </div>
-
-        <!-- Transactions List & Filings List -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <div class="lg:col-span-8 bg-white rounded-2xl border-2 border-navy shadow-editorial-sm overflow-hidden">
-            <div class="px-6 py-4 bg-navy text-ivory flex items-center justify-between">
-              <h3 class="font-display-campaign text-2xl text-campaignYellow">Recorded Transactions</h3>
-              <span id="tx-count-badge" class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-xs uppercase">0</span>
             </div>
+          </div>
+
+          <!-- Public Transactions Table -->
+          <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy overflow-hidden">
+            <div class="px-6 py-4 bg-navy text-ivory flex flex-wrap items-center justify-between gap-2">
+              <h2 class="font-display-campaign text-2xl sm:text-3xl text-campaignYellow">Public Financial Ledger</h2>
+              <span id="ledger-count-badge" class="px-3 py-1 rounded bg-campaignYellow text-navy font-heading text-xs uppercase tracking-wider">0 Entries</span>
+            </div>
+
             <div class="overflow-x-auto">
-              <table class="w-full text-left text-sm">
-                <thead class="bg-ivory-warm border-b-2 border-navy text-xs font-heading uppercase text-navy">
-                  <tr>
-                    <th class="py-3 px-4">Date</th>
-                    <th class="py-3 px-4">Sch.</th>
-                    <th class="py-3 px-4">Name / Payee</th>
-                    <th class="py-3 px-4 text-right">Amount</th>
-                    <th class="py-3 px-4 text-right">Actions</th>
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-ivory-warm border-b-2 border-navy text-xs font-heading uppercase tracking-wider text-navy">
+                    <th class="py-3.5 px-4">Date</th>
+                    <th class="py-3.5 px-4">Schedule</th>
+                    <th class="py-3.5 px-4">Name / Payee</th>
+                    <th class="py-3.5 px-4">City / Details</th>
+                    <th class="py-3.5 px-4">Code / Purpose</th>
+                    <th class="py-3.5 px-4 text-right">Amount</th>
                   </tr>
                 </thead>
-                <tbody id="admin-tx-tbody" class="divide-y divide-navy/15"></tbody>
+                <tbody id="public-ledger-body" class="divide-y divide-navy/15 text-sm"></tbody>
               </table>
             </div>
+
+            <div id="ledger-empty-state" class="p-10 text-center space-y-3 hidden">
+              <p class="font-display-campaign text-3xl text-navy">No Transactions Posted Yet</p>
+              <p class="text-sm text-navy/75 max-w-md mx-auto">
+                Campaign contributions and expenditures will appear here live as soon as they are recorded by the campaign treasurer.
+              </p>
+            </div>
           </div>
 
-          <div class="lg:col-span-4 bg-white rounded-2xl border-2 border-navy shadow-editorial-sm overflow-hidden">
-            <div class="px-6 py-4 bg-navy text-ivory flex items-center justify-between">
-              <h3 class="font-display-campaign text-2xl text-campaignYellow">Posted FPPC PDFs</h3>
-              <span id="fil-count-badge" class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-xs uppercase">0</span>
+          <p class="text-xs text-navy/70 leading-relaxed">
+            Privacy Note: Street addresses for individual contributors are stored privately for required California FPPC filings and are never exposed in the public ledger. City, state, ZIP, and occupation/employer (for itemized contributions of $100 or more) are displayed in accordance with California transparency standards.
+          </p>
+        </div>
+
+        <!-- ===============================================================
+             TAB 2: OFFICIAL FPPC FILINGS ARCHIVE
+             =============================================================== -->
+        <div id="tab-panel-fppc" class="portal-tab-panel hidden space-y-8">
+          <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy overflow-hidden">
+            <div class="px-6 py-5 bg-navy text-ivory flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="font-display-campaign text-3xl sm:text-4xl text-campaignYellow">Official Filed FPPC Forms</h2>
+                <p class="text-xs sm:text-sm text-ivory/80 mt-0.5">
+                  Completed California Fair Political Practices Commission filings published directly for Moreno Valley residents.
+                </p>
+              </div>
+              <span id="filings-count-badge" class="self-start sm:self-auto px-3 py-1 rounded bg-campaignYellow text-navy font-heading text-xs uppercase tracking-wider">0 Filings</span>
             </div>
-            <div id="admin-filings-list" class="divide-y divide-navy/15"></div>
+
+            <div class="p-6 sm:p-8">
+              <div id="filings-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+              <div id="filings-empty-state" class="py-10 text-center space-y-3 hidden">
+                <p class="font-display-campaign text-3xl text-navy">No Official Filings Posted Yet</p>
+                <p class="text-sm text-navy/75 max-w-md mx-auto">
+                  As soon as Form 501, Form 410, and Form 460 filings are completed, official PDFs will be published here for public review.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
-      </section>
 
-      <!-- =================================================================
-           TAB 4: FORM SUBMISSIONS INBOX
-           ================================================================= -->
-      <section id="panel-submissions" class="admin-panel hidden">
-        <div class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy overflow-hidden">
-          <div class="px-6 py-4 bg-navy text-ivory flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="font-display-campaign text-3xl text-campaignYellow">Supporter &amp; Volunteer Submissions</h2>
-              <p class="text-xs text-ivory/80">Live signups from the Home bar, Volunteer page, Resident Idea form, and 404 link reports.</p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <button type="button" id="export-subs-csv-btn" class="btn-split btn-split-yellow px-4 py-2 rounded-lg font-heading text-xs uppercase tracking-wider">
-                <span>Export All CSV</span>
-              </button>
-              <button type="button" id="delete-all-subs-btn" class="btn-split btn-split-dark-outline px-4 py-2 rounded-lg font-heading text-xs uppercase tracking-wider">
-                <span>Delete All</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Bulk Actions Bar (shown when 1+ submissions are selected) -->
-          <div id="subs-bulk-bar" class="hidden px-6 py-3 bg-campaignYellow/25 border-b-2 border-navy flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <span id="subs-selected-count" class="px-2.5 py-1 rounded bg-navy text-campaignYellow font-heading text-xs uppercase tracking-wider">0 Selected</span>
-              <button type="button" id="subs-clear-sel-btn" class="text-xs font-heading uppercase tracking-wider text-navy/75 hover:text-navy underline">
-                Clear Selection
-              </button>
-            </div>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <button type="button" id="export-selected-subs-btn" class="btn-split btn-split-outline px-3.5 py-2 rounded-lg font-heading text-xs uppercase tracking-wider">
-                <span>Export Selected CSV</span>
-              </button>
-              <button type="button" id="delete-selected-subs-btn" class="btn-split btn-split-blue px-3.5 py-2 rounded-lg font-heading text-xs uppercase tracking-wider">
-                <span>Delete Selected</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-ivory-warm border-b-2 border-navy text-xs font-heading uppercase text-navy">
-                <tr>
-                  <th class="py-3 px-4 w-10">
-                    <input type="checkbox" id="subs-select-all" aria-label="Select all form submissions" class="w-4 h-4 accent-navy cursor-pointer rounded" />
-                  </th>
-                  <th class="py-3 px-4">Type</th>
-                  <th class="py-3 px-4">Name</th>
-                  <th class="py-3 px-4">Contact</th>
-                  <th class="py-3 px-4">Details / Roles</th>
-                  <th class="py-3 px-4 text-right">Actions</th>
-                </tr>
-              </thead>
-              <tbody id="admin-subs-tbody" class="divide-y divide-navy/15"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           TAB 5: CUSTOM SHORT LINKS (voterylee.com/slug)
-           ================================================================= -->
-      <section id="panel-shortlinks" class="admin-panel hidden">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div class="lg:col-span-5 bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-6 space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 id="link-form-title" class="font-display-campaign text-3xl text-navy">Create Short Link</h2>
-              <button type="button" id="link-cancel-btn" class="hidden btn-split btn-split-outline px-3 py-1.5 rounded-lg text-xs font-heading uppercase"><span>Cancel</span></button>
-            </div>
-            <p class="text-xs text-navy/70">Create clean, memorable links like <strong>voterylee.com/rsvp</strong> or <strong>voterylee.com/flyer</strong> that automatically redirect to any external URL or campaign page.</p>
-
-            <form id="shortlink-form" class="space-y-4">
-              <input type="hidden" id="link-original-slug" value="" />
-              <div>
-                <label for="link-slug" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Short Link Slug *</label>
-                <div class="flex items-stretch rounded-lg border-2 border-navy overflow-hidden bg-ivory/40">
-                  <span class="px-3 py-2.5 bg-ivory-warm border-r-2 border-navy text-xs font-heading text-navy/75 flex items-center select-none">voterylee.com/</span>
-                  <input id="link-slug" type="text" required placeholder="rsvp" class="flex-1 px-3 py-2.5 bg-transparent text-navy text-sm focus:outline-none" />
-                </div>
-                <p id="link-slug-preview" class="text-[11px] text-navy/65 mt-1">Letters, numbers, and hyphens only (no slashes).</p>
-              </div>
-
-              <div>
-                <label for="link-url" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Destination URL *</label>
-                <input id="link-url" type="url" required placeholder="https://secure.actblue.com/donate/..." class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-
-              <div>
-                <label for="link-label" class="block font-heading text-xs uppercase tracking-wider text-navy mb-1">Title / Note (Optional)</label>
-                <input id="link-label" type="text" placeholder="e.g., March Town Hall RSVP" class="w-full px-3.5 py-2.5 rounded-lg border-2 border-navy bg-ivory/40 text-navy text-sm" />
-              </div>
-
-              <button type="submit" id="link-submit-btn" class="btn-split btn-split-yellow w-full py-3.5 rounded-xl font-heading text-xs uppercase tracking-wider">
-                <span>Save Short Link</span>
-              </button>
-            </form>
-          </div>
-
-          <div class="lg:col-span-7 bg-white rounded-2xl border-2 border-navy shadow-editorial-sm overflow-hidden">
-            <div class="px-6 py-4 bg-navy text-ivory flex items-center justify-between">
-              <h3 class="font-display-campaign text-2xl text-campaignYellow">Active Short Links</h3>
-              <span id="links-count-badge" class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-xs uppercase">0 Links</span>
-            </div>
-            <div id="admin-shortlinks-list" class="divide-y divide-navy/15"></div>
-          </div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Shared Hidden Image Upload Input (Uploads to api.voterylee.com) -->
-  <input type="file" id="admin-media-upload-input" accept="image/png,image/jpeg,image/jpg,image/webp,image/gif" class="hidden" />
+  <!-- Campaign Footer -->
+  <footer class="bg-navy-deep text-ivory border-t-4 border-campaignYellow no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-ivory/15">
+        <div class="lg:col-span-4 space-y-4">
+          <a href="index.html" class="inline-block">
+            <img
+              src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/Sideways%20Logo.svg"
+              onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/Sideways%20Logo.png';}"
+              alt="Rylee for Mayor"
+              loading="lazy"
+              decoding="async"
+              class="h-12 w-auto brightness-0 invert"
+            />
+          </a>
+          <p class="font-display-campaign text-2xl text-campaignYellow">A City That Works.</p>
+          <p class="text-sm text-ivory/75 leading-relaxed max-w-sm">
+            A grassroots movement for Mayor of Moreno Valley, California in 2028. Listening to residents, investing responsibly, and delivering results.
+          </p>
+        </div>
 
-  <!-- Custom Confirm Modal -->
-  <div id="confirm-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden bg-navy-deep/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-ivory text-navy rounded-2xl border-2 border-campaignYellow shadow-editorial-yellow max-w-md w-full p-6 space-y-4">
-      <h3 id="confirm-title" class="font-display-campaign text-3xl text-navy">Confirm</h3>
-      <p id="confirm-msg" class="text-sm text-navy/85"></p>
-      <div class="flex justify-end gap-3 pt-2">
-        <button type="button" id="confirm-cancel" class="btn-split btn-split-outline px-4 py-2 rounded-lg font-heading text-xs uppercase"><span>Cancel</span></button>
-        <button type="button" id="confirm-ok" class="btn-split btn-split-blue px-5 py-2 rounded-lg font-heading text-xs uppercase"><span>Confirm</span></button>
+        <div class="lg:col-span-3">
+          <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Campaign</h3>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li><a href="index.html" class="hover:text-campaignYellow transition-colors">Home</a></li>
+            <li><a href="meet-rylee.html" class="hover:text-campaignYellow transition-colors">Meet Rylee</a></li>
+            <li><a href="our-vision.html" class="hover:text-campaignYellow transition-colors">Our Vision</a></li>
+            <li><a href="news.html" class="hover:text-campaignYellow transition-colors">News &amp; Updates</a></li>
+            <li><a href="get-involved.html" class="hover:text-campaignYellow transition-colors">Get Involved</a></li>
+            <li><a href="transparency.html" class="text-campaignYellow hover:underline transition-colors">Transparency Portal</a></li>
+            <li><a href="donate.html" class="hover:text-campaignYellow transition-colors">Donate</a></li>
+            <li><a href="https://brand.voterylee.com/#sign-maker" target="_blank" rel="noopener noreferrer" class="text-campaignYellow hover:underline transition-colors">Supporter Sign Studio &nearr;</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Contact</h3>
+          <ul class="space-y-2.5 text-sm text-ivory/80">
+            <li>General: <a href="mailto:info@voterylee.com" data-cms="general-email" class="text-ivory hover:text-campaignYellow underline underline-offset-2 transition-colors">info@voterylee.com</a></li>
+            <li>Press: <a href="mailto:press@voterylee.com" data-cms="press-email" class="text-ivory hover:text-campaignYellow underline underline-offset-2 transition-colors">press@voterylee.com</a></li>
+            <li>Moreno Valley, California</li>
+            <li class="pt-2">
+              <div class="flex items-center gap-2.5">
+                <a href="#" data-social="instagram" onclick="showToast('Add your official Instagram URL in the Admin Portal under Site Settings.'); return false;" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="#" data-social="facebook" onclick="showToast('Add your official Facebook URL in the Admin Portal under Site Settings.'); return false;" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                </a>
+                <a href="#" data-social="tiktok" onclick="showToast('Add your official TikTok URL in the Admin Portal under Site Settings.'); return false;" aria-label="TikTok" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                </a>
+                <a href="#" data-social="x" onclick="showToast('Add your official X URL in the Admin Portal under Site Settings.'); return false;" aria-label="X" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="#" data-social="youtube" onclick="showToast('Add your official YouTube URL in the Admin Portal under Site Settings.'); return false;" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Take Action</h3>
+          <a href="donate.html" class="btn-split btn-split-yellow block text-center px-4 py-3 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Donate Now</span></a>
+          <a href="get-involved.html" class="btn-split btn-split-dark-outline block text-center px-4 py-3 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Volunteer</span></a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col items-center text-center gap-4">
+        <div data-cms="disclaimer" class="inline-block border-2 border-ivory/60 px-6 py-3 rounded-lg text-xs sm:text-sm font-heading font-bold tracking-wide text-ivory">
+          Paid for by Rylee Peak for Mayor 2028 | FPPC information pending
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-ivory/55">
+          <span>&copy; 2028 Rylee for Mayor. Moreno Valley, California. All rights reserved.</span>
+          <a href="admin.html" aria-label="Campaign Admin" title="Campaign Admin" class="text-ivory/40 hover:text-campaignYellow transition-colors inline-flex items-center">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+          </a>
+        </div>
       </div>
     </div>
-  </div>
+  </footer>
 
-  <!-- Toast -->
-  <div id="campaign-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy text-ivory border-2 border-campaignYellow shadow-editorial-yellow rounded-xl p-4">
+  <!-- Toast Notification -->
+  <div id="campaign-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy text-ivory border-2 border-campaignYellow shadow-editorial-yellow rounded-xl p-4 no-print">
     <div class="flex items-start gap-3">
       <span class="w-2.5 h-2.5 mt-1.5 rounded-full bg-campaignYellow shrink-0"></span>
       <p id="campaign-toast-text" class="text-sm font-medium leading-snug"></p>
-      <button type="button" id="toast-close-btn" aria-label="Close message" class="text-ivory/70 hover:text-campaignYellow ml-2">
+      <button type="button" onclick="hideToast()" aria-label="Close message" class="text-ivory/70 hover:text-campaignYellow ml-2">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
   </div>
 
-  <!-- Admin Portal Firebase Controller -->
+  <!-- Live Firebase Transparency Portal Engine -->
   <script type="module">
-    import {
-      db,
-      auth,
-      googleProvider,
-      collection,
-      doc,
-      getDoc,
-      getDocs,
-      setDoc,
-      addDoc,
-      updateDoc,
-      deleteDoc,
-      query,
-      orderBy,
-      serverTimestamp,
-      signInWithPopup,
-      signInWithEmailAndPassword,
-      signOut,
-      onAuthStateChanged
-    } from "./firebase-config.js";
+    import { db, collection, doc, getDoc, getDocs } from "./firebase-config.js";
 
-    let newsList = [];
-    let txList = [];
-    let privateTxMap = {};
-    let filingsList = [];
-    let subsList = [];
-    let shortLinksList = [];
-    let financeProfile = { startingCash: 0 };
-    const selectedSubIds = new Set();
-    let toastTimer = null;
-    let confirmAction = null;
+    const SCHEDULE_LABELS = {
+      A: "Sch. A - Contribution",
+      B: "Sch. B - Loan",
+      C: "Sch. C - In-Kind",
+      E: "Sch. E - Expenditure",
+      F: "Sch. F - Accrued Bill"
+    };
 
-    // Media upload server endpoint (update path if you add a dedicated /api/rylee/upload route)
-    const MEDIA_UPLOAD_ENDPOINT = "https://api.voterylee.com/api/baca/upload";
-    let activeAdminUpload = { targetInputId: null, triggerBtn: null };
+    const EXP_CODE_LABELS = {
+      CMP: "Campaign Paraphernalia / Signs",
+      CNS: "Campaign Consultants",
+      FIL: "Filing / Ballot Fees",
+      FND: "Fundraising Events",
+      LIT: "Literature & Mailings",
+      MTG: "Meetings & Appearances",
+      OFC: "Office & Processing Fees",
+      PHO: "Phone Banks",
+      POL: "Polling & Research",
+      POS: "Postage & Delivery",
+      PRO: "Professional Services",
+      PRT: "Print Ads",
+      RAD: "Radio Airtime",
+      RFD: "Returned Contributions",
+      SAL: "Staff Salaries",
+      TEL: "TV / Cable Airtime",
+      TRC: "Candidate Travel & Meals",
+      TRS: "Staff Travel & Meals",
+      VOT: "Voter Registration",
+      WEB: "Website & Digital Tech"
+    };
 
-    const adminFileInput = document.getElementById("admin-media-upload-input");
-
-    document.querySelectorAll("[data-upload-target]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeAdminUpload = { targetInputId: btn.dataset.uploadTarget, triggerBtn: btn };
-        adminFileInput.value = "";
-        adminFileInput.click();
-      });
-    });
-
-    adminFileInput.addEventListener("change", async () => {
-      const file = adminFileInput.files && adminFileInput.files[0];
-      const { targetInputId, triggerBtn } = activeAdminUpload;
-      if (!file || !targetInputId) return;
-
-      const targetInput = document.getElementById(targetInputId);
-      if (triggerBtn) {
-        triggerBtn.disabled = true;
-        setButtonLabel(triggerBtn, "Uploading...");
-      }
-
-      const formData = new FormData();
-      formData.append("image", file);
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 20000);
-
-      try {
-        const res = await fetch(MEDIA_UPLOAD_ENDPOINT, {
-          method: "POST",
-          body: formData,
-          signal: controller.signal
-        });
-        if (!res.ok) throw new Error("Server status " + res.status);
-        const data = await res.json();
-        if (!data || !data.url) throw new Error("No URL returned from server.");
-        if (targetInput) targetInput.value = data.url;
-        showToast("Photo uploaded to api.voterylee.com! Click Save to publish.");
-      } catch (err) {
-        const msg = err && err.name === "AbortError"
-          ? "Upload timed out. Media server (api.voterylee.com) may be offline."
-          : "Media server (api.voterylee.com) is currently offline or unavailable.";
-        showToast(msg);
-      } finally {
-        clearTimeout(timeoutId);
-        if (triggerBtn) {
-          triggerBtn.disabled = false;
-          setButtonLabel(triggerBtn, "Upload");
-        }
-        adminFileInput.value = "";
-        activeAdminUpload = { targetInputId: null, triggerBtn: null };
-      }
-    });
+    let transactions = [];
+    let filings = [];
+    let profile = { startingCash: 0 };
 
     function escapeHtml(str) {
       if (str === null || str === undefined) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
     }
 
     function formatCurrency(val) {
@@ -782,972 +440,244 @@
       return '"' + String(val === null || val === undefined ? "" : val).replace(/"/g, '""') + '"';
     }
 
-    function setButtonLabel(btn, text) {
-      if (!btn) return;
-      const span = btn.querySelector("span");
-      if (span) span.textContent = text;
-      else btn.textContent = text;
-    }
-
-    function sanitizeSlug(raw) {
-      return String(raw || "")
-        .trim()
-        .toLowerCase()
-        .replace(/^\/+|\/+$/g, "")
-        .replace(/[^a-z0-9-_]+/g, "-")
-        .replace(/-{2,}/g, "-")
-        .replace(/^-+|-+$/g, "");
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById("campaign-toast");
-      const text = document.getElementById("campaign-toast-text");
-      if (!toast || !text) return;
-      text.textContent = msg;
-      toast.classList.remove("hidden");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add("hidden"), 5000);
-    }
-
-    document.getElementById("toast-close-btn").addEventListener("click", () => {
-      document.getElementById("campaign-toast").classList.add("hidden");
-    });
-
-    function openConfirm(title, message, onConfirm) {
-      document.getElementById("confirm-title").textContent = title;
-      document.getElementById("confirm-msg").textContent = message;
-      confirmAction = onConfirm;
-      document.getElementById("confirm-modal").classList.remove("hidden");
-    }
-
-    function closeConfirm() {
-      document.getElementById("confirm-modal").classList.add("hidden");
-      confirmAction = null;
-    }
-
-    document.getElementById("confirm-cancel").addEventListener("click", closeConfirm);
-    document.getElementById("confirm-ok").addEventListener("click", async () => {
-      const fn = confirmAction;
-      closeConfirm();
-      if (typeof fn === "function") await fn();
-    });
-
-    function copyTextToClipboard(text, successMsg) {
-      const fallbackCopy = () => {
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        ta.style.position = "fixed";
-        ta.style.opacity = "0";
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand("copy");
-          showToast(successMsg || "Copied to clipboard!");
-        } catch (e) {
-          showToast("Copy link: " + text);
+    window.switchPortalTab = function (tabName) {
+      ["ledger", "fppc"].forEach(t => {
+        const panel = document.getElementById("tab-panel-" + t);
+        const btn = document.getElementById("tab-btn-" + t);
+        const isActive = t === tabName;
+        if (panel) panel.classList.toggle("hidden", !isActive);
+        if (btn) {
+          btn.classList.toggle("bg-navy", isActive);
+          btn.classList.toggle("text-campaignYellow", isActive);
+          btn.classList.toggle("bg-white", !isActive);
+          btn.classList.toggle("text-navy", !isActive);
         }
-        document.body.removeChild(ta);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg || "Copied to clipboard!")).catch(fallbackCopy);
-      } else {
-        fallbackCopy();
-      }
-    }
-
-    // -------------------------------------------------------------------------
-    // Tab Switching
-    // -------------------------------------------------------------------------
-    function switchTab(tabName) {
-      document.querySelectorAll(".admin-panel").forEach(panel => {
-        panel.classList.toggle("hidden", panel.id !== "panel-" + tabName);
       });
-      document.querySelectorAll(".admin-tab-btn").forEach(btn => {
-        const active = btn.dataset.adminTab === tabName;
-        btn.classList.toggle("bg-navy", active);
-        btn.classList.toggle("text-campaignYellow", active);
-        btn.classList.toggle("bg-white", !active);
-        btn.classList.toggle("text-navy", !active);
-      });
-    }
+    };
 
-    document.querySelectorAll(".admin-tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.adminTab));
-    });
+    function computeMetrics() {
+      let schA = 0, schACount = 0, schAItemized = 0, schAUnitemized = 0;
+      let schB = 0, schC = 0, schCCount = 0, schE = 0, schECount = 0, schF = 0;
+      const spendingByCode = {};
+      const contributorTotals = {};
 
-    // -------------------------------------------------------------------------
-    // Authentication Flow
-    // -------------------------------------------------------------------------
-    const authLoading = document.getElementById("auth-loading");
-    const loginView = document.getElementById("login-view");
-    const dashboardView = document.getElementById("dashboard-view");
-    const userBar = document.getElementById("admin-user-bar");
-    const userEmailEl = document.getElementById("admin-user-email");
-    const loginErr = document.getElementById("login-error");
-
-    function showLoginError(msg) {
-      loginErr.textContent = msg;
-      loginErr.classList.remove("hidden");
-    }
-
-    document.getElementById("google-login-btn").addEventListener("click", async () => {
-      loginErr.classList.add("hidden");
-      try {
-        await signInWithPopup(auth, googleProvider);
-      } catch (err) {
-        showLoginError(err.message || "Google sign-in failed.");
-      }
-    });
-
-    document.getElementById("email-login-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      loginErr.classList.add("hidden");
-      const email = document.getElementById("login-email").value.trim();
-      const pass = document.getElementById("login-password").value;
-      try {
-        await signInWithEmailAndPassword(auth, email, pass);
-      } catch (err) {
-        showLoginError(err.message || "Invalid email or password.");
-      }
-    });
-
-    document.getElementById("logout-btn").addEventListener("click", async () => {
-      await signOut(auth);
-      showToast("Signed out.");
-    });
-
-    onAuthStateChanged(auth, async (user) => {
-      authLoading.classList.add("hidden");
-      if (user && !user.isAnonymous) {
-        loginView.classList.add("hidden");
-        dashboardView.classList.remove("hidden");
-        userBar.classList.remove("hidden");
-        userBar.classList.add("flex");
-        userEmailEl.textContent = user.email || "";
-        await loadAllAdminData();
-      } else {
-        dashboardView.classList.add("hidden");
-        userBar.classList.add("hidden");
-        userBar.classList.remove("flex");
-        loginView.classList.remove("hidden");
-      }
-    });
-
-    // -------------------------------------------------------------------------
-    // Load All Admin Data
-    // -------------------------------------------------------------------------
-    async function loadAllAdminData() {
-      const loaders = [
-        { name: "Site Settings", fn: loadSettings },
-        { name: "News & Updates", fn: loadNews },
-        { name: "Transparency & FPPC", fn: loadFinance },
-        { name: "Form Submissions", fn: loadSubmissions },
-        { name: "Short Links", fn: loadShortLinks }
-      ];
-
-      const results = await Promise.allSettled(loaders.map(l => l.fn()));
-      const failed = [];
-      let permissionDenied = false;
-
-      results.forEach((res, idx) => {
-        if (res.status === "rejected") {
-          console.error("Failed loading " + loaders[idx].name + ":", res.reason);
-          failed.push(loaders[idx].name);
-          const code = (res.reason && res.reason.code) || "";
-          const msg = (res.reason && res.reason.message) || "";
-          if (code === "permission-denied" || /insufficient permissions/i.test(msg)) {
-            permissionDenied = true;
-          }
+      transactions.forEach(tx => {
+        if (tx.schedule === "A") {
+          const key = (tx.name || "").trim().toLowerCase();
+          contributorTotals[key] = (contributorTotals[key] || 0) + (Number(tx.amount) || 0);
         }
       });
 
-      if (failed.length > 0) {
-        if (permissionDenied) {
-          showToast("Permission denied for: " + failed.join(", ") + ". Publish your updated firestore.rules in Firebase Console.");
-        } else {
-          showToast("Could not load: " + failed.join(", ") + ". Check browser console for details.");
-        }
-      }
-    }
-
-    document.getElementById("refresh-all-btn").addEventListener("click", async () => {
-      await loadAllAdminData();
-      showToast("Dashboard refreshed from Firebase.");
-    });
-
-    // -------------------------------------------------------------------------
-    // TAB 1: SITE SETTINGS
-    // -------------------------------------------------------------------------
-    async function loadSettings() {
-      const snap = await getDoc(doc(db, "site", "settings"));
-      if (!snap.exists()) return;
-      const s = snap.data() || {};
-      document.getElementById("set-donateUrl").value = s.donateUrl || "";
-      document.getElementById("set-disclaimer").value = s.disclaimer || "";
-      document.getElementById("set-generalEmail").value = s.generalEmail || "";
-      document.getElementById("set-pressEmail").value = s.pressEmail || "";
-      document.getElementById("set-mailingAddress").value = s.mailingAddress || "";
-      document.getElementById("set-heroPhoto").value = s.heroPhoto || "";
-      document.getElementById("set-meetRyleePhoto").value = s.meetRyleePhoto || "";
-      const socials = s.socials || {};
-      document.getElementById("set-instagram").value = socials.instagram || "";
-      document.getElementById("set-facebook").value = socials.facebook || "";
-      document.getElementById("set-tiktok").value = socials.tiktok || "";
-      document.getElementById("set-x").value = socials.x || "";
-      document.getElementById("set-youtube").value = socials.youtube || "";
-    }
-
-    document.getElementById("settings-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      try {
-        await setDoc(doc(db, "site", "settings"), {
-          donateUrl: document.getElementById("set-donateUrl").value.trim(),
-          disclaimer: document.getElementById("set-disclaimer").value.trim(),
-          generalEmail: document.getElementById("set-generalEmail").value.trim(),
-          pressEmail: document.getElementById("set-pressEmail").value.trim(),
-          mailingAddress: document.getElementById("set-mailingAddress").value.trim(),
-          heroPhoto: document.getElementById("set-heroPhoto").value.trim(),
-          meetRyleePhoto: document.getElementById("set-meetRyleePhoto").value.trim(),
-          socials: {
-            instagram: document.getElementById("set-instagram").value.trim(),
-            facebook: document.getElementById("set-facebook").value.trim(),
-            tiktok: document.getElementById("set-tiktok").value.trim(),
-            x: document.getElementById("set-x").value.trim(),
-            youtube: document.getElementById("set-youtube").value.trim()
-          },
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-        showToast("Site settings saved and live across voterylee.com!");
-      } catch (err) {
-        showToast("Error saving settings: " + (err.message || "Check permissions."));
-      }
-    });
-
-    // -------------------------------------------------------------------------
-    // TAB 2: NEWS & UPDATES
-    // -------------------------------------------------------------------------
-    async function loadNews() {
-      let snap;
-      try {
-        snap = await getDocs(query(collection(db, "news"), orderBy("createdAt", "desc")));
-      } catch (e) {
-        snap = await getDocs(collection(db, "news"));
-      }
-      newsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      renderNewsList();
-    }
-
-    function resetNewsForm() {
-      document.getElementById("news-form").reset();
-      document.getElementById("news-id").value = "";
-      document.getElementById("news-form-title").textContent = "New Campaign Update";
-      setButtonLabel(document.getElementById("news-submit-btn"), "Publish Update");
-      document.getElementById("news-cancel-btn").classList.add("hidden");
-    }
-
-    document.getElementById("news-cancel-btn").addEventListener("click", resetNewsForm);
-
-    function renderNewsList() {
-      const container = document.getElementById("admin-news-list");
-      document.getElementById("news-count-badge").textContent = newsList.length + (newsList.length === 1 ? " Post" : " Posts");
-      if (newsList.length === 0) {
-        container.innerHTML = '<p class="p-6 text-sm text-navy/65">No published updates yet. Create your first post on the left.</p>';
-        return;
-      }
-      container.innerHTML = newsList.map(post => `
-        <div class="p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-ivory/50">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-campaignYellow text-navy font-heading text-[10px] uppercase">${escapeHtml(post.category)}</span>
-              <span class="text-xs text-navy/60 font-medium">${escapeHtml(post.date)}</span>
-            </div>
-            <h4 class="font-display-campaign text-2xl text-navy leading-tight">${escapeHtml(post.title)}</h4>
-            <p class="text-xs text-navy/80 line-clamp-2">${escapeHtml(post.excerpt)}</p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" data-edit-news="${escapeHtml(post.id)}" class="px-3 py-1.5 rounded-lg border-2 border-navy text-navy hover:bg-campaignYellow font-heading text-[11px] uppercase">Edit</button>
-            <button type="button" data-del-news="${escapeHtml(post.id)}" class="px-3 py-1.5 rounded-lg border-2 border-navy/30 text-navy/70 hover:border-navy hover:text-navy font-heading text-[11px] uppercase">Delete</button>
-          </div>
-        </div>
-      `).join("");
-
-      container.querySelectorAll("[data-edit-news]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const post = newsList.find(p => p.id === btn.dataset.editNews);
-          if (!post) return;
-          document.getElementById("news-id").value = post.id;
-          document.getElementById("news-title").value = post.title || "";
-          document.getElementById("news-date").value = post.date || "";
-          document.getElementById("news-category").value = post.category || "Announcement";
-          document.getElementById("news-image").value = post.image || "";
-          document.getElementById("news-excerpt").value = post.excerpt || "";
-          document.getElementById("news-body").value = post.body || "";
-          document.getElementById("news-linkUrl").value = post.linkUrl || "";
-          document.getElementById("news-form-title").textContent = "Edit Campaign Update";
-          setButtonLabel(document.getElementById("news-submit-btn"), "Update Post");
-          document.getElementById("news-cancel-btn").classList.remove("hidden");
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-      });
-
-      container.querySelectorAll("[data-del-news]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.delNews;
-          openConfirm("Delete Update?", "This post will be permanently removed from the website.", async () => {
-            await deleteDoc(doc(db, "news", id));
-            await loadNews();
-            showToast("Post deleted.");
-          });
-        });
-      });
-    }
-
-    document.getElementById("news-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const id = document.getElementById("news-id").value.trim();
-      const payload = {
-        title: document.getElementById("news-title").value.trim(),
-        date: document.getElementById("news-date").value.trim(),
-        category: document.getElementById("news-category").value,
-        image: document.getElementById("news-image").value.trim(),
-        excerpt: document.getElementById("news-excerpt").value.trim(),
-        body: document.getElementById("news-body").value.trim(),
-        linkUrl: document.getElementById("news-linkUrl").value.trim(),
-        updatedAt: serverTimestamp()
-      };
-      try {
-        if (id) {
-          await updateDoc(doc(db, "news", id), payload);
-          showToast("Campaign update saved!");
-        } else {
-          await addDoc(collection(db, "news"), { ...payload, createdAt: serverTimestamp() });
-          showToast("New campaign update published!");
-        }
-        resetNewsForm();
-        await loadNews();
-      } catch (err) {
-        showToast("Error saving post: " + (err.message || "Check permissions."));
-      }
-    });
-
-    // -------------------------------------------------------------------------
-    // TAB 3: TRANSPARENCY & FPPC FINANCE
-    // -------------------------------------------------------------------------
-    function toggleTxFieldsBySchedule() {
-      const sch = document.getElementById("tx-schedule").value;
-      const isExp = sch === "E" || sch === "F";
-      document.getElementById("tx-contrib-fields").classList.toggle("hidden", isExp);
-      document.getElementById("tx-exp-fields").classList.toggle("hidden", !isExp);
-      document.getElementById("tx-name-label").textContent = isExp ? "Payee / Vendor Name *" : "Contributor / Lender Name *";
-    }
-
-    document.getElementById("tx-schedule").addEventListener("change", toggleTxFieldsBySchedule);
-
-    async function loadFinance() {
-      const [finSnap, txSnap, privSnap, filSnap] = await Promise.all([
-        getDoc(doc(db, "site", "finance")),
-        getDocs(collection(db, "transactions")),
-        getDocs(collection(db, "transactions_private")).catch(() => ({ docs: [] })),
-        getDocs(collection(db, "fppc_filings"))
-      ]);
-
-      if (finSnap.exists()) {
-        financeProfile = finSnap.data() || { startingCash: 0 };
-        document.getElementById("fp-committeeName").value = financeProfile.committeeName || "";
-        document.getElementById("fp-fppcId").value = financeProfile.fppcId || "";
-        document.getElementById("fp-startingCash").value = financeProfile.startingCash || 0;
-        document.getElementById("fp-periodStart").value = financeProfile.periodStart || "";
-        document.getElementById("fp-periodEnd").value = financeProfile.periodEnd || "";
-      }
-
-      privateTxMap = {};
-      privSnap.docs.forEach(d => { privateTxMap[d.id] = d.data() || {}; });
-
-      txList = txSnap.docs.map(d => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-
-      filingsList = filSnap.docs.map(d => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-
-      renderFinanceUI();
-    }
-
-    function renderFinanceUI() {
-      let raised = 0, loans = 0, spent = 0;
-      txList.forEach(tx => {
+      transactions.forEach(tx => {
         const amt = Number(tx.amount) || 0;
-        if (tx.schedule === "A" || tx.schedule === "C") raised += amt;
-        if (tx.schedule === "B") loans += amt;
-        if (tx.schedule === "E") spent += amt;
+        if (tx.schedule === "A") {
+          schA += amt; schACount++;
+          const key = (tx.name || "").trim().toLowerCase();
+          if ((contributorTotals[key] || 0) >= 100) schAItemized += amt;
+          else schAUnitemized += amt;
+        } else if (tx.schedule === "B") {
+          schB += amt;
+        } else if (tx.schedule === "C") {
+          schC += amt; schCCount++;
+        } else if (tx.schedule === "E") {
+          schE += amt; schECount++;
+          const code = tx.expCode || "OFC";
+          spendingByCode[code] = (spendingByCode[code] || 0) + amt;
+        } else if (tx.schedule === "F") {
+          schF += amt;
+        }
       });
-      const cash = (Number(financeProfile.startingCash) || 0) + raised + loans - spent;
-      document.getElementById("fin-stat-raised").textContent = formatCurrency(raised);
-      document.getElementById("fin-stat-spent").textContent = formatCurrency(spent);
-      document.getElementById("fin-stat-cash").textContent = formatCurrency(cash);
 
-      document.getElementById("tx-count-badge").textContent = String(txList.length);
-      const tbody = document.getElementById("admin-tx-tbody");
-      if (txList.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="py-8 px-4 text-center text-navy/60">No transactions recorded yet.</td></tr>';
+      const startingCash = Number(profile.startingCash) || 0;
+      return {
+        startingCash, schA, schACount, schAItemized, schAUnitemized,
+        schB, schC, schCCount, schE, schECount, schF,
+        totalRaised: schA + schC,
+        cashOnHand: startingCash + schA + schB - schE,
+        avgContribution: schACount > 0 ? schA / schACount : 0,
+        spendingByCode
+      };
+    }
+
+    window.renderAll = function () {
+      const m = computeMetrics();
+      document.getElementById("stat-raised").textContent = formatCurrency(m.totalRaised);
+      document.getElementById("stat-raised-sub").textContent = (m.schACount + m.schCCount) + " monetary & in-kind entries";
+      document.getElementById("stat-spent").textContent = formatCurrency(m.schE);
+      document.getElementById("stat-spent-sub").textContent = m.schECount + (m.schECount === 1 ? " expenditure recorded" : " expenditures recorded");
+      document.getElementById("stat-cash").textContent = formatCurrency(m.cashOnHand);
+      document.getElementById("stat-cash-sub").textContent = "Starting cash: " + formatCurrency(m.startingCash);
+      document.getElementById("stat-avg").textContent = formatCurrency(m.avgContribution);
+      document.getElementById("stat-unpaid-sub").textContent = "Accrued unpaid bills: " + formatCurrency(m.schF);
+
+      // Spending Breakdown
+      const spendContainer = document.getElementById("spending-breakdown");
+      const spendEntries = Object.entries(m.spendingByCode).sort((a, b) => b[1] - a[1]);
+      spendContainer.innerHTML = spendEntries.length === 0
+        ? '<p class="text-sm text-navy/60 py-4">No campaign expenditures recorded yet.</p>'
+        : spendEntries.map(([code, total]) => {
+            const pct = m.schE > 0 ? Math.round((total / m.schE) * 100) : 0;
+            return `
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-xs font-heading">
+                  <span class="text-navy">${escapeHtml(code)} &middot; ${escapeHtml(EXP_CODE_LABELS[code] || code)}</span>
+                  <span class="text-navy">${formatCurrency(total)} (${pct}%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-ivory-warm overflow-hidden border border-navy/15">
+                  <div class="h-full bg-navy rounded-full" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            `;
+          }).join("");
+
+      // Contributions Breakdown
+      const contribContainer = document.getElementById("contribution-breakdown");
+      const totalContribBase = m.schA + m.schC + m.schB;
+      if (totalContribBase <= 0) {
+        contribContainer.innerHTML = '<p class="text-sm text-navy/60 py-4">No contributions or loans recorded yet.</p>';
       } else {
-        tbody.innerHTML = txList.map(tx => {
-          const isExp = tx.schedule === "E" || tx.schedule === "F";
+        const tiers = [
+          { label: "Grassroots Unitemized (<$100)", amount: m.schAUnitemized, barClass: "bg-campaignYellow" },
+          { label: "Itemized Monetary ($100+)", amount: m.schAItemized, barClass: "bg-navy" },
+          { label: "Non-Monetary / In-Kind (Sch. C)", amount: m.schC, barClass: "bg-navy-light" },
+          { label: "Loans Received (Sch. B)", amount: m.schB, barClass: "bg-navy/50" }
+        ].filter(i => i.amount > 0);
+        contribContainer.innerHTML = tiers.map(item => {
+          const pct = Math.round((item.amount / totalContribBase) * 100);
           return `
-            <tr class="hover:bg-ivory/50">
-              <td class="py-3 px-4 whitespace-nowrap text-xs">${escapeHtml(tx.date)}</td>
-              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded ${isExp ? "bg-ivory-warm border border-navy/30" : "bg-campaignYellow"} text-navy font-heading text-[10px]">${escapeHtml(tx.schedule)}</span></td>
-              <td class="py-3 px-4 font-semibold text-navy">${escapeHtml(tx.name)}</td>
-              <td class="py-3 px-4 text-right font-heading text-xs whitespace-nowrap">${isExp ? "-" : "+"}${formatCurrency(tx.amount)}</td>
-              <td class="py-3 px-4 text-right whitespace-nowrap space-x-2">
-                <button type="button" data-edit-tx="${escapeHtml(tx.id)}" class="text-xs font-heading uppercase text-navy hover:underline">Edit</button>
-                <button type="button" data-del-tx="${escapeHtml(tx.id)}" class="text-xs font-heading uppercase text-navy/60 hover:text-navy hover:underline">Del</button>
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs font-heading">
+                <span class="text-navy">${escapeHtml(item.label)}</span>
+                <span class="text-navy">${formatCurrency(item.amount)} (${pct}%)</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-ivory-warm overflow-hidden border border-navy/15">
+                <div class="h-full ${item.barClass} rounded-full" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      // Public Ledger Table
+      const searchVal = (document.getElementById("ledger-search").value || "").trim().toLowerCase();
+      const typeFilter = document.getElementById("ledger-type-filter").value || "ALL";
+      const sortBy = document.getElementById("ledger-sort").value || "date-desc";
+
+      const filtered = transactions.filter(tx => {
+        if (typeFilter !== "ALL" && tx.schedule !== typeFilter) return false;
+        if (!searchVal) return true;
+        return [tx.name, tx.city, tx.state, tx.description, tx.expCode, tx.occupation, tx.employer, tx.date]
+          .join(" ").toLowerCase().includes(searchVal);
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === "date-asc") return (a.date || "").localeCompare(b.date || "");
+        if (sortBy === "amount-desc") return (Number(b.amount) || 0) - (Number(a.amount) || 0);
+        if (sortBy === "amount-asc") return (Number(a.amount) || 0) - (Number(b.amount) || 0);
+        return (b.date || "").localeCompare(a.date || "");
+      });
+
+      const tbody = document.getElementById("public-ledger-body");
+      const emptyState = document.getElementById("ledger-empty-state");
+      document.getElementById("ledger-count-badge").textContent = filtered.length + (filtered.length === 1 ? " Entry" : " Entries");
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = "";
+        emptyState.classList.remove("hidden");
+      } else {
+        emptyState.classList.add("hidden");
+        tbody.innerHTML = filtered.map(tx => {
+          const isExp = tx.schedule === "E" || tx.schedule === "F";
+          const badgeClass = isExp ? "bg-ivory-warm text-navy border border-navy/30" : "bg-campaignYellow text-navy";
+          const cityLine = [tx.city, tx.state, tx.zip].filter(Boolean).join(", ");
+          const extraLine = !isExp && (tx.occupation || tx.employer) ? [tx.occupation, tx.employer].filter(Boolean).join(" / ") : "";
+          const purposeText = isExp && tx.expCode ? tx.expCode + (tx.description ? " - " + tx.description : "") : (tx.description || "-");
+          return `
+            <tr class="hover:bg-ivory/70 transition-colors">
+              <td class="py-3.5 px-4 whitespace-nowrap font-medium text-navy/80">${escapeHtml(tx.date)}</td>
+              <td class="py-3.5 px-4 whitespace-nowrap"><span class="inline-block px-2.5 py-1 rounded font-heading text-[11px] uppercase tracking-wider ${badgeClass}">${escapeHtml(SCHEDULE_LABELS[tx.schedule] || tx.schedule)}</span></td>
+              <td class="py-3.5 px-4 font-semibold text-navy">${escapeHtml(tx.name)}</td>
+              <td class="py-3.5 px-4 text-xs text-navy/75">
+                <div>${escapeHtml(cityLine || "Moreno Valley, CA")}</div>
+                ${extraLine ? '<div class="text-navy/60 mt-0.5">' + escapeHtml(extraLine) + "</div>" : ""}
               </td>
+              <td class="py-3.5 px-4 text-xs text-navy/85 max-w-xs">${escapeHtml(purposeText)}</td>
+              <td class="py-3.5 px-4 text-right whitespace-nowrap font-heading text-sm ${isExp ? "text-navy/80" : "text-navy"}">${isExp ? "-" : "+"}${formatCurrency(tx.amount)}</td>
             </tr>
           `;
         }).join("");
-
-        tbody.querySelectorAll("[data-edit-tx]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const tx = txList.find(t => t.id === btn.dataset.editTx);
-            if (!tx) return;
-            const priv = privateTxMap[tx.id] || {};
-            document.getElementById("tx-id").value = tx.id;
-            document.getElementById("tx-schedule").value = tx.schedule || "A";
-            toggleTxFieldsBySchedule();
-            document.getElementById("tx-date").value = tx.date || "";
-            document.getElementById("tx-name").value = tx.name || "";
-            document.getElementById("tx-amount").value = tx.amount || "";
-            document.getElementById("tx-entityCode").value = tx.entityCode || "IND";
-            document.getElementById("tx-occupation").value = tx.occupation || "";
-            document.getElementById("tx-employer").value = tx.employer || "";
-            document.getElementById("tx-expCode").value = tx.expCode || "CMP";
-            document.getElementById("tx-street").value = priv.street || "";
-            document.getElementById("tx-city").value = tx.city || "";
-            document.getElementById("tx-state").value = tx.state || "CA";
-            document.getElementById("tx-zip").value = tx.zip || "";
-            document.getElementById("tx-description").value = tx.description || "";
-            document.getElementById("tx-form-heading").textContent = "Edit Transaction";
-            setButtonLabel(document.getElementById("tx-submit-btn"), "Update Transaction");
-            document.getElementById("tx-cancel-btn").classList.remove("hidden");
-          });
-        });
-
-        tbody.querySelectorAll("[data-del-tx]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const id = btn.dataset.delTx;
-            openConfirm("Delete Transaction?", "This will remove the transaction from both the public ledger and private FPPC records.", async () => {
-              await deleteDoc(doc(db, "transactions", id));
-              await deleteDoc(doc(db, "transactions_private", id)).catch(() => {});
-              await loadFinance();
-              showToast("Transaction deleted.");
-            });
-          });
-        });
       }
 
-      // Filings list
-      document.getElementById("fil-count-badge").textContent = String(filingsList.length);
-      const filListEl = document.getElementById("admin-filings-list");
-      if (filingsList.length === 0) {
-        filListEl.innerHTML = '<p class="p-5 text-xs text-navy/60">No official FPPC PDFs posted yet.</p>';
+      // Official FPPC Filings Grid
+      const grid = document.getElementById("filings-grid");
+      const filEmpty = document.getElementById("filings-empty-state");
+      document.getElementById("filings-count-badge").textContent = filings.length + (filings.length === 1 ? " Filing" : " Filings");
+      if (filings.length === 0) {
+        grid.innerHTML = "";
+        filEmpty.classList.remove("hidden");
       } else {
-        filListEl.innerHTML = filingsList.map(f => `
-          <div class="p-4 flex items-start justify-between gap-3 hover:bg-ivory/50">
-            <div class="space-y-0.5 min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="px-2 py-0.5 rounded bg-campaignYellow text-navy font-heading text-[10px] uppercase">${escapeHtml(f.type)}</span>
-                <span class="text-[11px] text-navy/60">${escapeHtml(f.date)}</span>
+        filEmpty.classList.add("hidden");
+        const sorted = filings.slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+        grid.innerHTML = sorted.map(f => `
+          <article class="bg-ivory/60 rounded-2xl border-2 border-navy p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-[11px] uppercase tracking-wider">${escapeHtml(f.type)}</span>
+                <span class="text-xs text-navy/65 font-medium">${escapeHtml(f.date)}</span>
               </div>
-              <p class="font-semibold text-sm text-navy truncate">${escapeHtml(f.title)}</p>
-              ${f.url ? `<a href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-navy/70 underline hover:text-navy">Open PDF &nearr;</a>` : ""}
+              <h3 class="font-display-campaign text-2xl text-navy leading-tight">${escapeHtml(f.title)}</h3>
+              ${f.notes ? '<p class="text-xs text-navy/75 leading-relaxed">' + escapeHtml(f.notes) + "</p>" : ""}
             </div>
-            <button type="button" data-del-fil="${escapeHtml(f.id)}" class="text-xs font-heading uppercase text-navy/60 hover:text-navy shrink-0">Delete</button>
-          </div>
+            <div class="pt-3 border-t border-navy/15">
+              ${f.url ? `<a href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer" class="btn-split btn-split-blue inline-block px-4 py-2 rounded-lg font-heading text-xs uppercase tracking-wider"><span>View PDF &nearr;</span></a>` : '<span class="text-xs text-navy/60">PDF link pending</span>'}
+            </div>
+          </article>
         `).join("");
-
-        filListEl.querySelectorAll("[data-del-fil]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const id = btn.dataset.delFil;
-            openConfirm("Delete Filing?", "Remove this official FPPC filing link from the Transparency Portal?", async () => {
-              await deleteDoc(doc(db, "fppc_filings", id));
-              await loadFinance();
-              showToast("Filing removed.");
-            });
-          });
-        });
       }
-    }
+    };
 
-    function resetTxForm() {
-      document.getElementById("tx-form").reset();
-      document.getElementById("tx-id").value = "";
-      document.getElementById("tx-state").value = "CA";
-      toggleTxFieldsBySchedule();
-      document.getElementById("tx-form-heading").textContent = "Record a Transaction";
-      setButtonLabel(document.getElementById("tx-submit-btn"), "Save Transaction to Firestore");
-      document.getElementById("tx-cancel-btn").classList.add("hidden");
-    }
-
-    document.getElementById("tx-cancel-btn").addEventListener("click", resetTxForm);
-
-    document.getElementById("tx-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const id = document.getElementById("tx-id").value.trim();
-      const schedule = document.getElementById("tx-schedule").value;
-      const isExp = schedule === "E" || schedule === "F";
-      const publicPayload = {
-        schedule,
-        date: document.getElementById("tx-date").value,
-        name: document.getElementById("tx-name").value.trim(),
-        amount: parseFloat(document.getElementById("tx-amount").value) || 0,
-        entityCode: isExp ? "" : document.getElementById("tx-entityCode").value,
-        occupation: isExp ? "" : document.getElementById("tx-occupation").value.trim(),
-        employer: isExp ? "" : document.getElementById("tx-employer").value.trim(),
-        expCode: isExp ? document.getElementById("tx-expCode").value : "",
-        city: document.getElementById("tx-city").value.trim(),
-        state: document.getElementById("tx-state").value.trim().toUpperCase() || "CA",
-        zip: document.getElementById("tx-zip").value.trim(),
-        description: document.getElementById("tx-description").value.trim(),
-        updatedAt: serverTimestamp()
-      };
-      const streetVal = document.getElementById("tx-street").value.trim();
-
-      try {
-        let docId = id;
-        if (id) {
-          await updateDoc(doc(db, "transactions", id), publicPayload);
-        } else {
-          const ref = await addDoc(collection(db, "transactions"), { ...publicPayload, createdAt: serverTimestamp() });
-          docId = ref.id;
-        }
-        if (streetVal) {
-          await setDoc(doc(db, "transactions_private", docId), { street: streetVal, updatedAt: serverTimestamp() }, { merge: true });
-        }
-        resetTxForm();
-        await loadFinance();
-        showToast(id ? "Transaction updated!" : "Transaction saved to public ledger!");
-      } catch (err) {
-        showToast("Error saving transaction: " + (err.message || "Check permissions."));
-      }
-    });
-
-    document.getElementById("finance-profile-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      try {
-        await setDoc(doc(db, "site", "finance"), {
-          committeeName: document.getElementById("fp-committeeName").value.trim(),
-          fppcId: document.getElementById("fp-fppcId").value.trim(),
-          startingCash: parseFloat(document.getElementById("fp-startingCash").value) || 0,
-          periodStart: document.getElementById("fp-periodStart").value,
-          periodEnd: document.getElementById("fp-periodEnd").value,
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-        await loadFinance();
-        showToast("Committee finance profile saved!");
-      } catch (err) {
-        showToast("Error saving committee info: " + (err.message || "Check permissions."));
-      }
-    });
-
-    document.getElementById("filing-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      try {
-        await addDoc(collection(db, "fppc_filings"), {
-          type: document.getElementById("fil-type").value,
-          date: document.getElementById("fil-date").value,
-          title: document.getElementById("fil-title").value.trim(),
-          url: document.getElementById("fil-url").value.trim(),
-          notes: document.getElementById("fil-notes").value.trim(),
-          createdAt: serverTimestamp()
-        });
-        document.getElementById("filing-form").reset();
-        await loadFinance();
-        showToast("Official FPPC filing published!");
-      } catch (err) {
-        showToast("Error posting filing: " + (err.message || "Check permissions."));
-      }
-    });
-
-    document.getElementById("export-full-csv-btn").addEventListener("click", () => {
-      if (txList.length === 0) {
-        showToast("No transactions to export yet.");
+    window.exportPublicCSV = function () {
+      if (transactions.length === 0) {
+        if (window.showToast) window.showToast("No public transactions available to download yet.");
         return;
       }
-      const headers = ["Date", "Schedule", "Name_Payee", "Entity_Code", "Exp_Code", "Street_Private", "City", "State", "ZIP", "Occupation", "Employer", "Description", "Amount"];
-      const rows = txList.map(tx => {
-        const priv = privateTxMap[tx.id] || {};
-        return [
-          tx.date, tx.schedule, tx.name, tx.entityCode, tx.expCode, priv.street || "",
-          tx.city, tx.state, tx.zip, tx.occupation, tx.employer, tx.description, (Number(tx.amount) || 0).toFixed(2)
-        ].map(csvCell).join(",");
-      });
+      const headers = ["Date", "Schedule", "Name_Payee", "City", "State", "ZIP", "Occupation", "Employer", "FPPC_Code", "Description", "Amount"];
+      const rows = transactions.map(tx => [
+        tx.date, tx.schedule, tx.name, tx.city, tx.state, tx.zip,
+        tx.occupation, tx.employer, tx.expCode || tx.entityCode, tx.description, (Number(tx.amount) || 0).toFixed(2)
+      ].map(csvCell).join(","));
       const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "rylee-for-mayor-full-fppc-ledger.csv";
+      a.download = "rylee-for-mayor-public-ledger.csv";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast("Full FPPC CSV exported.");
-    });
+      if (window.showToast) window.showToast("Public ledger CSV downloaded.");
+    };
 
-    // -------------------------------------------------------------------------
-    // TAB 4: FORM SUBMISSIONS (MULTI-SELECT, BULK EXPORT/DELETE & DELETE ALL)
-    // -------------------------------------------------------------------------
-    async function loadSubmissions() {
-      let snap;
+    async function loadPublicFinanceData() {
       try {
-        snap = await getDocs(query(collection(db, "submissions"), orderBy("createdAt", "desc")));
+        const [finSnap, txSnap, filSnap] = await Promise.all([
+          getDoc(doc(db, "site", "finance")),
+          getDocs(collection(db, "transactions")),
+          getDocs(collection(db, "fppc_filings"))
+        ]);
+        if (finSnap.exists()) profile = Object.assign(profile, finSnap.data());
+        transactions = txSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+        filings = filSnap.docs.map(d => ({ id: d.id, ...d.data() }));
       } catch (e) {
-        snap = await getDocs(collection(db, "submissions"));
+        // Render cleanly with empty state if Firestore has no data yet
       }
-      subsList = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-      const validIds = new Set(subsList.map(s => s.id));
-      for (const id of Array.from(selectedSubIds)) {
-        if (!validIds.has(id)) selectedSubIds.delete(id);
-      }
-      renderSubmissions();
+      window.renderAll();
     }
 
-    function updateSubsSelectionUI() {
-      const bulkBar = document.getElementById("subs-bulk-bar");
-      const countEl = document.getElementById("subs-selected-count");
-      const selectAllCb = document.getElementById("subs-select-all");
-      const count = selectedSubIds.size;
-
-      if (count > 0) {
-        bulkBar.classList.remove("hidden");
-        countEl.textContent = count + " Selected";
-      } else {
-        bulkBar.classList.add("hidden");
-      }
-
-      if (selectAllCb) {
-        selectAllCb.checked = subsList.length > 0 && count === subsList.length;
-        selectAllCb.indeterminate = count > 0 && count < subsList.length;
-      }
-
-      document.querySelectorAll(".sub-row-checkbox").forEach(cb => {
-        const isChecked = selectedSubIds.has(cb.dataset.subId);
-        cb.checked = isChecked;
-        const row = cb.closest("tr");
-        if (row) row.classList.toggle("bg-campaignYellow/15", isChecked);
-      });
-    }
-
-    function renderSubmissions() {
-      document.getElementById("sub-count-pill").textContent = String(subsList.length);
-      const tbody = document.getElementById("admin-subs-tbody");
-      if (subsList.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="py-10 px-4 text-center text-navy/60">No form submissions yet.</td></tr>';
-        updateSubsSelectionUI();
-        return;
-      }
-
-      tbody.innerHTML = subsList.map(s => {
-        const fullName = [s.firstName, s.lastName].filter(Boolean).join(" ") || s.name || "Supporter";
-        const contactParts = [s.email, s.phone, s.zip ? "ZIP " + s.zip : ""].filter(Boolean);
-        const detailParts = [];
-        if (Array.isArray(s.roles) && s.roles.length > 0) detailParts.push("Roles: " + s.roles.join(", "));
-        if (s.topic) detailParts.push("Topic: " + s.topic);
-        if (s.message) detailParts.push(s.message);
-        const isChecked = selectedSubIds.has(s.id);
-
-        return `
-          <tr class="hover:bg-ivory/60 ${isChecked ? "bg-campaignYellow/15" : ""}">
-            <td class="py-3.5 px-4">
-              <input type="checkbox" class="sub-row-checkbox w-4 h-4 accent-navy cursor-pointer rounded" data-sub-id="${escapeHtml(s.id)}" ${isChecked ? "checked" : ""} aria-label="Select submission" />
-            </td>
-            <td class="py-3.5 px-4 whitespace-nowrap">
-              <span class="px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-[10px] uppercase tracking-wider">${escapeHtml(s.formType || "Form")}</span>
-            </td>
-            <td class="py-3.5 px-4 font-semibold text-navy">${escapeHtml(fullName)}</td>
-            <td class="py-3.5 px-4 text-xs text-navy/80">${contactParts.map(escapeHtml).join("<br />") || "-"}</td>
-            <td class="py-3.5 px-4 text-xs text-navy/85 max-w-md">${detailParts.map(escapeHtml).join("<br />") || "-"}</td>
-            <td class="py-3.5 px-4 text-right whitespace-nowrap">
-              <button type="button" data-del-sub="${escapeHtml(s.id)}" class="text-xs font-heading uppercase text-navy/60 hover:text-navy hover:underline">Delete</button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-      tbody.querySelectorAll(".sub-row-checkbox").forEach(cb => {
-        cb.addEventListener("change", () => {
-          if (cb.checked) selectedSubIds.add(cb.dataset.subId);
-          else selectedSubIds.delete(cb.dataset.subId);
-          updateSubsSelectionUI();
-        });
-      });
-
-      tbody.querySelectorAll("[data-del-sub]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const id = btn.dataset.delSub;
-          openConfirm("Delete Submission?", "Permanently remove this form response from Firestore?", async () => {
-            await deleteDoc(doc(db, "submissions", id));
-            selectedSubIds.delete(id);
-            await loadSubmissions();
-            showToast("Submission deleted.");
-          });
-        });
-      });
-
-      updateSubsSelectionUI();
-    }
-
-    document.getElementById("subs-select-all").addEventListener("change", (e) => {
-      if (e.target.checked) subsList.forEach(s => selectedSubIds.add(s.id));
-      else selectedSubIds.clear();
-      updateSubsSelectionUI();
-    });
-
-    document.getElementById("subs-clear-sel-btn").addEventListener("click", () => {
-      selectedSubIds.clear();
-      updateSubsSelectionUI();
-    });
-
-    function exportSubmissionsToCSV(items, filename) {
-      if (!items || items.length === 0) {
-        showToast("No submissions available to export.");
-        return;
-      }
-      const headers = ["Form_Type", "Name", "Email", "Phone", "ZIP", "Roles", "Topic", "Message"];
-      const rows = items.map(s => {
-        const fullName = [s.firstName, s.lastName].filter(Boolean).join(" ") || s.name || "";
-        const roles = Array.isArray(s.roles) ? s.roles.join("; ") : "";
-        return [s.formType, fullName, s.email, s.phone, s.zip, roles, s.topic, s.message].map(csvCell).join(",");
-      });
-      const blob = new Blob([[headers.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("Exported " + items.length + " submissions to CSV.");
-    }
-
-    document.getElementById("export-subs-csv-btn").addEventListener("click", () => {
-      exportSubmissionsToCSV(subsList, "rylee-for-mayor-all-submissions.csv");
-    });
-
-    document.getElementById("export-selected-subs-btn").addEventListener("click", () => {
-      const selected = subsList.filter(s => selectedSubIds.has(s.id));
-      exportSubmissionsToCSV(selected, "rylee-for-mayor-selected-submissions.csv");
-    });
-
-    document.getElementById("delete-selected-subs-btn").addEventListener("click", () => {
-      const ids = Array.from(selectedSubIds);
-      if (ids.length === 0) return;
-      openConfirm(
-        "Delete " + ids.length + " Selected?",
-        "This will permanently delete the " + ids.length + " selected form responses from Firestore.",
-        async () => {
-          await Promise.all(ids.map(id => deleteDoc(doc(db, "submissions", id))));
-          selectedSubIds.clear();
-          await loadSubmissions();
-          showToast("Deleted " + ids.length + " selected submissions.");
-        }
-      );
-    });
-
-    document.getElementById("delete-all-subs-btn").addEventListener("click", () => {
-      if (subsList.length === 0) {
-        showToast("There are no submissions to delete.");
-        return;
-      }
-      openConfirm(
-        "Delete All " + subsList.length + " Submissions?",
-        "This will permanently erase every form submission in Firestore. Consider clicking Export All CSV first if you want a backup.",
-        async () => {
-          await Promise.all(subsList.map(s => deleteDoc(doc(db, "submissions", s.id))));
-          selectedSubIds.clear();
-          await loadSubmissions();
-          showToast("All form submissions deleted.");
-        }
-      );
-    });
-
-    // -------------------------------------------------------------------------
-    // TAB 5: CUSTOM SHORT LINKS (voterylee.com/slug)
-    // -------------------------------------------------------------------------
-    function isSlugTaken(slug, originalSlug) {
-      if (!slug) return false;
-      if (originalSlug && slug === originalSlug) return false;
-      return shortLinksList.some(item => (item.slug || item.id) === slug);
-    }
-
-    function updateSlugAvailabilityUI() {
-      const slugInput = document.getElementById("link-slug");
-      const previewEl = document.getElementById("link-slug-preview");
-      const submitBtn = document.getElementById("link-submit-btn");
-      const origSlug = document.getElementById("link-original-slug").value.trim();
-      const clean = sanitizeSlug(slugInput.value);
-
-      if (!clean) {
-        previewEl.textContent = "Letters, numbers, and hyphens only (no slashes).";
-        previewEl.className = "text-[11px] text-navy/65 mt-1";
-        submitBtn.disabled = false;
-        submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
-        return false;
-      }
-
-      if (isSlugTaken(clean, origSlug)) {
-        previewEl.textContent = 'Slug "/' + clean + '" is already taken. Delete the existing link first or choose a different slug.';
-        previewEl.className = "text-[11px] text-red-700 font-semibold mt-1";
-        submitBtn.disabled = true;
-        submitBtn.classList.add("opacity-50", "cursor-not-allowed");
-        return true;
-      }
-
-      previewEl.textContent = "Live URL: https://voterylee.com/" + clean;
-      previewEl.className = "text-[11px] text-navy/65 mt-1";
-      submitBtn.disabled = false;
-      submitBtn.classList.remove("opacity-50", "cursor-not-allowed");
-      return false;
-    }
-
-    async function loadShortLinks() {
-      const snap = await getDocs(collection(db, "short_links"));
-      shortLinksList = snap.docs.map(d => ({ id: d.id, ...d.data() }))
-        .sort((a, b) => (a.slug || a.id).localeCompare(b.slug || b.id));
-      renderShortLinks();
-      updateSlugAvailabilityUI();
-    }
-
-    function resetShortLinkForm() {
-      document.getElementById("shortlink-form").reset();
-      document.getElementById("link-original-slug").value = "";
-      document.getElementById("link-form-title").textContent = "Create Short Link";
-      setButtonLabel(document.getElementById("link-submit-btn"), "Save Short Link");
-      document.getElementById("link-cancel-btn").classList.add("hidden");
-      updateSlugAvailabilityUI();
-    }
-
-    document.getElementById("link-cancel-btn").addEventListener("click", resetShortLinkForm);
-
-    document.getElementById("link-slug").addEventListener("input", updateSlugAvailabilityUI);
-
-    function renderShortLinks() {
-      const count = shortLinksList.length;
-      document.getElementById("links-count-pill").textContent = String(count);
-      document.getElementById("links-count-badge").textContent = count + (count === 1 ? " Link" : " Links");
-
-      const container = document.getElementById("admin-shortlinks-list");
-      if (count === 0) {
-        container.innerHTML = '<p class="p-6 text-sm text-navy/65">No short links created yet. Add your first voterylee.com/slug redirect on the left.</p>';
-        return;
-      }
-
-      container.innerHTML = shortLinksList.map(item => {
-        const slug = item.slug || item.id;
-        const fullUrl = "https://voterylee.com/" + slug;
-        return `
-          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-ivory/50">
-            <div class="space-y-1 min-w-0">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="px-2.5 py-0.5 rounded bg-campaignYellow text-navy font-heading text-xs">/${escapeHtml(slug)}</span>
-                ${item.label ? `<span class="text-xs font-semibold text-navy/80">${escapeHtml(item.label)}</span>` : ""}
-              </div>
-              <p class="text-xs text-navy/70 truncate">
-                &rarr; <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="underline hover:text-navy">${escapeHtml(item.url)}</a>
-              </p>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" data-copy-link="${escapeHtml(fullUrl)}" class="px-3 py-1.5 rounded-lg border-2 border-navy bg-ivory text-navy hover:bg-campaignYellow font-heading text-[11px] uppercase">Copy</button>
-              <button type="button" data-edit-link="${escapeHtml(slug)}" class="px-3 py-1.5 rounded-lg border-2 border-navy text-navy hover:bg-campaignYellow font-heading text-[11px] uppercase">Edit</button>
-              <button type="button" data-del-link="${escapeHtml(slug)}" class="px-3 py-1.5 rounded-lg border-2 border-navy/30 text-navy/70 hover:border-navy hover:text-navy font-heading text-[11px] uppercase">Delete</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      container.querySelectorAll("[data-copy-link]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          copyTextToClipboard(btn.dataset.copyLink, "Copied " + btn.dataset.copyLink + "!");
-        });
-      });
-
-      container.querySelectorAll("[data-edit-link]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const item = shortLinksList.find(l => (l.slug || l.id) === btn.dataset.editLink);
-          if (!item) return;
-          const slug = item.slug || item.id;
-          document.getElementById("link-original-slug").value = slug;
-          document.getElementById("link-slug").value = slug;
-          document.getElementById("link-url").value = item.url || "";
-          document.getElementById("link-label").value = item.label || "";
-          document.getElementById("link-form-title").textContent = "Edit Short Link";
-          setButtonLabel(document.getElementById("link-submit-btn"), "Update Short Link");
-          document.getElementById("link-cancel-btn").classList.remove("hidden");
-          updateSlugAvailabilityUI();
-        });
-      });
-
-      container.querySelectorAll("[data-del-link]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const slug = btn.dataset.delLink;
-          openConfirm("Delete /" + slug + "?", "Visitors who open voterylee.com/" + slug + " will no longer be redirected.", async () => {
-            await deleteDoc(doc(db, "short_links", slug));
-            await loadShortLinks();
-            showToast("Short link /" + slug + " deleted.");
-          });
-        });
-      });
-    }
-
-    document.getElementById("shortlink-form").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const origSlug = document.getElementById("link-original-slug").value.trim();
-      const slug = sanitizeSlug(document.getElementById("link-slug").value);
-      let destUrl = document.getElementById("link-url").value.trim();
-      const label = document.getElementById("link-label").value.trim();
-
-      if (!slug) {
-        showToast("Please enter a valid slug (letters, numbers, or hyphens).");
-        return;
-      }
-
-      if (isSlugTaken(slug, origSlug)) {
-        updateSlugAvailabilityUI();
-        showToast('Slug "/' + slug + '" is already taken. Delete it first or pick another slug.');
-        return;
-      }
-
-      if (destUrl && !/^https?:\/\//i.test(destUrl) && !destUrl.startsWith("/")) {
-        destUrl = "https://" + destUrl;
-      }
-
-      try {
-        // Double-check directly in Firestore so an existing slug can never be overwritten
-        if (slug !== origSlug) {
-          const existingSnap = await getDoc(doc(db, "short_links", slug));
-          if (existingSnap.exists()) {
-            await loadShortLinks();
-            showToast('Slug "/' + slug + '" is already taken. Delete it first or pick another slug.');
-            return;
-          }
-        }
-
-        await setDoc(doc(db, "short_links", slug), {
-          slug,
-          url: destUrl,
-          label,
-          updatedAt: serverTimestamp()
-        });
-        if (origSlug && origSlug !== slug) {
-          await deleteDoc(doc(db, "short_links", origSlug));
-        }
-        resetShortLinkForm();
-        await loadShortLinks();
-        showToast("Short link voterylee.com/" + slug + " is now live!");
-      } catch (err) {
-        showToast("Error saving short link: " + (err.message || "Make sure you published the updated firestore.rules."));
-      }
-    });
+    loadPublicFinanceData();
   </script>
+
+  <!-- Universal Campaign Script -->
+  <script src="campaign.js" defer></script>
 </body>
 </html>
