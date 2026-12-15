@@ -138,10 +138,31 @@
     {
       type: 'Tool',
       title: 'Supporter Sign Studio',
-      url: 'https://brand.voterylee.com/#sign-maker',
+      url: 'https://brand.voterylee.com/sign-studio.html',
       external: true,
       excerpt: 'Make your own Rylee for Mayor lawn sign for your yard or custom graphic to share on social media.',
       keywords: 'sign studio maker lawn yard graphic social media brand'
+    },
+    {
+      type: 'Policy',
+      title: 'Privacy Policy',
+      url: 'legal.html#privacy',
+      excerpt: 'How Rylee Peak for Mayor 2028 collects, protects, and uses supporter contact info, SMS opt-ins, and California FPPC disclosures.',
+      keywords: 'privacy policy data personal information sms stop opt out ccpa fppc'
+    },
+    {
+      type: 'Policy',
+      title: 'Accessibility Statement',
+      url: 'legal.html#accessibility',
+      excerpt: 'Our WCAG 2.1 AA accessibility commitment for voterylee.com and how to request accommodations for campaign events.',
+      keywords: 'accessibility ada wcag screen reader accommodations disability barrier'
+    },
+    {
+      type: 'Policy',
+      title: 'Terms of Use',
+      url: 'legal.html#terms',
+      excerpt: 'Terms governing use of voterylee.com, campaign logos, Supporter Sign Studio materials, and external links.',
+      keywords: 'terms of use legal conditions copyright trademark disclaimer'
     }
   ];
 
