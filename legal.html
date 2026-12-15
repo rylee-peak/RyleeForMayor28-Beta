@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy, Accessibility &amp; Terms | Rylee for Mayor | Moreno Valley, CA</title>
+  <meta name="description" content="Privacy Policy, Accessibility Statement, and Terms of Use for Rylee Peak for Mayor 2028 (voterylee.com)." />
+
+  <!-- Favicon (For/MV Logo) -->
+  <link rel="icon" type="image/svg+xml" href="https://brand.voterylee.com/Logos/W:%20Background/SVG/For%20MV%20Logo.svg" />
+  <link rel="icon" type="image/png" href="https://brand.voterylee.com/Logos/W:%20Background/PNG/For%20MV%20Logo.png" />
+  <link rel="apple-touch-icon" href="https://brand.voterylee.com/Logos/W:%20Background/PNG/For%20MV%20Logo.png" />
+
+  <!-- Performance Resource Hints -->
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin />
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin />
+  <link rel="preconnect" href="https://brand.voterylee.com" crossorigin />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin />
+  <link rel="modulepreload" href="firebase-config.js" />
+
+  <link rel="stylesheet" href="https://use.typekit.net/cri4jyk.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet" /></noscript>
+
+  <!-- Static Compiled Tailwind CSS & Universal Campaign Stylesheet -->
+  <link rel="stylesheet" href="tailwind.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="antialiased selection:bg-campaignYellow selection:text-navy">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b-2 border-navy">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="flex items-center gap-3 group focus:outline-none" aria-label="Rylee for Mayor Home">
+          <img
+            src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/Sideways%20Logo.svg"
+            onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/Sideways%20Logo.png';}"
+            alt="Rylee for Mayor"
+            fetchpriority="high"
+            decoding="async"
+            class="h-11 sm:h-12 w-auto object-contain transition-transform group-hover:scale-[1.02]"
+          />
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Home</a>
+          <a href="meet-rylee.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Meet Rylee</a>
+          <a href="our-vision.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Our Vision</a>
+          <a href="news.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">News &amp; Updates</a>
+          <a href="get-involved.html" class="nav-link font-heading font-bold text-sm uppercase tracking-wider text-navy hover:text-navy-light py-1">Get Involved</a>
+        </nav>
+
+        <div class="hidden lg:flex items-center gap-3">
+          <a href="get-involved.html" class="btn-split btn-split-outline px-4 py-2.5 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Volunteer</span></a>
+          <a href="donate.html" class="btn-split btn-split-yellow px-5 py-2.5 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Donate</span></a>
+        </div>
+
+        <div class="flex lg:hidden items-center gap-2">
+          <a href="donate.html" class="btn-split btn-split-yellow px-3.5 py-2 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Donate</span></a>
+          <button id="mobile-menu-btn" type="button" onclick="toggleMobileMenu()" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu" class="p-2.5 rounded-lg border-2 border-navy text-navy hover:bg-navy hover:text-ivory transition-colors">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-navy text-ivory border-t-2 border-campaignYellow">
+      <div class="px-5 py-6 space-y-2">
+        <a href="index.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Home</a>
+        <a href="meet-rylee.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Meet Rylee</a>
+        <a href="our-vision.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Our Vision</a>
+        <a href="news.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">News &amp; Updates</a>
+        <a href="get-involved.html" class="block px-4 py-3 rounded-lg font-heading font-extrabold text-base uppercase tracking-wider hover:bg-navy-light transition-colors">Get Involved</a>
+        <div class="pt-4 grid grid-cols-2 gap-3 border-t border-ivory/20">
+          <a href="get-involved.html" class="btn-split btn-split-dark-outline text-center px-4 py-3 rounded-lg font-heading font-extrabold text-sm uppercase tracking-wider"><span>Volunteer</span></a>
+          <a href="donate.html" class="btn-split btn-split-yellow text-center px-4 py-3 rounded-lg font-heading font-extrabold text-sm uppercase tracking-wider"><span>Donate</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Banner -->
+    <section class="bg-navy text-ivory border-b-4 border-campaignYellow py-14 lg:py-16">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+        <p class="inline-block bg-campaignYellow text-navy font-heading font-extrabold text-xs uppercase tracking-widest px-3 py-1 rounded">
+          Campaign Policies
+        </p>
+        <h1 class="font-display-campaign text-6xl sm:text-7xl text-ivory">
+          Privacy, Accessibility &amp; <span class="text-campaignYellow">Terms</span>
+        </h1>
+        <p class="text-lg sm:text-xl text-ivory/90 max-w-3xl leading-relaxed">
+          Plain-language policies explaining how Rylee Peak for Mayor 2028 protects your personal information, keeps our website accessible to every Moreno Valley resident, and governs use of this site.
+        </p>
+
+        <!-- Quick Jump Navigation -->
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#privacy" class="btn-split btn-split-yellow px-4 py-2.5 rounded-xl font-heading text-xs uppercase tracking-wider"><span>Privacy Policy</span></a>
+          <a href="#accessibility" class="btn-split btn-split-dark-outline px-4 py-2.5 rounded-xl font-heading text-xs uppercase tracking-wider"><span>Accessibility</span></a>
+          <a href="#terms" class="btn-split btn-split-dark-outline px-4 py-2.5 rounded-xl font-heading text-xs uppercase tracking-wider"><span>Terms of Use</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Policy Content -->
+    <section class="py-14 lg:py-20 bg-ivory border-b-2 border-navy">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+        <!-- ===============================================================
+             SECTION 1: PRIVACY POLICY
+             =============================================================== -->
+        <article id="privacy" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-7 sm:p-10 space-y-6 scroll-mt-24">
+          <div class="border-b-2 border-navy/15 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-[11px] uppercase tracking-wider mb-2">Section 01</span>
+              <h2 class="font-display-campaign text-4xl sm:text-5xl text-navy">Privacy Policy</h2>
+            </div>
+            <p class="text-xs font-heading uppercase tracking-wider text-navy/60">Last Updated: December 2026</p>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base text-navy/90 leading-relaxed">
+            <p>
+              <strong>Rylee Peak for Mayor 2028</strong> ("the Campaign," "we," or "us") respects your privacy. This Privacy Policy describes what information we collect through <strong>voterylee.com</strong> and related campaign pages, how we use it, and the choices you have.
+            </p>
+
+            <h3 class="font-display-campaign text-2xl text-navy pt-2">1. Information You Provide</h3>
+            <p>When you sign up for updates, volunteer, submit a neighborhood priority idea, or contact our team, you may provide information such as your name, email address, phone number, ZIP code, volunteer interests, and any message you choose to share.</p>
+
+            <h3 class="font-display-campaign text-2xl text-navy pt-2">2. Donations &amp; California FPPC Reporting</h3>
+            <p>
+              Online contributions are processed securely by <strong>ActBlue</strong>, which maintains its own privacy policy and security controls. We do not collect or store your payment card numbers on this website.
+            </p>
+            <p>
+              Under California Fair Political Practices Commission (FPPC) campaign finance laws, political committees are required to collect and report the name, mailing address, occupation, and employer of individuals whose cumulative contributions reach <strong>$100 or more</strong> in a calendar year. On our public <a href="transparency.html" class="underline font-semibold text-navy hover:text-navy-light">Campaign Transparency Portal</a>, street addresses for individual contributors are stored privately for official filings and are never displayed publicly.
+            </p>
+
+            <h3 class="font-display-campaign text-2xl text-navy pt-2">3. How We Use Information</h3>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>To share campaign news, local event invitations, and neighborhood listening session updates.</li>
+              <li>To coordinate volunteer activities, lawn sign requests, and community conversations.</li>
+              <li>To comply with California and local election reporting requirements.</li>
+              <li>To maintain, secure, and improve the performance of our website using basic aggregate analytics (Firebase Analytics).</li>
+            </ul>
+            <p>
+              <strong>We never sell your personal information</strong> to commercial data brokers or unrelated third parties.
+            </p>
+
+            <h3 class="font-display-campaign text-2xl text-navy pt-2">4. Email &amp; SMS / Text Message Communications</h3>
+            <p>
+              If you opt in to receive campaign emails or mobile text messages, message frequency varies and standard message and data rates may apply. You may opt out of emails at any time using the unsubscribe link or by emailing us, and you may opt out of SMS messages at any time by replying <strong>STOP</strong> (or reply <strong>HELP</strong> for assistance). Mobile opt-in data and consent will never be shared with third parties or affiliates for marketing purposes.
+            </p>
+
+            <h3 class="font-display-campaign text-2xl text-navy pt-2">5. Your Privacy Rights &amp; Data Requests</h3>
+            <p>
+              You may request to review, update, or delete the contact information you submitted through our website forms (subject to records we are legally required to retain under California campaign finance law). To make a privacy request, email <a href="mailto:info@voterylee.com" data-cms="general-email" class="underline font-semibold text-navy hover:text-navy-light">info@voterylee.com</a> with the subject line "Privacy Request."
+            </p>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             SECTION 2: ACCESSIBILITY STATEMENT
+             =============================================================== -->
+        <article id="accessibility" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-7 sm:p-10 space-y-6 scroll-mt-24">
+          <div class="border-b-2 border-navy/15 pb-4">
+            <span class="inline-block px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-[11px] uppercase tracking-wider mb-2">Section 02</span>
+            <h2 class="font-display-campaign text-4xl sm:text-5xl text-navy">Accessibility Statement</h2>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base text-navy/90 leading-relaxed">
+            <p>
+              Rylee Peak for Mayor 2028 is committed to ensuring that our website and campaign events are accessible to all Moreno Valley residents, including people with disabilities.
+            </p>
+
+            <h3 class="font-display-campaign text-2xl text-navy pt-2">Our Standards &amp; Ongoing Efforts</h3>
+            <p>
+              We strive to follow the <strong>Web Content Accessibility Guidelines (WCAG) 2.1 Level AA</strong> standards across <strong>voterylee.com</strong>. Our accessibility practices include:
+            </p>
+            <ul class="list-disc pl-5 space-y-1.5">
+              <li>High-contrast color combinations across buttons, headlines, and body text.</li>
+              <li>Keyboard-accessible navigation, forms, and dialogs (including Escape-to-close modals and visible focus indicators).</li>
+              <li>Descriptive alternative text for campaign photography and accessible labels for icons and interactive controls.</li>
+              <li>Responsive layouts that adapt cleanly across mobile phones, tablets, desktop monitors, and screen magnification.</li>
+            </ul>
+
+            <h3 class="font-display-campaign text-2xl text-navy pt-2">Report a Barrier or Request an Accommodation</h3>
+            <p>
+              Accessibility is an ongoing commitment. If you encounter any difficulty using any part of this website, need information in an alternative format, or would like to request an accommodation for an upcoming campaign event or listening session, please reach out to us at <a href="mailto:info@voterylee.com" data-cms="general-email" class="underline font-semibold text-navy hover:text-navy-light">info@voterylee.com</a>. Please include the webpage URL or event details and a brief description of the issue so we can assist you promptly.
+            </p>
+          </div>
+        </article>
+
+        <!-- ===============================================================
+             SECTION 3: TERMS OF USE
+             =============================================================== -->
+        <article id="terms" class="bg-white rounded-2xl border-2 border-navy shadow-editorial-navy p-7 sm:p-10 space-y-6 scroll-mt-24">
+          <div class="border-b-2 border-navy/15 pb-4">
+            <span class="inline-block px-2.5 py-1 rounded bg-campaignYellow text-navy font-heading text-[11px] uppercase tracking-wider mb-2">Section 03</span>
+            <h2 class="font-display-campaign text-4xl sm:text-5xl text-navy">Terms of Use</h2>
+          </div>
+
+          <div class="space-y-4 text-sm sm:text-base text-navy/90 leading-relaxed">
+            <p>
+              By accessing or using <strong>voterylee.com</strong>, you agree to these Terms of Use. If you do not agree, please discontinue use of the website.
+            </p>
+
+            <h3 class="font-display-campaign text-2xl text-navy pt-2">1. Permitted Use &amp; Campaign Materials</h3>
+            <p>
+              All campaign logos, graphics, text, and materials published on this site and in our <a href="https://brand.voterylee.com/sign-studio.html" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-navy hover:text-navy-light">Supporter Sign Studio</a> are owned by or licensed to Rylee Peak for Mayor 2028. Supporters are welcome to download and share campaign graphics and signs for personal, non-commercial grassroots support. You may not alter campaign materials to misrepresent the candidate's positions or imply unauthorized endorsements.
+            </p>
+
+            <h3 class="font-display-campaign text-2xl text-navy pt-2">2. User Submissions</h3>
+            <p>
+              When you submit ideas, feedback, or volunteer information through this site, you confirm that the information you provide is accurate and does not violate any applicable law or third-party rights. You agree not to misuse site forms, attempt unauthorized access to administrative tools, or disrupt site operations.
+            </p>
+
+            <h3 class="font-display-campaign text-2xl text-navy pt-2">3. External Links</h3>
+            <p>
+              This website links to third-party services such as ActBlue, social media platforms, and public document hosts. Those external websites operate under their own terms and privacy policies, and the Campaign is not responsible for their content or practices.
+            </p>
+
+            <h3 class="font-display-campaign text-2xl text-navy pt-2">4. Disclaimer &amp; Governing Law</h3>
+            <p>
+              This website is provided on an "as-is" and "as-available" basis without warranties of any kind. We may update these policies and terms periodically as our campaign grows. These Terms of Use are governed by the laws of the State of California.
+            </p>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Campaign Footer -->
+  <footer class="bg-navy-deep text-ivory border-t-4 border-campaignYellow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-ivory/15">
+        <div class="lg:col-span-4 space-y-4">
+          <a href="index.html" class="inline-block">
+            <img
+              src="https://brand.voterylee.com/Logos/W:O%20Background/SVG/Sideways%20Logo.svg"
+              onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='https://brand.voterylee.com/Logos/W:O%20Background/PNG/Sideways%20Logo.png';}"
+              alt="Rylee for Mayor"
+              loading="lazy"
+              decoding="async"
+              class="h-12 w-auto brightness-0 invert"
+            />
+          </a>
+          <p class="font-display-campaign text-2xl text-campaignYellow">A City That Works.</p>
+          <p class="text-sm text-ivory/75 leading-relaxed max-w-sm">
+            A grassroots movement for Mayor of Moreno Valley, California in 2028. Listening to residents, investing responsibly, and delivering results.
+          </p>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Campaign</h3>
+          <ul class="space-y-2.5 text-sm font-medium">
+            <li><a href="index.html" class="hover:text-campaignYellow transition-colors">Home</a></li>
+            <li><a href="meet-rylee.html" class="hover:text-campaignYellow transition-colors">Meet Rylee</a></li>
+            <li><a href="our-vision.html" class="hover:text-campaignYellow transition-colors">Our Vision</a></li>
+            <li><a href="news.html" class="hover:text-campaignYellow transition-colors">News &amp; Updates</a></li>
+            <li><a href="get-involved.html" class="hover:text-campaignYellow transition-colors">Get Involved</a></li>
+            <li><a href="transparency.html" class="hover:text-campaignYellow transition-colors">Transparency Portal</a></li>
+            <li><a href="donate.html" class="hover:text-campaignYellow transition-colors">Donate</a></li>
+            <li><a href="https://brand.voterylee.com/sign-studio.html" target="_blank" rel="noopener noreferrer" class="text-campaignYellow hover:underline transition-colors">Supporter Sign Studio &nearr;</a></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-3">
+          <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Contact</h3>
+          <ul class="space-y-2.5 text-sm text-ivory/80">
+            <li>General: <a href="mailto:info@voterylee.com" data-cms="general-email" class="text-ivory hover:text-campaignYellow underline underline-offset-2 transition-colors">info@voterylee.com</a></li>
+            <li>Press: <a href="mailto:press@voterylee.com" data-cms="press-email" class="text-ivory hover:text-campaignYellow underline underline-offset-2 transition-colors">press@voterylee.com</a></li>
+            <li>Moreno Valley, California</li>
+            <li class="pt-2">
+              <div class="flex items-center gap-2.5">
+                <a href="#" data-social="instagram" onclick="showToast('Add your official Instagram URL in the Admin Portal under Site Settings.'); return false;" aria-label="Instagram" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                </a>
+                <a href="#" data-social="facebook" onclick="showToast('Add your official Facebook URL in the Admin Portal under Site Settings.'); return false;" aria-label="Facebook" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                </a>
+                <a href="#" data-social="tiktok" onclick="showToast('Add your official TikTok URL in the Admin Portal under Site Settings.'); return false;" aria-label="TikTok" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+                </a>
+                <a href="#" data-social="x" onclick="showToast('Add your official X URL in the Admin Portal under Site Settings.'); return false;" aria-label="X" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <a href="#" data-social="youtube" onclick="showToast('Add your official YouTube URL in the Admin Portal under Site Settings.'); return false;" aria-label="YouTube" class="w-9 h-9 rounded-lg bg-navy border border-ivory/25 flex items-center justify-center text-ivory hover:border-campaignYellow hover:text-campaignYellow transition-colors">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                </a>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-2 space-y-3">
+          <h3 class="font-heading font-extrabold text-xs uppercase tracking-widest text-campaignYellow mb-4">Take Action</h3>
+          <a href="donate.html" class="btn-split btn-split-yellow block text-center px-4 py-3 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Donate Now</span></a>
+          <a href="get-involved.html" class="btn-split btn-split-dark-outline block text-center px-4 py-3 rounded-lg font-heading font-extrabold text-xs uppercase tracking-wider"><span>Volunteer</span></a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col items-center text-center gap-4">
+        <div data-cms="disclaimer" class="inline-block border-2 border-ivory/60 px-6 py-3 rounded-lg text-xs sm:text-sm font-heading font-bold tracking-wide text-ivory">
+          Paid for by Rylee Peak for Mayor 2028 | FPPC information pending
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-ivory/55">
+          <span>&copy; 2028 Rylee for Mayor. Moreno Valley, California. All rights reserved.</span>
+          <a href="legal.html#privacy" class="hover:text-campaignYellow transition-colors">Privacy Policy</a>
+          <a href="legal.html#accessibility" class="hover:text-campaignYellow transition-colors">Accessibility</a>
+          <a href="legal.html#terms" class="hover:text-campaignYellow transition-colors">Terms of Use</a>
+          <a href="admin.html" aria-label="Campaign Admin" title="Campaign Admin" class="text-ivory/40 hover:text-campaignYellow transition-colors inline-flex items-center">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" /></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div id="campaign-toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy text-ivory border-2 border-campaignYellow shadow-editorial-yellow rounded-xl p-4">
+    <div class="flex items-start gap-3">
+      <span class="w-2.5 h-2.5 mt-1.5 rounded-full bg-campaignYellow shrink-0"></span>
+      <p id="campaign-toast-text" class="text-sm font-medium leading-snug"></p>
+      <button type="button" onclick="hideToast()" aria-label="Close message" class="text-ivory/70 hover:text-campaignYellow ml-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Universal Campaign Script -->
+  <script src="campaign.js" defer></script>
+</body>
+</html>
